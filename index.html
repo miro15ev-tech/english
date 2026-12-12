@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="Английский">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Inter:wght@400;600&family=Literata:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1530);--ink:light-dark(#111827,#eef1fa);--mut:light-dark(#5b6476,#a8b1c7);--blue:light-dark(#1d3fa6,#1a2f74);--card:light-dark(#f2f5fc,#16214a);--line:light-dark(#dbe2f2,#2a3768);--red:light-dark(#e0352b,#ff5a4f);--ok:light-dark(#1d3fa6,#8fb0ff)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -31,13 +31,17 @@ section{padding:36px 0;border-bottom:1px solid var(--line)}
 button,select,input{font:inherit;font-size:16px;color:inherit}
 button{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:0 14px;cursor:pointer}
 button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+/* Быстрые нажатия «Дальше» не должны приближать страницу на iPhone */
+button,a,input,select,#fs,#card{touch-action:manipulation}
 button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
 .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
 .bar input{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:0 12px;flex:1 1 200px}
 .prog{display:flex;align-items:center;gap:12px;margin:14px 0 6px;color:var(--mut);font-size:15px}
 .track{flex:1;height:10px;background:var(--card);border-radius:99px;overflow:hidden}
 .track i{display:block;height:100%;background:var(--red);width:0}
-#card{background:var(--blue);color:#fff;border-radius:18px;padding:clamp(20px,4vw,40px);margin-top:12px;min-height:300px;display:flex;flex-direction:column;gap:10px}
+/* Карточка всегда одного размера, чтобы кнопки под ней не прыгали. Редкий длинный текст прокручивается внутри. */
+#card{background:var(--blue);color:#fff;border-radius:18px;padding:clamp(20px,4vw,40px);margin-top:12px;height:470px;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:10px}
+#card>*{flex-shrink:0}
 #card .w{font-family:Rubik,sans-serif;font-size:clamp(36px,7vw,60px);font-weight:700;line-height:1.05}
 #card .tr{font-size:20px;color:#ffd1cd}
 #card .en{font-size:clamp(20px,3vw,26px);margin-top:auto}
@@ -45,6 +49,12 @@ button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
 #card .meta{font-size:14px;color:#b9c6f2}
 .hide{filter:blur(7px);cursor:pointer;user-select:none}
 .cardbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.cgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-areas:'prev say show know next shuf'}
+.cgrid button{min-height:48px;margin:0;padding:4px 8px;line-height:1.2}
+.cgrid [data-a=prev]{grid-area:prev}.cgrid [data-a=say]{grid-area:say}.cgrid [data-a=show]{grid-area:show}
+.cgrid [data-a=know]{grid-area:know}.cgrid [data-a=next]{grid-area:next}.cgrid [data-a=shuf]{grid-area:shuf}
+.linkbtn{background:none;border:0;padding:8px 0;margin-top:4px;color:var(--mut);text-decoration:underline;cursor:pointer;font:inherit;font-size:14px}
+@media (max-width:700px){#card{height:460px}.cgrid{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:'prev know next' 'say show shuf'}}
 .cardbtns .know{background:var(--red);color:#fff;border-color:var(--red)}
 .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px;margin-top:12px}
 .item{background:var(--card);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:4px;border:2px solid transparent}
@@ -111,6 +121,98 @@ a{color:var(--ok)}
 .fold.on .fs{color:#dfe6ff}
 @media (max-width:900px){.folders{grid-template-columns:1fr 1fr}.folders .fold:first-child{grid-column:1/-1}}
 select{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:0 10px}
+/* Главная — меню: три большие кнопки открывают отдельный экран */
+.starts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 6px}
+.start{min-height:86px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;padding:12px 18px;text-align:left;border-radius:14px}
+.start .sn{font:700 21px/1.1 Rubik,sans-serif}
+.start .sn::after{content:'\00a0→'}
+.start .ss{font-size:14px;line-height:1.3;color:var(--mut)}
+#mCard{background:var(--red);border-color:var(--red);color:#fff}
+#mCard .ss{color:#ffe3e0}
+@media (max-width:700px){.starts{grid-template-columns:1fr 1fr}.starts #mCard{grid-column:1/-1}.start{padding:12px 14px}.start .sn{font-size:19px}}
+/* Экран на весь экран */
+#fs{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+#fs[hidden]{display:none}
+html.fs-open,html.fs-open body{overflow:hidden}
+.fsbar,#fsTools,#view{width:100%;max-width:960px;margin:0 auto;padding-left:16px;padding-right:16px}
+.fsbar{flex:none;display:flex;align-items:center;gap:12px;padding-top:10px;padding-bottom:10px}
+.fsback{flex:none;width:46px;height:46px;min-height:0;padding:0;border-radius:50%;display:grid;place-items:center}
+.fsback svg{width:24px;height:24px}
+.fshead{flex:1;min-width:0}
+#fsTitle{font:700 18px/1.2 Rubik,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fsprog{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:13px;margin-top:4px}
+.fsprog .track{height:6px}
+#fsTools{flex:none;display:flex;flex-wrap:wrap;gap:8px;padding-bottom:10px}
+#fsTools[hidden]{display:none}
+#fsTools input{flex:1 1 220px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:0 12px}
+#popts{flex:1 1 auto;display:flex;gap:8px}
+#popts select{flex:1 1 auto}
+#popts button{flex:none}
+#popts[hidden]{display:none}
+#fs #view{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-bottom:max(16px,env(safe-area-inset-bottom))}
+#fs.m-card #view{display:flex;flex-direction:column;overflow:hidden}
+#fs.m-card #card{flex:1 1 auto;height:auto;max-height:640px;min-height:0;margin-top:0}
+/* Книги */
+#books .lead{max-width:70ch;margin:0 0 14px}
+.bkstrip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;margin:0 -2px}
+.bkstrip .cv{flex:0 0 112px;scroll-snap-align:start}
+#openLib{width:100%;max-width:460px;background:var(--blue);border-color:var(--blue);color:#fff}
+#openLib .ss{color:#dfe6ff}
+.cv{position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:3px;aspect-ratio:2/3;width:100%;min-height:0;padding:10px 10px 11px 14px;border:0;border-radius:4px 12px 12px 4px;background:var(--cv);color:#fff;text-align:left;overflow:hidden;box-shadow:inset 5px 0 0 rgba(0,0,0,.22),0 6px 14px rgba(10,20,50,.22)}
+.cv svg{position:absolute;left:0;top:6%;width:100%;height:58%}
+.cv b{position:relative;font:700 16px/1.1 Rubik,sans-serif;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.cv i{position:relative;font-style:normal;font-size:12px;line-height:1.2;opacity:.9}
+.cv .cvl{position:absolute;top:8px;left:12px;background:#fff;color:#111;font:700 12px/1 Rubik,sans-serif;padding:4px 6px;border-radius:6px}
+.cv:hover{filter:brightness(1.08)}
+#lib,#rd{position:fixed;inset:0;z-index:110;background:var(--bg);display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+#rd{z-index:120}
+#lib[hidden],#rd[hidden]{display:none}
+html.lib-open,html.lib-open body{overflow:hidden}
+#lib .fsbar,#rd .fsbar{max-width:1100px}
+.fst{font:700 18px/1.2 Rubik,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#libView,#rdScroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-bottom:max(24px,env(safe-area-inset-bottom))}
+.libin{max-width:1100px;margin:0 auto;padding:0 16px}
+.shelf{padding:14px 0 22px;border-bottom:1px solid var(--line)}
+.shelf h3{display:flex;align-items:baseline;gap:4px 12px;flex-wrap:wrap;font-size:24px}
+.shelf h3 span{font:400 15px/1.35 Inter,sans-serif;color:var(--mut)}
+.cvs{display:grid;grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:18px 14px;margin-top:12px}
+.bkp{font-size:13px;color:var(--mut);margin-top:7px;line-height:1.3}
+.bkp b{color:var(--ink);font-weight:600}
+.libnote{color:var(--mut);font-size:14px;max-width:70ch;margin:16px 0 0}
+.rdbtn{flex:none;min-width:46px;height:46px;min-height:0;padding:0 12px;border-radius:23px;font:600 15px/1 Inter,sans-serif}
+#rdText{max-width:68ch;margin:0 auto;padding:6px 20px 0;font-family:Literata,Georgia,serif;font-size:var(--rdfs,19px);line-height:1.65;-webkit-text-size-adjust:100%}
+#rdText h2{font:700 24px/1.15 Rubik,sans-serif;margin:12px 0 18px}
+#rdText p{margin:0 0 .9em}
+#rdText .rdmeta{font:15px/1.4 Inter,sans-serif;color:var(--mut);margin:8px 0 0}
+#rdText .rderr{font-family:Inter,sans-serif;color:var(--red)}
+::highlight(rdw){background-color:#ffe27a;color:#111}
+.rdnav{max-width:68ch;margin:22px auto 0;padding:0 20px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.rdnav .next{background:var(--red);border-color:var(--red);color:#fff;margin-left:auto}
+#rdSheet{position:absolute;z-index:3;top:calc(env(safe-area-inset-top) + 68px);right:max(10px,env(safe-area-inset-right));width:min(440px,calc(100% - 20px));max-height:min(70vh,640px);overflow-y:auto;background:var(--bg);border:1px solid var(--line);border-radius:16px;box-shadow:0 14px 34px rgba(0,0,0,.28);padding:12px}
+#rdSheet[hidden]{display:none}
+#rdSheet h4{font:700 16px/1.2 Rubik,sans-serif;margin:4px 0 8px}
+#rdSheet .toc button{display:block;width:100%;text-align:left;margin:0 0 6px;padding:8px 12px;line-height:1.3}
+#rdSheet .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 10px}
+#rdSheet input{flex:1 1 200px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:0 12px}
+#rdSheet p{font-size:14px;line-height:1.45;color:var(--mut);margin:0 0 10px}
+#rdSheet hr{border:0;border-top:1px solid var(--line);margin:12px 0}
+#tp{position:fixed;left:0;right:0;bottom:0;z-index:130;display:flex;justify-content:center;padding:0 10px max(10px,env(safe-area-inset-bottom));pointer-events:none}
+#tp[hidden]{display:none}
+#rd.tp-open #rdScroll{padding-bottom:50vh}
+.tpin{pointer-events:auto;width:100%;max-width:640px;max-height:46vh;overflow-y:auto;background:var(--bg);border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.28);padding:10px 12px 12px 16px}
+.tph{display:flex;gap:6px;align-items:flex-start}
+#tpSrc{flex:1;font:600 17px/1.35 Literata,Georgia,serif;max-height:5.5em;overflow:hidden;padding-top:9px}
+.tph button{flex:none;width:44px;height:44px;min-height:0;padding:0;display:grid;place-items:center;border-radius:50%}
+.tph svg{width:22px;height:22px}
+.tpr{border-top:1px solid var(--line);padding-top:8px;margin-top:8px}
+.tpl{font-size:12px;line-height:1.2;color:var(--mut);margin-bottom:3px}
+.tpv{font-size:17px;line-height:1.4}
+.tpv.ld,.tpv.er{color:var(--mut);font-size:15px}
+.tpv.er{color:var(--red)}
+.tpn{font-size:14px;line-height:1.4;color:var(--mut);margin-top:4px}
+.tpr button{min-height:40px;margin-top:2px}
+@media (max-width:600px){.cvs{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}.cv b{font-size:15px}#rdText{padding:4px 16px 0}.rdbtn{padding:0 10px}}
+@media (prefers-reduced-motion:reduce){.bkstrip{scroll-behavior:auto}}
 header{padding-top:calc(28px + env(safe-area-inset-top))}
 body{padding-bottom:env(safe-area-inset-bottom)}
 .wrap{padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
@@ -120,25 +222,71 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 <header><div class="wrap">
 <h1>Ядро английского: <span id="cnt">1001</span> слов в предложениях</h1>
 <p>Около тысячи самых нужных слов и фраз живой речи — каждое внутри простого предложения, а у ~120 трудных слов есть пояснение «как понимать»: служебные слова, глаголы и фразовые глаголы, числа и дни, быт, город, здоровье, деньги, работа, чувства и разговорные фразы. Слова разложены по папкам уровней A1–B2, а в папке «Все слова» — всё сразу. В «Практикуме» ты сам переводишь предложения с русского, а страница проверяет ответ.</p>
-<nav><a href="#words">Слова</a><a href="#tenses">Времена</a><a href="#method">Методика</a></nav>
+<nav><a href="#words">Слова</a><a href="#books">Книги</a><a href="#tenses">Времена</a><a href="#method">Методика</a></nav>
 </div></header>
 
 <section id="words"><div class="wrap">
 <h2>Тренажёр слов</h2>
 <div class="folders" id="levels" role="group" aria-label="Папки по уровням"></div>
 <div class="bar" id="blocks"></div>
+<div class="starts">
+<button class="start" id="mCard"><span class="sn">Карточки</span><span class="ss" id="sCard"></span></button>
+<button class="start" id="mPrac"><span class="sn">Практикум</span><span class="ss" id="sPrac"></span></button>
+<button class="start" id="mList"><span class="sn">Список</span><span class="ss" id="sList"></span></button>
+</div>
 <div class="bar">
-<button id="mCard" class="on">Карточки</button><button id="mList">Список</button><button id="mPrac">Практикум</button>
 <button id="hideBtn">Скрыть перевод</button>
 <button id="unk">Только невыученные</button>
 <button id="notesOnly">С пояснениями</button>
-<span id="popts" hidden><select id="psize" aria-label="Сколько предложений в раунде"><option value="5">По 5 предложений</option><option value="10">По 10 предложений</option><option value="20">По 20 предложений</option></select><button id="pvoice">Озвучивать ответ</button></span>
-<input id="q" type="search" placeholder="Поиск: слово или перевод" aria-label="Поиск">
 </div>
 <div class="prog"><span id="pt"></span><div class="track"><i id="pb"></i></div></div>
-<div id="view"></div>
 <p class="small">Отметки «Знаю» и результаты практикума хранятся только на этом устройстве.</p>
 </div></section>
+
+<section id="books"><div class="wrap">
+<h2>Книги с переводом</h2>
+<p class="lead">14 книг по уровням — от простого пересказа «Питера Пэна» до «Шерлока Холмса» и «Гордости и предубеждения». Нажми на слово — увидишь перевод. Выдели фразу или предложение — переведётся целиком. Место, где ты остановился, запоминается.</p>
+<div class="bkstrip" id="bkStrip" aria-label="Книги"></div>
+<button class="start" id="openLib"><span class="sn">Открыть библиотеку</span><span class="ss">Полки A1, A2, B1, B2, C1</span></button>
+</div></section>
+
+<!-- Библиотека и читалка: отдельные экраны на весь экран. -->
+<div id="lib" hidden role="dialog" aria-modal="true" aria-labelledby="libTitle">
+<div class="fsbar">
+<button id="libBack" class="fsback" aria-label="Назад"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<div class="fshead"><div class="fst" id="libTitle">Книги</div><div class="fsprog"><span>Нажми на обложку, чтобы читать</span></div></div>
+</div>
+<div id="libView"></div>
+</div>
+<div id="rd" hidden role="dialog" aria-modal="true" aria-labelledby="rdTitle">
+<div class="fsbar">
+<button id="rdBack" class="fsback" aria-label="Назад к книгам"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<div class="fshead"><div class="fst" id="rdTitle"></div><div class="fsprog"><span id="rdSub"></span><div class="track"><i id="rdBar"></i></div></div></div>
+<button class="rdbtn" id="rdToc" aria-label="Оглавление">Главы</button>
+<button class="rdbtn" id="rdOpt" aria-label="Настройки чтения">Аа</button>
+</div>
+<div id="rdSheet" hidden></div>
+<div id="rdScroll"><article id="rdText" lang="en"></article><div class="rdnav" id="rdNav"></div></div>
+</div>
+<div id="tp" hidden role="dialog" aria-label="Перевод"><div class="tpin">
+<div class="tph"><div id="tpSrc" lang="en"></div>
+<button id="tpSay" aria-label="Послушать"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+<button id="tpX" aria-label="Закрыть перевод"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div>
+<div id="tpBody" aria-live="polite"></div>
+</div></div>
+
+<!-- Отдельный экран на весь экран: карточки, практикум или список. «←» возвращает к папкам. -->
+<div id="fs" hidden role="dialog" aria-modal="true" aria-labelledby="fsTitle">
+<div class="fsbar">
+<button id="fsBack" class="fsback" aria-label="Назад к папкам"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<div class="fshead"><div id="fsTitle"></div><div class="fsprog"><span id="fsSub"></span><div class="track"><i id="fsBar"></i></div></div></div>
+</div>
+<div id="fsTools">
+<span id="popts" hidden><select id="psize" aria-label="Сколько предложений в раунде"><option value="5">По 5 предложений</option><option value="10">По 10 предложений</option><option value="20">По 20 предложений</option></select><button id="pvoice">Озвучивать ответ</button></span>
+<input id="q" type="search" placeholder="Поиск: слово или перевод" aria-label="Поиск" hidden>
+</div>
+<div id="view"></div>
+</div>
 
 <section id="tenses"><div class="wrap">
 <h2>Времена: 5 выучить, остальные — узнавать</h2>
@@ -1297,6 +1445,19 @@ for (const [blk, txt] of Object.entries(RAW)) for (const line of txt.split('\n')
   const id = blk + ':' + w;
   W.push({ id, blk, w, tr, en, ru, lv: lv || 'A1', note: NOTES[id] || NOTES[w] || '' });
 }
+window.CORE_DICT = W.map(x => [x.w, x.tr]);
+// Перемешанный порядок карточек сохраняется между запусками.
+const W0 = W.slice();
+let shuffled = false;
+try {
+  const ord = JSON.parse(localStorage.getItem('core-order') || 'null');
+  if (Array.isArray(ord) && ord.length) {
+    const r = new Map(ord.map((id, n) => [id, n]));
+    W.sort((a, b) => (r.has(a.id) ? r.get(a.id) : 1e9) - (r.has(b.id) ? r.get(b.id) : 1e9));
+    shuffled = true;
+  }
+} catch (e) {}
+const saveOrder = () => { try { shuffled ? localStorage.setItem('core-order', JSON.stringify(W.map(x => x.id))) : localStorage.removeItem('core-order'); } catch (e) {} };
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* CHECK-BEGIN — проверка перевода: регистр, знаки и сокращения (I'm = I am) не считаются ошибкой */
@@ -1400,9 +1561,15 @@ let known = new Set();
 try { known = new Set(JSON.parse(localStorage.getItem('core-known') || '[]')); } catch (e) {}
 const save = () => { try { localStorage.setItem('core-known', JSON.stringify([...known])); } catch (e) {} };
 
-const S = { blk: 'Все', lv: 'Все', mode: 'card', hide: false, unk: false, q: '', i: 0 };
+const S = { blk: 'Все', lv: 'Все', mode: 'card', hide: false, unk: false, q: '', i: 0, full: false };
 try { Object.assign(S, JSON.parse(localStorage.getItem('core-ui') || '{}')); } catch (e) {}
-const saveUi = () => { try { localStorage.setItem('core-ui', JSON.stringify({ blk: S.blk, lv: S.lv, mode: S.mode, hide: S.hide, unk: S.unk })); } catch (e) {} };
+const saveUi = () => { try { localStorage.setItem('core-ui', JSON.stringify({ blk: S.blk, lv: S.lv, mode: S.mode, hide: S.hide, unk: S.unk, full: S.full })); } catch (e) {} };
+
+// Место в карточках: для каждой папки и группы запоминается слово, на котором остановился.
+let POS = {};
+try { POS = JSON.parse(localStorage.getItem('core-pos') || '{}') || {}; } catch (e) {}
+const posKey = () => [S.lv, S.blk, S.unk ? 1 : 0, S.notes ? 1 : 0].join('|');
+let posFor = null;
 
 const $ = id => document.getElementById(id);
 const blocks = ['Все', ...Object.keys(RAW)];
@@ -1417,9 +1584,11 @@ if (S.lv !== 'Все' && !LEVELS.includes(S.lv)) S.lv = 'Все';
 function say(t) {
   try { const u = new SpeechSynthesisUtterance(t.replace(/[—]/g, '')); u.lang = 'en-US'; u.rate = .9; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {}
 }
+window.CORE_SAY = say;
 
 function pool() {
-  const q = S.q.trim().toLowerCase();
+  // Поиск работает только в списке.
+  const q = S.mode === 'list' ? S.q.trim().toLowerCase() : '';
   return W.filter(x => inBlk(x) && inLv(x) && (!S.unk || !known.has(x.id)) && (!S.notes || x.note) &&
     (!q || (x.w + ' ' + x.tr + ' ' + x.en + ' ' + x.ru).toLowerCase().includes(q)));
 }
@@ -1428,9 +1597,27 @@ function pool() {
 const PS = { stats: {}, alt: {}, size: 10, voice: false };
 try { Object.assign(PS, JSON.parse(localStorage.getItem('core-prac') || '{}')); } catch (e) {}
 const savePrac = () => { try { localStorage.setItem('core-prac', JSON.stringify(PS)); } catch (e) {} };
-let PR = null, pFocus = false;
+let PR = loadPR(), pFocus = false;
 const pKey = () => [S.blk, S.lv, !!S.unk, !!S.notes, PS.size].join('|');
 const pPool = () => W.filter(x => inBlk(x) && inLv(x) && (!S.unk || !known.has(x.id)) && (!S.notes || x.note));
+
+// Начатый раунд Практикума тоже сохраняется: после перезапуска продолжается с того же места.
+function loadPR() {
+  try {
+    const o = JSON.parse(localStorage.getItem('core-round') || 'null');
+    if (!o) return null;
+    const byId = new Map(W.map(x => [x.id, x]));
+    const items = o.items.map(id => byId.get(id)), q = o.q.map(id => byId.get(id));
+    if (items.some(x => !x) || q.some(x => !x)) return null;
+    return { items, q, first: o.first || {}, ans: o.ans || '', res: o.res || null, hint: o.hint || 0, key: o.key, t: 0 };
+  } catch (e) { return null; }
+}
+const savePR = () => {
+  try {
+    localStorage.setItem('core-round', JSON.stringify(PR && { items: PR.items.map(x => x.id), q: PR.q.map(x => x.id),
+      first: PR.first, ans: PR.ans, res: PR.res, hint: PR.hint, key: PR.key }));
+  } catch (e) {}
+};
 
 function newRound(list) {
   if (!list) {
@@ -1494,8 +1681,8 @@ function pAct(a) {
 function renderPrac() {
   if (!PR || PR.key !== pKey()) newRound();
   const total = PR.items.length, done = total - PR.q.length;
-  $('pt').textContent = `Раунд: ${done} из ${total}`;
-  $('pb').style.width = (total ? done / total * 100 : 0) + '%';
+  $('fsSub').textContent = `Раунд: ${done} из ${total}`;
+  $('fsBar').style.width = (total ? done / total * 100 : 0) + '%';
   if (!total) { $('view').innerHTML = '<p>Здесь пусто — всё выучено или ничего не найдено. Выключи «Только невыученные» или выбери другую группу.</p>'; return; }
 
   if (!PR.q.length) {
@@ -1540,6 +1727,43 @@ function renderPrac() {
   }
 }
 
+// Если текст не влезает в карточку, прокручивается только пояснение — слово и пример остаются на виду.
+function fitCard() {
+  const c = $('card'), n = c && c.querySelector('.note');
+  if (!n) return;
+  n.style.maxHeight = ''; n.style.overflowY = '';
+  const over = c.scrollHeight - c.clientHeight;
+  if (over > 0) { n.style.maxHeight = Math.max(70, n.offsetHeight - over) + 'px'; n.style.overflowY = 'auto'; }
+}
+addEventListener('resize', fitCard);
+
+const scopeName = () => (S.lv === 'Все' ? 'Все слова' : S.lv) + (S.blk === 'Все' ? '' : ' · ' + S.blk);
+
+// Подписи на больших кнопках главной: где остановился, как идёт раунд.
+function renderStarts(total) {
+  const P = pool(), j = P.findIndex(y => y.id === POS[posKey()]);
+  $('sCard').textContent = !P.length ? 'Всё выучено' : j > 0 ? `Продолжить: ${j + 1} из ${P.length}` : `${P.length} ${plural(P.length)} · начать`;
+  const live = PR && PR.key === pKey() && PR.q.length && PR.q.length < PR.items.length;
+  $('sPrac').textContent = live ? `Продолжить раунд: ${PR.items.length - PR.q.length} из ${PR.items.length}` : `Переводишь фразы, по ${PS.size}`;
+  $('sList').textContent = `${total} ${plural(total)} одним списком`;
+}
+
+function openFs(mode) {
+  S.mode = mode;
+  if (!S.full) { S.full = true; history.pushState({ fs: 1 }, ''); }
+  saveUi(); pFocus = mode === 'prac'; render();
+  $('view').scrollTop = 0;
+  if (mode !== 'prac') $('fsBack').focus({ preventScroll: true });
+}
+function closeFs() {
+  if (!S.full) return;
+  S.full = false; saveUi(); render();
+  const b = $('m' + { card: 'Card', prac: 'Prac', list: 'List' }[S.mode]), r = b.getBoundingClientRect();
+  // Возвращаемся к папкам и большим кнопкам, даже если страница открылась сразу на карточках.
+  if (r.top < 0 || r.bottom > innerHeight) b.scrollIntoView({ block: 'center' });
+  b.focus({ preventScroll: true });
+}
+
 function render() {
   $('levels').innerHTML = ['Все', ...LEVELS].map(l => {
     const n = W.filter(x => l === 'Все' || x.lv === l).length;
@@ -1550,12 +1774,7 @@ function render() {
     if (!n && b !== 'Все' && b !== S.blk) return '';
     return `<button data-b="${esc(b)}" class="${b === S.blk ? 'on' : ''}">${esc(b)} · ${n}</button>`;
   }).join('');
-  $('mCard').classList.toggle('on', S.mode === 'card');
-  $('mList').classList.toggle('on', S.mode === 'list');
   const pr = S.mode === 'prac';
-  $('mPrac').classList.toggle('on', pr);
-  $('hideBtn').hidden = pr; $('q').hidden = pr; $('popts').hidden = !pr;
-  $('psize').value = String(PS.size); $('pvoice').classList.toggle('on', !!PS.voice);
   $('hideBtn').classList.toggle('on', S.hide);
   $('unk').classList.toggle('on', S.unk);
   $('notesOnly').classList.toggle('on', !!S.notes);
@@ -1563,14 +1782,30 @@ function render() {
   const k = scope.filter(x => known.has(x.id)).length;
   $('pt').textContent = `Выучено ${k} из ${scope.length}`;
   $('pb').style.width = (scope.length ? k / scope.length * 100 : 0) + '%';
-  if (pr) { renderPrac(); return; }
+  renderStarts(scope.length);
+
+  // Отдельный экран: открыт или нет.
+  $('fs').hidden = !S.full;
+  document.documentElement.classList.toggle('fs-open', S.full);
+  if (!S.full) return;
+  $('fs').className = 'm-' + S.mode;
+  $('fsTitle').textContent = { card: 'Карточки', prac: 'Практикум', list: 'Список' }[S.mode] + ' · ' + scopeName();
+  $('fsSub').textContent = `Выучено ${k} из ${scope.length}`;
+  $('fsBar').style.width = (scope.length ? k / scope.length * 100 : 0) + '%';
+  $('popts').hidden = !pr; $('q').hidden = S.mode !== 'list'; $('fsTools').hidden = S.mode === 'card';
+  $('psize').value = String(PS.size); $('pvoice').classList.toggle('on', !!PS.voice);
+  if (pr) { renderPrac(); savePR(); return; }
 
   const P = pool();
   if (!P.length) { $('view').innerHTML = '<p>Здесь пусто — всё выучено или ничего не найдено.</p>'; return; }
   const h = S.hide ? ' hide' : '';
   if (S.mode === 'card') {
+    const pk = posKey();
+    if (pk && pk !== posFor) { const j = P.findIndex(y => y.id === POS[pk]); S.i = j >= 0 ? j : 0; }
+    posFor = pk;
     if (S.i >= P.length) S.i = 0;
     const x = P[S.i];
+    if (pk && POS[pk] !== x.id) { POS[pk] = x.id; try { localStorage.setItem('core-pos', JSON.stringify(POS)); } catch (e) {} }
     $('view').innerHTML = `<div id="card">
       <div class="meta">${esc(x.blk)} · ${S.i + 1} / ${P.length}${known.has(x.id) ? ' · выучено' : ''}</div>
       <div class="w">${esc(x.w)}</div>
@@ -1579,14 +1814,15 @@ function render() {
       <div class="en">${esc(x.en)}</div>
       <div class="ru${h}" data-r>${esc(x.ru)}</div>
     </div>
-    <div class="cardbtns">
+    <div class="cardbtns cgrid">
       <button data-a="prev">← Назад</button>
       <button data-a="say">Послушать</button>
       <button data-a="show">Показать перевод</button>
-      <button data-a="know" class="know">${known.has(x.id) ? 'Убрать из выученных' : 'Знаю'}</button>
+      <button data-a="know" class="know">${known.has(x.id) ? 'Не знаю' : 'Знаю'}</button>
       <button data-a="next">Дальше →</button>
       <button data-a="shuf">Перемешать</button>
-    </div>`;
+    </div>${shuffled ? '<button data-a="order" class="linkbtn">Вернуть обычный порядок</button>' : ''}`;
+    fitCard();
   } else {
     $('view').innerHTML = '<div class="list">' + P.map(x => `<div class="item${known.has(x.id) ? ' k' : ''}">
       <b>${esc(x.w)}</b><span class="tr${h}" data-r>${esc(x.tr)}</span>${x.note ? `<span class="note${h}" data-r>${esc(x.note)}</span>` : ''}
@@ -1598,9 +1834,15 @@ function render() {
 
 $('levels').addEventListener('click', e => { const b = e.target.closest('[data-l]'); if (!b) return; S.lv = b.dataset.l; if (!W.some(x => inLv(x) && inBlk(x))) S.blk = 'Все'; S.i = 0; saveUi(); render(); });
 $('blocks').addEventListener('click', e => { const b = e.target.closest('[data-b]'); if (!b) return; S.blk = b.dataset.b; S.i = 0; saveUi(); render(); });
-$('mCard').onclick = () => { S.mode = 'card'; saveUi(); render(); };
-$('mList').onclick = () => { S.mode = 'list'; saveUi(); render(); };
-$('mPrac').onclick = () => { S.mode = 'prac'; saveUi(); pFocus = true; render(); };
+$('mCard').onclick = () => openFs('card');
+$('mList').onclick = () => openFs('list');
+$('mPrac').onclick = () => openFs('prac');
+// «←», жест «назад» и кнопка «Назад» телефона закрывают экран и возвращают к папкам.
+$('fsBack').onclick = () => { if (history.state && history.state.fs) history.back(); else closeFs(); };
+// Браузер не должен сам прокручивать страницу при «назад» — куда вернуться, решает closeFs.
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+addEventListener('popstate', () => { if (S.full && !(history.state && history.state.fs)) closeFs(); });
+if (S.full && !(history.state && history.state.fs)) history.pushState({ fs: 1 }, '');
 $('psize').onchange = e => { PS.size = +e.target.value; savePrac(); pFocus = true; render(); };
 $('pvoice').onclick = () => { PS.voice = !PS.voice; savePrac(); render(); };
 $('hideBtn').onclick = () => { S.hide = !S.hide; saveUi(); render(); };
@@ -1627,7 +1869,9 @@ $('view').addEventListener('click', e => {
       if (known.has(x.id)) known.delete(x.id); else { known.add(x.id); if (!S.unk) S.i = (S.i + 1) % P.length; }
       save();
     }
-    if (act === 'shuf') { for (let i = W.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [W[i], W[j]] = [W[j], W[i]]; } S.i = 0; }
+    if (act === 'shuf') { for (let i = W.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [W[i], W[j]] = [W[j], W[i]]; } shuffled = true; }
+    if (act === 'order') { W.splice(0, W.length, ...W0); shuffled = false; }
+    if (act === 'shuf' || act === 'order') { saveOrder(); POS = {}; posFor = null; S.i = 0; }
     render(); return;
   }
   const s = e.target.closest('[data-say]');
@@ -1642,7 +1886,8 @@ $('view').addEventListener('keydown', e => {
 });
 
 document.addEventListener('keydown', e => {
-  if (S.mode !== 'card' || e.target.tagName === 'INPUT') return;
+  if (e.key === 'Escape' && S.full) { $('fsBack').click(); return; }
+  if (S.mode !== 'card' || !S.full || e.target.tagName === 'INPUT') return;
   const P = pool(); if (!P.length) return;
   if (e.key === 'ArrowRight') { S.i = (S.i + 1) % P.length; render(); }
   if (e.key === 'ArrowLeft') { S.i = (S.i - 1 + P.length) % P.length; render(); }
@@ -1876,6 +2121,322 @@ $('plan').innerHTML = PLAN.map(([n, h, t]) => `<div><div class="big">${n}</div><
 
 $('cnt').textContent = W.length;
 render();
+}
+</script>
+<script>
+{
+/* READER-BEGIN — библиотека, читалка и перевод */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const BOOKS = [{"id": "peter-pan-easy", "t": "Peter Pan", "ru": "Питер Пэн", "a": "пересказ по Дж. Барри", "lv": "A1", "ch": 6, "wd": 787, "bg": "#22357f", "svg": "\u003ccircle cx=\"76\" cy=\"20\" r=\"12\" fill=\"#ffe27a\"/>\u003ccircle cx=\"81\" cy=\"16\" r=\"11\" fill=\"#22357f\"/>\u003cpath d=\"M40 14l4.5 10.5 11.5 1-8.7 7.6 2.6 11.2L40 38.4l-9.9 5.9 2.6-11.2-8.7-7.6 11.5-1z\" fill=\"#ffe27a\"/>\u003ccircle cx=\"18\" cy=\"16\" r=\"1.8\" fill=\"#fff\"/>\u003ccircle cx=\"62\" cy=\"50\" r=\"1.6\" fill=\"#fff\"/>\u003ccircle cx=\"24\" cy=\"58\" r=\"1.4\" fill=\"#fff\"/>\u003ccircle cx=\"86\" cy=\"52\" r=\"1.6\" fill=\"#fff\"/>", "u": "Глава"}, {"id": "oz-easy", "t": "The Wizard of Oz", "ru": "Волшебник страны Оз", "a": "пересказ по Л. Ф. Бауму", "lv": "A1", "ch": 6, "wd": 826, "bg": "#0e8a5c", "svg": "\u003cpath d=\"M38 44V26l4-7 4 7v18zM47 44V14l4-8 4 8v30zM57 44V24l4-7 4 7v20z\" fill=\"#9dffc8\"/>\u003cpath d=\"M50 72C32 64 68 57 50 46\" stroke=\"#ffd23f\" stroke-width=\"11\" fill=\"none\" stroke-linecap=\"round\"/>", "u": "Глава"}, {"id": "peter-rabbit", "t": "The Tale of Peter Rabbit", "ru": "Кролик Питер", "a": "Beatrix Potter", "lv": "A2", "ch": 1, "wd": 948, "bg": "#3f78b8", "svg": "\u003cellipse cx=\"41\" cy=\"26\" rx=\"6.5\" ry=\"18\" fill=\"#f4efe6\"/>\u003cellipse cx=\"59\" cy=\"26\" rx=\"6.5\" ry=\"18\" fill=\"#f4efe6\"/>\u003cellipse cx=\"41\" cy=\"27\" rx=\"3\" ry=\"12\" fill=\"#f6b3c4\"/>\u003cellipse cx=\"59\" cy=\"27\" rx=\"3\" ry=\"12\" fill=\"#f6b3c4\"/>\u003ccircle cx=\"50\" cy=\"55\" r=\"18\" fill=\"#f4efe6\"/>\u003ccircle cx=\"43\" cy=\"52\" r=\"2.4\" fill=\"#2a2a2a\"/>\u003ccircle cx=\"57\" cy=\"52\" r=\"2.4\" fill=\"#2a2a2a\"/>\u003cellipse cx=\"50\" cy=\"60\" rx=\"3.4\" ry=\"2.4\" fill=\"#e27a96\"/>", "u": "Глава"}, {"id": "aesop", "t": "The Aesop for Children", "ru": "Басни Эзопа", "a": "Aesop", "lv": "A2", "ch": 147, "wd": 25622, "bg": "#c4523b", "svg": "\u003cpath d=\"M50 10v12\" stroke=\"#5a3a1a\" stroke-width=\"3\"/>\u003cpath d=\"M52 16c10-8 22-6 26 2-10 4-18 4-26-2z\" fill=\"#7fbf4d\"/>\u003cg fill=\"#5b2a5e\">\u003ccircle cx=\"38\" cy=\"30\" r=\"7.5\"/>\u003ccircle cx=\"52\" cy=\"30\" r=\"7.5\"/>\u003ccircle cx=\"66\" cy=\"30\" r=\"7.5\"/>\u003ccircle cx=\"45\" cy=\"43\" r=\"7.5\"/>\u003ccircle cx=\"59\" cy=\"43\" r=\"7.5\"/>\u003ccircle cx=\"52\" cy=\"56\" r=\"7.5\"/>\u003c/g>\u003ccircle cx=\"36\" cy=\"28\" r=\"2\" fill=\"#ffffff66\"/>", "u": "Басня"}, {"id": "dolittle", "t": "The Story of Doctor Dolittle", "ru": "Доктор Дулиттл", "a": "Hugh Lofting", "lv": "B1", "ch": 21, "wd": 24667, "bg": "#137a84", "svg": "\u003cpath d=\"M50 20c13 0 19 10 19 25s-8 29-19 35c-11-6-19-21-19-35s6-25 19-25z\" fill=\"#8fd14f\"/>\u003cpath d=\"M38 46c7 5 11 15 9 28-9-6-13-17-9-28z\" fill=\"#e8483b\"/>\u003ccircle cx=\"55\" cy=\"34\" r=\"4\" fill=\"#fff\"/>\u003ccircle cx=\"56\" cy=\"34\" r=\"2\" fill=\"#222\"/>\u003cpath d=\"M66 36l11 5-11 6z\" fill=\"#ffb02e\"/>", "u": "Глава"}, {"id": "oz", "t": "The Wonderful Wizard of Oz", "ru": "Удивительный волшебник из страны Оз", "a": "L. Frank Baum", "lv": "B1", "ch": 24, "wd": 39109, "bg": "#2b6b1e", "svg": "\u003cpath d=\"M30 26h40l13 15-33 37-33-37z\" fill=\"#8cffbe\"/>\u003cpath d=\"M30 26l8 15h24l8-15M17 41h66M38 41l12 37 12-37\" stroke=\"#2b6b1e\" stroke-width=\"2\" fill=\"none\" stroke-linejoin=\"round\"/>", "u": "Глава"}, {"id": "alice", "t": "Alice's Adventures in Wonderland", "ru": "Алиса в Стране чудес", "a": "Lewis Carroll", "lv": "B2", "ch": 12, "wd": 26209, "bg": "#2e5cb0", "svg": "\u003cg transform=\"rotate(-12 38 40)\">\u003crect x=\"23\" y=\"17\" width=\"31\" height=\"45\" rx=\"4\" fill=\"#fff\"/>\u003cpath d=\"M38.5 47c-6-5-9.5-8-9.5-12a4.7 4.7 0 0 1 9.5-1.2A4.7 4.7 0 0 1 48 35c0 4-3.5 7-9.5 12z\" fill=\"#e0352b\"/>\u003c/g>\u003crect x=\"63\" y=\"29\" width=\"7\" height=\"6\" rx=\"2\" fill=\"#ffd84d\"/>\u003ccircle cx=\"66.5\" cy=\"51\" r=\"16\" fill=\"#ffd84d\"/>\u003ccircle cx=\"66.5\" cy=\"51\" r=\"12\" fill=\"#fff\"/>\u003cpath d=\"M66.5 51v-8M66.5 51l6 3\" stroke=\"#222\" stroke-width=\"2.2\" stroke-linecap=\"round\"/>", "u": "Глава"}, {"id": "peter-pan", "t": "Peter Pan", "ru": "Питер Пэн", "a": "J. M. Barrie", "lv": "B2", "ch": 17, "wd": 47017, "bg": "#101c45", "svg": "\u003cpath d=\"M68 10l3.4 8 8.6.8-6.5 5.7 2 8.4-7.5-4.5-7.5 4.5 2-8.4-6.5-5.7 8.6-.8z\" fill=\"#ffe27a\"/>\u003cpath d=\"M32 18v32a13 13 0 1 0 13-13\" stroke=\"#cfd6e6\" stroke-width=\"5.5\" fill=\"none\" stroke-linecap=\"round\"/>\u003ccircle cx=\"20\" cy=\"70\" r=\"1.6\" fill=\"#fff\"/>\u003ccircle cx=\"82\" cy=\"58\" r=\"1.6\" fill=\"#fff\"/>\u003ccircle cx=\"58\" cy=\"76\" r=\"1.3\" fill=\"#fff\"/>", "u": "Глава"}, {"id": "just-so", "t": "Just So Stories", "ru": "Просто сказки", "a": "Rudyard Kipling", "lv": "B2", "ch": 12, "wd": 28644, "bg": "#dc8418", "svg": "\u003cg fill=\"#7a4210\">\u003ccircle cx=\"26\" cy=\"22\" r=\"4\"/>\u003ccircle cx=\"52\" cy=\"16\" r=\"4\"/>\u003ccircle cx=\"76\" cy=\"26\" r=\"4\"/>\u003ccircle cx=\"38\" cy=\"44\" r=\"4\"/>\u003ccircle cx=\"64\" cy=\"48\" r=\"4\"/>\u003ccircle cx=\"24\" cy=\"66\" r=\"4\"/>\u003ccircle cx=\"50\" cy=\"72\" r=\"4\"/>\u003ccircle cx=\"80\" cy=\"70\" r=\"4\"/>\u003c/g>\u003cg fill=\"none\" stroke=\"#3b1f06\" stroke-width=\"3.2\" stroke-dasharray=\"7 4\">\u003ccircle cx=\"26\" cy=\"22\" r=\"8.5\"/>\u003ccircle cx=\"52\" cy=\"16\" r=\"8.5\"/>\u003ccircle cx=\"76\" cy=\"26\" r=\"8.5\"/>\u003ccircle cx=\"38\" cy=\"44\" r=\"8.5\"/>\u003ccircle cx=\"64\" cy=\"48\" r=\"8.5\"/>\u003ccircle cx=\"24\" cy=\"66\" r=\"8.5\"/>\u003ccircle cx=\"50\" cy=\"72\" r=\"8.5\"/>\u003ccircle cx=\"80\" cy=\"70\" r=\"8.5\"/>\u003c/g>", "u": "Рассказ"}, {"id": "jungle-book", "t": "The Jungle Book", "ru": "Книга джунглей", "a": "Rudyard Kipling", "lv": "B2", "ch": 7, "wd": 50770, "bg": "#1c5233", "svg": "\u003cpath d=\"M14 84C14 44 44 18 84 8 74 44 52 74 14 84z\" fill=\"#3fa65b\"/>\u003cpath d=\"M14 84C40 56 60 34 84 8\" stroke=\"#1c5233\" stroke-width=\"2.5\" fill=\"none\"/>\u003cpath d=\"M86 84C84 58 70 40 46 32c4 26 18 44 40 52z\" fill=\"#6cc96f\"/>\u003cpath d=\"M86 84C74 62 62 46 46 32\" stroke=\"#1c5233\" stroke-width=\"2\" fill=\"none\"/>", "u": "Рассказ"}, {"id": "tom-sawyer", "t": "The Adventures of Tom Sawyer", "ru": "Приключения Тома Сойера", "a": "Mark Twain", "lv": "C1", "ch": 35, "wd": 69717, "bg": "#8a5528", "svg": "\u003crect x=\"10\" y=\"44\" width=\"80\" height=\"7\" fill=\"#5e3816\"/>\u003crect x=\"10\" y=\"66\" width=\"80\" height=\"7\" fill=\"#5e3816\"/>\u003cg fill=\"#f6f1e7\">\u003cpath d=\"M14 88V30l5-7 5 7v58z\"/>\u003cpath d=\"M29 88V30l5-7 5 7v58z\"/>\u003cpath d=\"M44 88V30l5-7 5 7v58z\"/>\u003cpath d=\"M59 88V30l5-7 5 7v58z\"/>\u003c/g>\u003cg fill=\"#c9a77f\">\u003cpath d=\"M74 88V30l5-7 5 7v58z\"/>\u003c/g>", "u": "Глава"}, {"id": "sherlock", "t": "The Adventures of Sherlock Holmes", "ru": "Приключения Шерлока Холмса", "a": "Arthur Conan Doyle", "lv": "C1", "ch": 12, "wd": 104347, "bg": "#6a1c1c", "svg": "\u003ccircle cx=\"44\" cy=\"38\" r=\"17\" fill=\"#f0e6d244\" stroke=\"#f0e6d2\" stroke-width=\"5.5\"/>\u003cpath d=\"M57 51l17 17\" stroke=\"#f0e6d2\" stroke-width=\"8\" stroke-linecap=\"round\"/>\u003cpath d=\"M36 30a10 10 0 0 1 9-5\" stroke=\"#fff\" stroke-width=\"2.5\" fill=\"none\" stroke-linecap=\"round\"/>", "u": "Рассказ"}, {"id": "dorian-gray", "t": "The Picture of Dorian Gray", "ru": "Портрет Дориана Грея", "a": "Oscar Wilde", "lv": "C1", "ch": 21, "wd": 78884, "bg": "#3b2948", "svg": "\u003crect x=\"29\" y=\"12\" width=\"42\" height=\"58\" fill=\"#1f1528\" stroke=\"#e3b341\" stroke-width=\"6\"/>\u003ccircle cx=\"50\" cy=\"34\" r=\"8.5\" fill=\"#e8d9c4\"/>\u003cpath d=\"M35 66c2-13 8-18 15-18s13 5 15 18z\" fill=\"#e8d9c4\"/>", "u": "Глава"}, {"id": "pride", "t": "Pride and Prejudice", "ru": "Гордость и предубеждение", "a": "Jane Austen", "lv": "C1", "ch": 61, "wd": 121571, "bg": "#a8445f", "svg": "\u003cpath d=\"M50 50v38\" stroke=\"#2f7d4a\" stroke-width=\"3.2\"/>\u003cpath d=\"M50 72c-9-7-16-5-18 0 7 5 13 5 18 0zM50 64c9-7 16-5 18 0-7 5-13 5-18 0z\" fill=\"#46a565\"/>\u003ccircle cx=\"50\" cy=\"34\" r=\"17\" fill=\"#f7d4de\"/>\u003cpath d=\"M50 24c7 0 10 7 5 11s-12 1-11-5 6-6 6-6M42 36c2 6 12 8 16 2\" fill=\"none\" stroke=\"#a8445f\" stroke-width=\"2.4\" stroke-linecap=\"round\"/>", "u": "Глава"}];
+const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1'];
+const LVL = {
+  A1: 'Простые пересказы: настоящее время, короткие предложения',
+  A2: 'Короткие сказки и басни в оригинале',
+  B1: 'Детские повести в оригинале',
+  B2: 'Классика для подростков: длиннее фразы, больше редких слов',
+  C1: 'Взрослая классика XIX века'
+};
+const store = {
+  get(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+const POS = store.get('rd-pos', {});
+const R = { lib: false, rd: false, book: null, data: null, c: 0, fs: store.get('rd-fs', 19) };
+const inClaude = () => !!(window.claude && typeof window.claude.use === 'function');
+
+/* ---------- обложки и полки ---------- */
+const cover = b => `<button class="cv" data-b="${b.id}" style="--cv:${b.bg}" aria-label="${esc(b.t)} — ${esc(b.ru)}, уровень ${b.lv}"><svg viewBox="0 0 100 90" aria-hidden="true">${b.svg}</svg><span class="cvl">${b.lv}</span><b>${esc(b.t)}</b><i>${esc(b.a)}</i></button>`;
+function progTxt(b) {
+  const p = POS[b.id];
+  if (!p) return `${b.ru} · не начата`;
+  if (p.done) return `${b.ru} · <b>прочитана</b>`;
+  return b.ch > 1 ? `${b.ru} · <b>${b.u} ${p.c + 1} из ${b.ch}</b>` : `${b.ru} · <b>прочитано ${Math.round((p.f || 0) * 100)}%</b>`;
+}
+function renderStrip() { $('bkStrip').innerHTML = BOOKS.map(cover).join(''); }
+function renderLib() {
+  $('libView').innerHTML = '<div class="libin">' + LEVELS.map(lv => {
+    const bs = BOOKS.filter(b => b.lv === lv);
+    return bs.length ? `<section class="shelf" aria-label="Уровень ${lv}"><h3>${lv}<span>${LVL[lv]}</span></h3><div class="cvs">${bs.map(b => `<div>${cover(b)}<div class="bkp">${progTxt(b)}</div></div>`).join('')}</div></section>` : '';
+  }).join('') + '<p class="libnote">Книги уровней A2–C1 — оригиналы, давно перешедшие в общественное достояние; уровень указан примерно. Пересказы для A1 написаны специально для этого тренажёра.</p></div>';
+}
+
+/* ---------- экраны и кнопка «Назад» ---------- */
+function show() {
+  $('lib').hidden = !R.lib;
+  $('rd').hidden = !R.rd;
+  document.documentElement.classList.toggle('lib-open', R.lib || R.rd);
+  if (!R.rd) { closeTp(); $('rdSheet').hidden = true; }
+  if (R.lib && !R.rd) renderLib();
+  if (!R.lib && !R.rd) renderStrip();
+  store.set('rd-state', { lib: R.lib, rd: R.rd, book: R.book ? R.book.id : null });
+}
+function openLib() {
+  if (!R.lib) { history.pushState({ lib: 1 }, ''); R.lib = true; }
+  R.rd = false; show(); $('libBack').focus();
+}
+function openBook(id) {
+  if (!R.lib) { history.pushState({ lib: 1 }, ''); R.lib = true; }
+  history.pushState({ lib: 1, rd: 1 }, ''); R.rd = true;
+  loadBook(id); $('rdBack').focus();
+}
+addEventListener('popstate', () => {
+  const st = history.state || {};
+  if (st.fs) return;
+  if (R.rd && !st.rd) { clearTimeout(posT); savePos(); }
+  R.lib = !!st.lib; R.rd = !!st.rd;
+  show();
+});
+$('libBack').onclick = () => history.back();
+$('rdBack').onclick = () => history.back();
+$('openLib').onclick = openLib;
+document.addEventListener('click', e => {
+  const b = e.target.closest('.cv');
+  if (b && (b.closest('#bkStrip') || b.closest('#libView'))) openBook(b.dataset.b);
+});
+
+/* ---------- чтение ---------- */
+async function loadBook(id) {
+  const b = BOOKS.find(x => x.id === id);
+  if (!b) { history.back(); return; }
+  R.book = b; R.data = null; R.c = 0;
+  $('rdTitle').textContent = b.t;
+  $('rdSub').textContent = 'Открываю книгу…';
+  $('rdBar').style.width = '0%';
+  $('rdText').innerHTML = ''; $('rdNav').innerHTML = '';
+  $('rdText').style.setProperty('--rdfs', R.fs + 'px');
+  show();
+  try {
+    const r = await fetch(`books/${id}.json`);
+    if (!r.ok) throw new Error(r.status);
+    const d = await r.json();
+    if (!d || !Array.isArray(d.chapters) || !d.chapters.length) throw new Error('bad');
+    if (R.book !== b) return;
+    R.data = d;
+    const p = POS[id] || { c: 0, f: 0 };
+    renderChapter(Math.min(Math.max(0, p.c | 0), d.chapters.length - 1), +p.f || 0);
+  } catch (e) {
+    if (R.book !== b) return;
+    $('rdSub').textContent = '';
+    $('rdText').innerHTML = '<p class="rderr">Не получилось открыть книгу. Проверь интернет и нажми на обложку ещё раз.</p>';
+  }
+}
+function renderChapter(c, f) {
+  const b = R.book, d = R.data, n = d.chapters.length, ch = d.chapters[c];
+  R.c = c; closeTp(); $('rdSheet').hidden = true;
+  const paras = Array.isArray(ch.p) ? ch.p : [];
+  $('rdText').innerHTML = (c === 0 ? `<p class="rdmeta" lang="ru">${esc(b.a)} · ${esc(b.ru)} · уровень ${b.lv}</p>` : '') +
+    `<h2>${esc(ch.t || '')}</h2>` + paras.map(p => `<p>${esc(p).replace(/\n/g, '<br>')}</p>`).join('');
+  $('rdNav').innerHTML = (c > 0 ? `<button data-go="${c - 1}">← Назад</button>` : '') +
+    (c < n - 1 ? `<button class="next" data-go="${c + 1}">Дальше →</button>` : `<button class="next" data-go="end">Книга закончилась · к полкам</button>`);
+  $('rdSub').textContent = n > 1 ? `${b.u} ${c + 1} из ${n}` : '';
+  const sc = $('rdScroll');
+  sc.scrollTop = 0;
+  requestAnimationFrame(() => { sc.scrollTop = (f || 0) * Math.max(0, sc.scrollHeight - sc.clientHeight); updProg(); savePos(); });
+}
+function frac() { const sc = $('rdScroll'), m = sc.scrollHeight - sc.clientHeight; return m > 0 ? Math.min(1, Math.max(0, sc.scrollTop / m)) : 0; }
+function updProg() { const n = R.data ? R.data.chapters.length : 1; $('rdBar').style.width = ((R.c + frac()) / n * 100).toFixed(1) + '%'; }
+function savePos() {
+  if (!R.book || !R.data || $('rd').hidden) return;
+  const id = R.book.id, n = R.data.chapters.length, f = frac(), old = POS[id] || {};
+  POS[id] = { c: R.c, f: +f.toFixed(4), done: !!old.done || (R.c === n - 1 && f > .97) };
+  store.set('rd-pos', POS);
+}
+let posT = 0;
+$('rdScroll').addEventListener('scroll', () => { updProg(); clearTimeout(posT); posT = setTimeout(savePos, 250); }, { passive: true });
+$('rdNav').addEventListener('click', e => {
+  const g = e.target.closest('button'); if (!g) return;
+  if (g.dataset.go === 'end') { POS[R.book.id] = { c: R.c, f: 1, done: true }; store.set('rd-pos', POS); history.back(); return; }
+  renderChapter(+g.dataset.go, 0);
+});
+
+/* ---------- оглавление и настройки ---------- */
+function sheet(kind) {
+  const el = $('rdSheet');
+  if (!el.hidden && el.dataset.k === kind) { el.hidden = true; return; }
+  el.dataset.k = kind; closeTp();
+  if (kind === 'toc') {
+    const d = R.data; if (!d) return;
+    el.innerHTML = `<h4>Оглавление</h4><div class="toc">${d.chapters.map((c, i) => `<button data-c="${i}"${i === R.c ? ' class="on" aria-current="true"' : ''}>${i + 1}. ${esc(c.t || '')}</button>`).join('')}</div>`;
+    el.hidden = false;
+    const cur = el.querySelector('.on'); if (cur) cur.scrollIntoView({ block: 'center' });
+  } else {
+    el.innerHTML = `<h4>Размер текста</h4><div class="row"><button data-fs="-1" aria-label="Мельче">A−</button><button data-fs="1" aria-label="Крупнее">A+</button><span id="fsVal">${R.fs}px</span></div><hr>
+<h4>Перевод</h4><p>Нажми на слово — увидишь перевод. Выдели фразу или целое предложение — переведётся всё выделенное.</p>`;
+    el.hidden = false;
+  }
+}
+$('rdToc').onclick = () => sheet('toc');
+$('rdOpt').onclick = () => sheet('opt');
+$('rdSheet').addEventListener('click', e => {
+  const t = e.target.closest('button'); if (!t) return;
+  if (t.dataset.c) { renderChapter(+t.dataset.c, 0); return; }
+  if (t.dataset.fs) {
+    const sc = $('rdScroll'), f = frac();
+    R.fs = Math.min(28, Math.max(15, R.fs + +t.dataset.fs)); store.set('rd-fs', R.fs);
+    $('rdText').style.setProperty('--rdfs', R.fs + 'px'); $('fsVal').textContent = R.fs + 'px';
+    sc.scrollTop = f * Math.max(0, sc.scrollHeight - sc.clientHeight);
+  }
+});
+
+/* ---------- словарь тренажёра ---------- */
+const DICT = new Map();
+for (const [w, tr] of (window.CORE_DICT || [])) {
+  const base = w.replace(/\(.*?\)/g, '').trim();
+  const forms = ((w.match(/\((.*?)\)/) || [])[1] || '').split(/[,\/]/).map(x => x.trim()).filter(Boolean);
+  for (const k of base.split(/\s*\/\s*/).concat(forms)) {
+    const key = k.toLowerCase().replace(/’/g, "'").replace(/[.!?]+$/, '');
+    if (!key) continue;
+    const a = DICT.get(key) || [];
+    if (!a.some(x => x.w === w)) a.push({ w, tr });
+    DICT.set(key, a);
+  }
+}
+function dictLook(raw) {
+  const w = raw.toLowerCase().replace(/’/g, "'").replace(/^[^a-z]+|[^a-z]+$/g, '');
+  if (!w) return null;
+  if (DICT.has(w)) return { key: w, items: DICT.get(w), exact: true, sure: true };
+  const c = [], cap = /^[A-Z][a-z]/.test(raw.trim());
+  const add = x => { if (x && x.length > 1) c.push(x); };
+  const IRR = { is: 'be', am: 'be', are: 'be', being: 'be', "isn't": 'be', "aren't": 'be', "wasn't": 'be', "weren't": 'be', has: 'have', having: 'have', "hasn't": 'have', "haven't": 'have', does: 'do', doing: 'do', "doesn't": 'do', "don't": 'do', "didn't": 'do' };
+  if (IRR[w] && DICT.has(IRR[w])) return { key: IRR[w], items: DICT.get(IRR[w]), exact: false, sure: true };
+  if (w.endsWith("'s")) add(w.slice(0, -2));
+  if (w.length >= 4 && /s$/.test(w) && !/(ss|us|is)$/.test(w)) {
+    if (/ies$/.test(w)) add(w.slice(0, -3) + 'y');
+    if (/(sh|ch|x|z|o)es$/.test(w)) add(w.slice(0, -2));
+    add(w.slice(0, -1));
+  }
+  if (!cap) {
+    if (w.length >= 5 && /ied$/.test(w)) add(w.slice(0, -3) + 'y');
+    if (w.length >= 5 && /ed$/.test(w)) { if (/([b-df-hj-np-tv-z])\1ed$/.test(w)) add(w.slice(0, -3)); add(w.slice(0, -2)); add(w.slice(0, -1)); }
+    if (w.length >= 6 && /ing$/.test(w)) { if (/([b-df-hj-np-tv-z])\1ing$/.test(w)) add(w.slice(0, -4)); add(w.slice(0, -3)); add(w.slice(0, -3) + 'e'); }
+  }
+  for (const k of c) if (DICT.has(k)) return { key: k, items: DICT.get(k), exact: false, sure: false };
+  return null;
+}
+
+/* ---------- переводчики ---------- */
+const TRC = new Map(store.get('rd-tr', []));
+const remember = (k, v) => { TRC.set(k, v); if (TRC.size > 400) TRC.delete(TRC.keys().next().value); store.set('rd-tr', [...TRC]); };
+async function viaMyMemory(text) {
+  const k = 'mm|' + text; if (TRC.has(k)) return TRC.get(k);
+  let q = text; if (q.length > 450) q = q.slice(0, 450).replace(/\s+\S*$/, '');
+  const r = await fetch('https://api.mymemory.translated.net/get?langpair=en%7Cru&q=' + encodeURIComponent(q));
+  if (!r.ok) throw { code: 'net' };
+  const d = await r.json();
+  if (d.quotaFinished) throw { code: 'quota' };
+  const t = d.responseData && d.responseData.translatedText;
+  if (Number(d.responseStatus) !== 200 || typeof t !== 'string' || !t) throw { code: 'bad' };
+  const v = new DOMParser().parseFromString(t, 'text/html').body.textContent.trim();
+  if (!/[A-Za-zА-Яа-яЁё]/.test(v)) throw { code: 'bad' };
+  remember(k, v); return v;
+}
+const MM_ERR = { quota: 'Лимит переводов на сегодня закончился — попробуй завтра.', net: 'Нет связи — проверь интернет.', bad: 'Не получилось перевести.' };
+
+/* ---------- окно перевода ---------- */
+let T = null, seq = 0;
+function showTp(text, ctx, kind, range) {
+  T = { id: ++seq, text, ctx, kind, dict: null, mm: null };
+  const ph = text.toLowerCase().replace(/’/g, "'").replace(/[.!?,;:]+$/, '');
+  T.dict = kind === 'word' ? dictLook(text) : (DICT.has(ph) ? { key: ph, items: DICT.get(ph), exact: true, sure: true } : null);
+  // Внутри Claude страница не может обращаться к переводчику — там только словарь тренажёра.
+  if (kind === 'phrase' || !T.dict || !T.dict.sure) T.mm = inClaude() ? { st: 'off' } : { st: 'load' };
+  $('tpSrc').textContent = text.length > 240 ? text.slice(0, 240) + '…' : text;
+  drawTp(); $('tp').hidden = false; $('rd').classList.add('tp-open');
+  if (range) { const rc = range.getBoundingClientRect(), top = $('tp').querySelector('.tpin').getBoundingClientRect().top; if (rc.bottom > top - 8) $('rdScroll').scrollBy({ top: rc.bottom - top + 40 }); }
+  const my = T;
+  if (my.mm && my.mm.st === 'load') viaMyMemory(text).then(v => { my.mm = { st: 'ok', v }; }, e => { my.mm = { st: 'err', v: MM_ERR[e && e.code] || MM_ERR.net }; }).then(() => { if (T === my) drawTp(); });
+}
+function drawTp() {
+  if (!T) return;
+  const row = (l, v) => `<div class="tpr"><div class="tpl">${l}</div>${v}</div>`;
+  let h = '';
+  if (T.dict) {
+    const d = T.dict;
+    h += row(d.exact ? 'Словарь тренажёра' : d.sure ? `Словарь тренажёра · форма слова ${esc(d.key)}` : `Словарь тренажёра · возможно, форма слова ${esc(d.key)}`,
+      `<div class="tpv">${d.items.map(x => `<b>${esc(x.w)}</b> — ${esc(x.tr)}`).join('<br>')}</div>`);
+  }
+  if (T.mm && !(T.dict && (T.mm.st === 'err' || T.mm.st === 'off'))) {
+    const m = T.mm;
+    h += row('Перевод', m.st === 'ok' ? `<div class="tpv">${esc(m.v)}</div>` : m.st === 'load' ? '<div class="tpv ld">Перевожу…</div>' :
+      m.st === 'off' ? '<div class="tpv ld">На этой странице переводятся только слова из словаря тренажёра. Полный перевод — в приложении на телефоне.</div>' : `<div class="tpv er">${esc(m.v)}</div>`);
+  }
+  $('tpBody').innerHTML = h;
+}
+function closeTp() {
+  $('tp').hidden = true; T = null; lastSel = ''; $('rd').classList.remove('tp-open');
+  try { if (window.CSS && CSS.highlights) CSS.highlights.delete('rdw'); } catch (e) {}
+}
+$('tpX').onclick = () => { closeTp(); try { getSelection().removeAllRanges(); } catch (e) {} };
+$('tpSay').onclick = () => { if (T && window.CORE_SAY) window.CORE_SAY(T.text); };
+
+/* ---------- нажатие на слово и выделение ---------- */
+const isW = ch => /[A-Za-z'’-]/.test(ch);
+function wordAt(x, y) {
+  let node, off;
+  if (document.caretRangeFromPoint) { const r = document.caretRangeFromPoint(x, y); if (!r) return null; node = r.startContainer; off = r.startOffset; }
+  else if (document.caretPositionFromPoint) { const p = document.caretPositionFromPoint(x, y); if (!p) return null; node = p.offsetNode; off = p.offset; }
+  if (!node || node.nodeType !== 3 || !$('rdText').contains(node)) return null;
+  const t = node.data;
+  let a = off, z = off;
+  while (a > 0 && isW(t[a - 1])) a--;
+  while (z < t.length && isW(t[z])) z++;
+  while (a < z && /['’-]/.test(t[a])) a++;
+  while (z > a && /['’-]/.test(t[z - 1])) z--;
+  if (z <= a || !/[A-Za-z]/.test(t.slice(a, z))) return null;
+  const range = document.createRange(); range.setStart(node, a); range.setEnd(node, z);
+  const hit = [...range.getClientRects()].some(r => x >= r.left - 3 && x <= r.right + 3 && y >= r.top - 3 && y <= r.bottom + 3);
+  return hit ? { word: t.slice(a, z), range, node } : null;
+}
+function ctxOf(node, text) {
+  const el = node && (node.nodeType === 3 ? node.parentElement : node);
+  const p = el && el.closest('#rdText p, #rdText h2');
+  let c = p ? p.textContent.replace(/\s+/g, ' ').trim() : text;
+  if (c.length > 700) { const i = Math.max(0, c.indexOf(text)); c = c.slice(Math.max(0, i - 300), i + text.length + 300); }
+  return c;
+}
+$('rdText').addEventListener('click', e => {
+  $('rdSheet').hidden = true;
+  const s = getSelection(); if (s && !s.isCollapsed) return;
+  const w = wordAt(e.clientX, e.clientY);
+  if (!w) { closeTp(); return; }
+  try { if (window.Highlight && window.CSS && CSS.highlights) CSS.highlights.set('rdw', new Highlight(w.range)); } catch (er) {}
+  lastSel = '';
+  showTp(w.word, ctxOf(w.node, w.word), 'word', w.range);
+});
+let selT = 0, lastSel = '';
+function onSel() {
+  if (!R.rd) return;
+  const s = getSelection(); if (!s || s.isCollapsed || !s.rangeCount) { lastSel = ''; return; }
+  const r = s.getRangeAt(0); if (!$('rdText').contains(r.commonAncestorContainer)) return;
+  let t = s.toString().replace(/\s+/g, ' ').trim();
+  if (!/[A-Za-z]/.test(t) || t === lastSel) return;
+  lastSel = t;
+  if (t.length > 1200) t = t.slice(0, 1200);
+  try { if (window.CSS && CSS.highlights) CSS.highlights.delete('rdw'); } catch (e) {}
+  showTp(t, ctxOf(r.startContainer, t), /^[A-Za-z'’-]+$/.test(t) ? 'word' : 'phrase');
+}
+document.addEventListener('selectionchange', () => { if (!R.rd) return; clearTimeout(selT); selT = setTimeout(onSel, 700); });
+$('rdText').addEventListener('mouseup', () => { clearTimeout(selT); selT = setTimeout(onSel, 60); });
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape' || !(R.lib || R.rd)) return;
+  if (!$('tp').hidden) { closeTp(); return; }
+  if (!$('rdSheet').hidden) { $('rdSheet').hidden = true; return; }
+  history.back();
+});
+
+/* ---------- запуск: открываем то, что было открыто ---------- */
+renderStrip();
+const st0 = store.get('rd-state', null), hs = history.state || {};
+if (st0 && st0.lib && !hs.fs) {
+  // После перезагрузки записи истории уже есть; после нового запуска — создаём их.
+  if (!hs.lib) history.pushState({ lib: 1 }, '');
+  R.lib = true;
+  const rd = st0.rd && BOOKS.some(b => b.id === st0.book);
+  if (rd && !hs.rd) history.pushState({ lib: 1, rd: 1 }, '');
+  if (rd) { R.rd = true; loadBook(st0.book); } else show();
+}
+/* READER-END */
 }
 </script>
 <script>
