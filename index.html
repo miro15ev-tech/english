@@ -1,0 +1,1693 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Английский: ядро слов</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<meta name="theme-color" content="#1d3fa6">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Английский">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1530);--ink:light-dark(#111827,#eef1fa);--mut:light-dark(#5b6476,#a8b1c7);--blue:light-dark(#1d3fa6,#1a2f74);--card:light-dark(#f2f5fc,#16214a);--line:light-dark(#dbe2f2,#2a3768);--red:light-dark(#e0352b,#ff5a4f);--ok:light-dark(#1d3fa6,#8fb0ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Rubik,Inter,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,48px)}h2{font-size:clamp(26px,4vw,38px);margin-bottom:12px}h3{font-size:20px;margin-bottom:6px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{background:var(--blue);color:#fff;padding:28px 0 22px}
+header p{max-width:70ch;margin:10px 0 0;color:#dfe6ff}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+nav a{color:#fff;border:1px solid #ffffff55;border-radius:99px;padding:8px 14px;text-decoration:none;font-size:15px}
+nav a:hover{background:#ffffff22}
+section{padding:36px 0;border-bottom:1px solid var(--line)}
+button,select,input{font:inherit;font-size:16px;color:inherit}
+button{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:0 14px;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.bar input{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:0 12px;flex:1 1 200px}
+.prog{display:flex;align-items:center;gap:12px;margin:14px 0 6px;color:var(--mut);font-size:15px}
+.track{flex:1;height:10px;background:var(--card);border-radius:99px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--red);width:0}
+#card{background:var(--blue);color:#fff;border-radius:18px;padding:clamp(20px,4vw,40px);margin-top:12px;min-height:300px;display:flex;flex-direction:column;gap:10px}
+#card .w{font-family:Rubik,sans-serif;font-size:clamp(36px,7vw,60px);font-weight:700;line-height:1.05}
+#card .tr{font-size:20px;color:#ffd1cd}
+#card .en{font-size:clamp(20px,3vw,26px);margin-top:auto}
+#card .ru{color:#dfe6ff;font-size:17px}
+#card .meta{font-size:14px;color:#b9c6f2}
+.hide{filter:blur(7px);cursor:pointer;user-select:none}
+.cardbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.cardbtns .know{background:var(--red);color:#fff;border-color:var(--red)}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px;margin-top:12px}
+.item{background:var(--card);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:4px;border:2px solid transparent}
+.item.k{border-color:var(--ok);opacity:.7}
+.item b{font-family:Rubik,sans-serif;font-size:20px}
+.item .tr{color:var(--red);font-size:15px}
+.note{font-size:15px;line-height:1.45;border-left:3px solid var(--red);padding:4px 0 4px 10px;margin:2px 0}
+#card .note{color:#fff;background:#ffffff14;border-radius:0 8px 8px 0;font-size:16px;max-width:60ch}
+.item .note{color:var(--ink)}
+.item .ru{color:var(--mut);font-size:15px}
+.item .row{display:flex;gap:6px;margin-top:6px}
+.item .row button{min-height:40px;font-size:14px;padding:0 10px}
+.tenses{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}
+.t{background:var(--card);border-radius:14px;padding:18px}
+.t .pct{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mut);margin:4px 0 10px}
+.t .pct .track{max-width:200px}
+.t code{font-family:inherit;font-weight:600;color:var(--red)}
+.t ul{margin:6px 0 0;padding-left:18px}
+.t li{margin:3px 0}
+.rec{columns:2 300px;gap:20px}
+.rec div{break-inside:avoid;margin-bottom:12px;border-left:3px solid var(--line);padding-left:12px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:10px}
+.steps div{background:var(--card);border-radius:14px;padding:16px}
+.big{font-family:Rubik,sans-serif;font-size:42px;font-weight:700;color:var(--red);line-height:1}
+p{max-width:75ch}
+.small{font-size:14px;color:var(--mut)}
+a{color:var(--ok)}
+@media (prefers-reduced-motion:no-preference){.track i{transition:width .3s}}
+@media (max-width:700px){#blocks{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:10px -20px;padding:0 20px 4px}#blocks::-webkit-scrollbar{display:none}#blocks button{flex:none}}
+.pcard{background:var(--blue);color:#fff;border-radius:18px;padding:clamp(20px,4vw,36px);margin-top:12px;display:flex;flex-direction:column;gap:10px}
+.pcard .meta{font-size:14px;color:#b9c6f2}
+.pcard .pru{font-family:Rubik,sans-serif;font-size:clamp(24px,4vw,34px);font-weight:500;line-height:1.25}
+.pcard .hint{color:#ffd1cd;font-size:17px}
+.pcard .mask{font-family:ui-monospace,Menlo,Consolas,monospace;color:#dfe6ff;font-size:17px;letter-spacing:.04em;overflow-wrap:anywhere}
+#ans{display:block;width:100%;margin-top:12px;min-height:84px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:inherit;padding:12px 14px;font:inherit;font-size:20px;resize:vertical}
+#ans:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.res{margin-top:12px;border-radius:14px;padding:16px 18px;background:var(--card);border-left:6px solid var(--ok);display:flex;flex-direction:column;gap:8px}
+.res.bad{border-left-color:var(--red)}
+.res .verdict{font-family:Rubik,sans-serif;font-size:24px;font-weight:700;color:var(--ok)}
+.res.bad .verdict{color:var(--red)}
+.res .line{font-size:19px}
+.res .lbl{display:block;font-size:14px;color:var(--mut)}
+.res .say{min-height:36px;padding:0 10px;margin-left:8px;font-size:14px;vertical-align:middle}
+.x{color:var(--red);text-decoration:line-through;text-decoration-thickness:2px}
+.m{color:var(--ok);font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+#popts{display:contents}#popts[hidden]{display:none}
+.folders{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(4,minmax(0,1fr));gap:10px;margin:12px 0 8px}
+.fold{display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:10px;align-items:center;text-align:left;padding:12px 14px;min-height:68px;border-radius:14px}
+.fold .fic{grid-row:1/3;width:30px;height:30px;fill:var(--ok)}
+.fold.on .fic{fill:#fff}
+.fold .fn{font:700 19px/1.2 Rubik,sans-serif}
+.fold .fs{grid-column:2/4;font-size:13px;line-height:1.3;color:var(--mut)}
+.fold .fc{font-size:14px;font-weight:600;color:var(--mut)}
+.fold.on .fc{color:#fff}
+.fold.on .fs{color:#dfe6ff}
+@media (max-width:900px){.folders{grid-template-columns:1fr 1fr}.folders .fold:first-child{grid-column:1/-1}}
+select{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:0 10px}
+header{padding-top:calc(28px + env(safe-area-inset-top))}
+body{padding-bottom:env(safe-area-inset-bottom)}
+.wrap{padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>Ядро английского: <span id="cnt">1001</span> слов в предложениях</h1>
+<p>Около тысячи самых нужных слов и фраз живой речи — каждое внутри простого предложения, а у ~120 трудных слов есть пояснение «как понимать»: служебные слова, глаголы и фразовые глаголы, числа и дни, быт, город, здоровье, деньги, работа, чувства и разговорные фразы. Слова разложены по папкам уровней A1–B2, а в папке «Все слова» — всё сразу. В «Практикуме» ты сам переводишь предложения с русского, а страница проверяет ответ.</p>
+<nav><a href="#words">Слова</a><a href="#tenses">Времена</a><a href="#method">Методика</a></nav>
+</div></header>
+
+<section id="words"><div class="wrap">
+<h2>Тренажёр слов</h2>
+<div class="folders" id="levels" role="group" aria-label="Папки по уровням"></div>
+<div class="bar" id="blocks"></div>
+<div class="bar">
+<button id="mCard" class="on">Карточки</button><button id="mList">Список</button><button id="mPrac">Практикум</button>
+<button id="hideBtn">Скрыть перевод</button>
+<button id="unk">Только невыученные</button>
+<button id="notesOnly">С пояснениями</button>
+<span id="popts" hidden><select id="psize" aria-label="Сколько предложений в раунде"><option value="5">По 5 предложений</option><option value="10">По 10 предложений</option><option value="20">По 20 предложений</option></select><button id="pvoice">Озвучивать ответ</button></span>
+<input id="q" type="search" placeholder="Поиск: слово или перевод" aria-label="Поиск">
+</div>
+<div class="prog"><span id="pt"></span><div class="track"><i id="pb"></i></div></div>
+<div id="view"></div>
+<p class="small">Отметки «Знаю» и результаты практикума хранятся только на этом устройстве.</p>
+</div></section>
+
+<section id="tenses"><div class="wrap">
+<h2>Времена: 5 выучить, остальные — узнавать</h2>
+<p>В разговорной речи примерно половина всех глагольных форм — Present Simple, около пятой части — Past Simple. Среди времён эти пять — подавляющее большинство (кроме них в речи много повелительного наклонения и can / should + глагол). Проценты — приблизительные оценки по корпусам разговорного английского.</p>
+<div class="tenses" id="must"></div>
+<h3 style="margin-top:26px">Достаточно узнавать на слух и в тексте</h3>
+<div class="rec" id="rec"></div>
+</div></section>
+
+<section id="method"><div class="wrap">
+<h2>Методика: 80/20 вместо 100%</h2>
+<p>Твой товарищ прав наполовину. ~700–1000 самых частых слов действительно дают 85–90% слов в обычной разговорной речи. Но оставшиеся 10% — часто как раз ключевые слова темы: 2000–3000 слов дают уверенное понимание большей части разговоров, а совсем свободное — ближе к 6000. Эта тысяча — не точный научный список, а практичная подборка: частотное ядро плюс бытовые слова. Хорошая новость: первые 1000 дают говорить уже сейчас, а остальное добирается само — из сериалов, видео и общения.</p>
+<div class="steps" id="steps"></div>
+<h3 style="margin-top:26px">План на день (~30 минут)</h3>
+<div class="steps" id="plan"></div>
+<p class="small" style="margin-top:20px">Источники: <a href="https://newgeneralservicelist.com/ngsl-spoken">NGSL-Spoken</a> (721 слово ≈ 90% неподготовленной речи), <a href="https://en.wikipedia.org/wiki/New_General_Service_List">New General Service List</a>, <a href="https://ginsengenglish.com/blog/english-verb-tense-frequency">частотность глагольных форм</a>, <a href="https://jan.ucc.nau.edu/biber/Biber/Biber_Reppen_2002.PDF">Biber &amp; Reppen, 2002</a>.</p>
+</div></section>
+
+<script>
+{
+const RAW = {
+"Основа: местоимения и служебные": `the|«тот самый» — конкретный, известный предмет|I bought a book. The book is very good.|Я купил книгу. Эта книга очень хорошая.|A1
+a / an|«один, какой-то» — один из многих|I have a dog and an old cat.|У меня есть собака и старый кот.|A1
+and|и|I like tea and coffee.|Я люблю чай и кофе.|A1
+but|но|It's cold, but I'm happy.|Холодно, но я счастлив.|A1
+or|или|Do you want tea or coffee?|Ты хочешь чай или кофе?|A1
+because|потому что|I'm tired because I worked all day.|Я устал, потому что работал весь день.|A1
+if|если|If you're free, call me.|Если ты свободен, позвони мне.|A1
+so|поэтому; так|It was late, so I went home.|Было поздно, поэтому я пошёл домой.|A1
+to|к, в (куда); частица перед глаголом|I want to go to Moscow.|Я хочу поехать в Москву.|A1
+of|«чего / кого» (родительный падеж)|She is a friend of my sister.|Она подруга моей сестры.|A1
+in|в (внутри)|My keys are in the bag.|Мои ключи в сумке.|A1
+on|на (поверхности); в (день недели)|The phone is on the table.|Телефон на столе.|A1
+at|в, у (точка, точное время)|See you at seven at the station.|Увидимся в семь на вокзале.|A1
+for|для; в течение|This gift is for you.|Этот подарок для тебя.|A1
+with|с|I live with my parents.|Я живу с родителями.|A1
+from|из, от|I'm from Russia.|Я из России.|A1
+about|о, про; примерно|Tell me about your job.|Расскажи мне о своей работе.|A1
+by|к (сроку); возле; (кем-то)|I'll be home by ten.|Я буду дома к десяти.|A1
+up|вверх|Please stand up.|Пожалуйста, встаньте.|A1
+out|наружу, вне|Let's go out tonight.|Давай сходим куда-нибудь вечером.|A1
+I|я|I speak a little English.|Я немного говорю по-английски.|A1
+you|ты, вы|You look great today.|Ты отлично выглядишь сегодня.|A1
+he|он|He works in a bank.|Он работает в банке.|A1
+she|она|She lives near the sea.|Она живёт у моря.|A1
+it|оно, это|It's a good idea.|Это хорошая идея.|A1
+we|мы|We have a small house.|У нас маленький дом.|A1
+they|они|They are my neighbors.|Они мои соседи.|A1
+me|меня, мне|Can you help me?|Можешь мне помочь?|A1
+my|мой|My name is Alex.|Меня зовут Алекс.|A1
+your|твой, ваш|What's your phone number?|Какой у тебя номер телефона?|A1
+his|его|His car is red.|Его машина красная.|A1
+her|её|I know her brother.|Я знаю её брата.|A1
+our|наш|Our flight is at six.|Наш рейс в шесть.|A1
+their|их|Their kids go to school.|Их дети ходят в школу.|A1
+this|этот, это (рядом)|This is my friend Anna.|Это моя подруга Анна.|A1
+that|тот, то; что (союз)|I think that he is right.|Я думаю, что он прав.|A1
+these|эти|These shoes are new.|Эти ботинки новые.|A1
+there|там; there is — есть, имеется|There is a café over there.|Вон там есть кафе.|A1
+here|здесь, сюда|Come here, please.|Иди сюда, пожалуйста.|A1
+what|что, какой|What do you do?|Чем ты занимаешься?|A1
+who|кто|Who is that man?|Кто тот мужчина?|A1
+where|где, куда|Where do you live?|Где ты живёшь?|A1
+when|когда|When does the shop open?|Когда открывается магазин?|A1
+why|почему|Why are you late?|Почему ты опоздал?|A1
+how|как|How was your day?|Как прошёл твой день?|A1
+which|который, какой (из)|Which bus goes to the center?|Какой автобус идёт в центр?|A1
+not|не|I'm not hungry.|Я не голоден.|A1
+no|нет; никакой|No, thanks.|Нет, спасибо.|A1
+all|все, всё, весь|All my friends were there.|Все мои друзья были там.|A1
+some|немного, некоторые|I need some water.|Мне нужно немного воды.|A1`,
+"Главные глаголы": `be (was / were, been)|быть|I was at home yesterday.|Вчера я был дома.|A1
+have (had)|иметь|I have two brothers.|У меня два брата.|A1
+do (did, done)|делать|What did you do last weekend?|Что ты делал в прошлые выходные?|A1
+say (said)|сказать|She said yes.|Она сказала «да».|A1
+go (went, gone)|идти, ехать|We went to the beach.|Мы ходили на пляж.|A1
+get (got)|получать; становиться; добираться|I got your message.|Я получил твоё сообщение.|A1
+make (made)|делать, создавать|I made dinner for us.|Я приготовил нам ужин.|A1
+know (knew, known)|знать|I don't know the answer.|Я не знаю ответа.|A1
+think (thought)|думать|I think it's a good plan.|Думаю, это хороший план.|A1
+take (took, taken)|брать; занимать (время)|It takes ten minutes.|Это занимает десять минут.|A1
+see (saw, seen)|видеть|I saw him yesterday.|Я видел его вчера.|A1
+come (came, come)|приходить|Come to my party on Friday!|Приходи на мою вечеринку в пятницу!|A1
+want|хотеть|I want to learn English.|Я хочу выучить английский.|A1
+look|смотреть; выглядеть|Look at this photo.|Посмотри на это фото.|A1
+use|использовать|Can I use your phone?|Можно воспользоваться твоим телефоном?|A1
+find (found)|находить|I can't find my keys.|Не могу найти ключи.|A1
+give (gave, given)|давать|Give me a minute.|Дай мне минутку.|A1
+tell (told)|рассказывать, говорить (кому-то)|Tell me the truth.|Скажи мне правду.|A1
+work|работать|I work from home.|Я работаю из дома.|A1
+call|звонить; называть|I'll call you tonight.|Я позвоню тебе вечером.|A1
+try|пробовать, стараться|Try this cake.|Попробуй этот торт.|A1
+ask|спрашивать, просить|Can I ask you a question?|Можно задать тебе вопрос?|A1
+need|нуждаться, нужно|I need a break.|Мне нужен перерыв.|A1
+feel (felt)|чувствовать|I feel much better now.|Сейчас я чувствую себя намного лучше.|A1
+become (became, become)|становиться|She became a doctor.|Она стала врачом.|A2
+leave (left)|уходить, уезжать; оставлять|The train leaves at eight.|Поезд отправляется в восемь.|A1
+put (put)|класть, ставить|Put your bag here.|Положи сумку сюда.|A1
+mean (meant)|значить, иметь в виду|What do you mean?|Что ты имеешь в виду?|A1
+keep (kept)|оставлять (себе), хранить; продолжать|Keep the change.|Сдачи не надо.|A2
+let (let)|позволять|Let me help you.|Давай я тебе помогу.|A2
+begin (began, begun)|начинать(ся)|The film begins at nine.|Фильм начинается в девять.|A1
+seem|казаться|You seem tired.|Ты, кажется, устал.|A2
+help|помогать|Can you help me with this?|Поможешь мне с этим?|A1
+talk|разговаривать|We talked for hours.|Мы разговаривали часами.|A1
+turn|поворачивать|Turn left at the bank.|Поверните налево у банка.|A2
+start|начинать|Let's start now.|Давай начнём сейчас.|A1
+show|показывать|Show me your new phone.|Покажи свой новый телефон.|A1
+hear (heard)|слышать|I can't hear you.|Я тебя не слышу.|A1
+play|играть|The kids play football after school.|Дети играют в футбол после школы.|A1
+run (ran, run)|бегать|I run every morning.|Я бегаю каждое утро.|A1
+move|двигаться; переезжать|We moved to a new flat.|Мы переехали в новую квартиру.|A1
+like|нравиться, любить|I like this song.|Мне нравится эта песня.|A1
+live|жить|I live in a small town.|Я живу в маленьком городе.|A1
+believe|верить|I can't believe it!|Не могу в это поверить!|A1
+bring (brought)|приносить, приводить|Bring your friend.|Приводи своего друга.|A1
+happen|случаться|What happened?|Что случилось?|A1
+write (wrote, written)|писать|Write me a message.|Напиши мне сообщение.|A1
+sit (sat)|сидеть, садиться|Can I sit here?|Можно здесь сесть?|A1
+stand (stood)|стоять|We stood in line for an hour.|Мы стояли в очереди час.|A1
+lose (lost)|терять; проигрывать|I lost my wallet.|Я потерял кошелёк.|A2
+pay (paid)|платить|Can I pay by card?|Можно заплатить картой?|A1
+meet (met)|встречать, знакомиться|We met at work.|Мы познакомились на работе.|A1
+learn|учить, узнавать|I learn ten new words every day.|Я учу десять новых слов каждый день.|A1
+understand (understood)|понимать|I understand you.|Я тебя понимаю.|A1
+speak (spoke, spoken)|говорить (на языке)|Do you speak Russian?|Ты говоришь по-русски?|A1
+read (read)|читать|I read before bed.|Я читаю перед сном.|A1
+buy (bought)|покупать|I bought new shoes.|Я купил новые ботинки.|A1
+eat (ate, eaten)|есть|Let's eat something.|Давай что-нибудь съедим.|A1
+drink (drank, drunk)|пить|I drink coffee every morning.|Я пью кофе каждое утро.|A1
+sleep (slept)|спать|I slept very well.|Я очень хорошо спал.|A1`,
+"Модальные и «помощники»": `can|могу, умею|I can swim.|Я умею плавать.|A1
+could|мог; мог бы (вежливо)|Could you open the window?|Не могли бы вы открыть окно?|A1
+will|будущее: «сделаю, буду»|I will call you tomorrow.|Я позвоню тебе завтра.|A1
+would|бы|It would be nice.|Было бы здорово.|A1
+should|следует, стоит|You should see a doctor.|Тебе стоит сходить к врачу.|A2
+must|должен (обязательно)|You must wear a seat belt.|Ты должен пристегнуться.|A2
+may|возможно; можно|It may rain today.|Сегодня, возможно, пойдёт дождь.|A2
+might|может быть (менее уверенно)|I might be late.|Я, может быть, опоздаю.|A2
+have to|приходится, надо|I have to work on Saturday.|Мне надо работать в субботу.|A2
+be going to|собираюсь (план)|I'm going to visit my mom.|Я собираюсь навестить маму.|A1
+want to|хотеть (сделать)|Do you want to dance?|Хочешь потанцевать?|A1
+need to|нужно (сделать)|I need to go now.|Мне нужно идти.|A1
+used to|раньше (обычно) делал|I used to smoke.|Раньше я курил.|A2
+let's|давай(те)|Let's take a taxi.|Давай возьмём такси.|A1
+would like (I'd like)|хотел бы (вежливо)|I'd like a coffee, please.|Я бы хотел кофе, пожалуйста.|A1`,
+"Существительные": `time|время; раз|What time is it?|Который час?|A1
+year|год|I was in London last year.|Я был в Лондоне в прошлом году.|A1
+day|день|Have a good day!|Хорошего дня!|A1
+week|неделя|See you next week.|Увидимся на следующей неделе.|A1
+month|месяц|I'm on holiday this month.|В этом месяце я в отпуске.|A1
+today|сегодня|It's hot today.|Сегодня жарко.|A1
+tomorrow|завтра|I'm busy tomorrow.|Завтра я занят.|A1
+yesterday|вчера|Yesterday was my birthday.|Вчера был мой день рождения.|A1
+morning|утро|I get up early in the morning.|Я встаю рано утром.|A1
+night|ночь|Good night!|Спокойной ночи!|A1
+people|люди|Many people work here.|Здесь работает много людей.|A1
+man (men)|мужчина|That man is my boss.|Тот мужчина — мой начальник.|A1
+woman (women)|женщина|The woman at the desk can help you.|Женщина за стойкой может вам помочь.|A1
+child (children)|ребёнок (дети)|They have three children.|У них трое детей.|A1
+friend|друг|He's my best friend.|Он мой лучший друг.|A1
+family|семья|My family is big.|У меня большая семья.|A1
+mother|мать|My mother is a teacher.|Моя мама — учительница.|A1
+father|отец|My father loves fishing.|Мой отец любит рыбалку.|A1
+name|имя|What's your name?|Как тебя зовут?|A1
+life|жизнь|Life is short.|Жизнь коротка.|A1
+world|мир|I want to travel around the world.|Я хочу путешествовать по миру.|A1
+home|дом (родной); домой|I'm going home.|Я иду домой.|A1
+house|дом (здание)|They live in a big house.|Они живут в большом доме.|A1
+room|комната|My room is small but nice.|Моя комната маленькая, но уютная.|A1
+door|дверь|Close the door, please.|Закрой дверь, пожалуйста.|A1
+city|город|It's a beautiful city.|Это красивый город.|A1
+country|страна|Which country are you from?|Из какой ты страны?|A1
+place|место|This is my favorite place.|Это моё любимое место.|A1
+street|улица|I live on this street.|Я живу на этой улице.|A1
+school|школа|My son goes to school.|Мой сын ходит в школу.|A1
+job|работа (должность)|I like my new job.|Мне нравится моя новая работа.|A1
+money|деньги|I don't have much money.|У меня не так много денег.|A1
+thing|вещь, дело|I have a lot of things to do.|У меня много дел.|A1
+way|путь; способ|Is this the way to the station?|Это дорога к вокзалу?|A1
+part|часть|This is the best part of the film.|Это лучшая часть фильма.|A1
+problem|проблема|We have a problem.|У нас проблема.|A1
+question|вопрос|Good question!|Хороший вопрос!|A1
+answer|ответ|I know the answer.|Я знаю ответ.|A1
+idea|идея|I have an idea!|У меня есть идея!|A1
+word|слово|What does this word mean?|Что значит это слово?|A1
+story|история, рассказ|Tell me a story.|Расскажи мне историю.|A1
+car|машина|My car is old.|Моя машина старая.|A1
+phone|телефон|My phone is dead.|У меня сел телефон.|A1
+water|вода|Can I have some water?|Можно мне воды?|A1
+food|еда|The food here is great.|Еда здесь отличная.|A1
+book|книга|This book is very interesting.|Эта книга очень интересная.|A1
+hand|рука (кисть)|Wash your hands.|Помой руки.|A1
+eye|глаз|She has blue eyes.|У неё голубые глаза.|A1
+head|голова|My head hurts.|У меня болит голова.|A1
+body|тело|Sport is good for your body.|Спорт полезен для тела.|A1
+minute|минута|Wait a minute.|Подожди минутку.|A1
+hour|час|The trip takes two hours.|Поездка занимает два часа.|A1
+end|конец|I didn't like the end of the film.|Мне не понравился конец фильма.|A1
+number|номер, число|What's your room number?|Какой у вас номер комнаты?|A1
+side|сторона|The shop is on the other side of the street.|Магазин на другой стороне улицы.|A2
+kind|вид, тип; добрый|What kind of music do you like?|Какую музыку ты любишь?|A2
+shop|магазин|The shop closes at nine.|Магазин закрывается в девять.|A1
+restaurant|ресторан|Let's go to a restaurant.|Пойдём в ресторан.|A1
+doctor|врач|I need a doctor.|Мне нужен врач.|A1
+ticket|билет|Two tickets, please.|Два билета, пожалуйста.|A1`,
+"Прилагательные": `good|хороший|It's a good film.|Это хороший фильм.|A1
+bad|плохой|The weather is bad today.|Сегодня плохая погода.|A1
+new|новый|I have a new job.|У меня новая работа.|A1
+old|старый|This is an old building.|Это старое здание.|A1
+big|большой|They have a big dog.|У них большая собака.|A1
+small|маленький|It's a small world!|Мир тесен!|A1
+long|длинный, долгий|It was a long day.|Это был долгий день.|A1
+short|короткий; невысокий|My hair is short.|У меня короткие волосы.|A1
+great|отличный; великий|That's great news!|Это отличная новость!|A1
+little|маленький; a little — немного|They have a little dog.|У них маленькая собачка.|A1
+right|правильный; правый|You're right.|Ты прав.|A1
+wrong|неправильный|Sorry, wrong number.|Извините, не тот номер.|A1
+different|другой, разный|We are very different.|Мы очень разные.|A1
+same|тот же самый|We have the same phone.|У нас одинаковые телефоны.|A1
+important|важный|This meeting is important.|Эта встреча важная.|A1
+easy|лёгкий, простой|This test is easy.|Этот тест лёгкий.|A1
+hard|трудный; твёрдый|This exam was hard.|Этот экзамен был трудным.|A1
+happy|счастливый, довольный|I'm happy to see you.|Я рад тебя видеть.|A1
+sad|грустный|Why are you sad?|Почему ты грустишь?|A1
+tired|уставший|I'm too tired to cook.|Я слишком устал, чтобы готовить.|A1
+hungry|голодный|Are you hungry?|Ты голоден?|A1
+ready|готовый|Are you ready?|Ты готов?|A1
+sure|уверенный|Are you sure?|Ты уверен?|A1
+free|свободный; бесплатный|The museum is free on Sundays.|По воскресеньям музей бесплатный.|A1
+busy|занятой|I'm busy right now.|Я сейчас занят.|A1
+cheap|дешёвый|This hotel is cheap.|Этот отель дешёвый.|A1
+expensive|дорогой|London is very expensive.|Лондон очень дорогой.|A1
+beautiful|красивый|What a beautiful view!|Какой красивый вид!|A1
+nice|приятный, милый|Your flat is very nice.|У тебя очень милая квартира.|A1
+hot|горячий, жаркий|Be careful, the tea is hot.|Осторожно, чай горячий.|A1
+cold|холодный|It's cold outside.|На улице холодно.|A1
+young|молодой|She is young and smart.|Она молодая и умная.|A1
+early|ранний, рано|I'm early today.|Я сегодня пришёл рано.|A1
+late|поздний, поздно|Sorry I'm late.|Извини, что опоздал.|A1
+fast|быстрый, быстро|He drives too fast.|Он ездит слишком быстро.|A1
+slow|медленный|The internet is slow here.|Интернет здесь медленный.|A1
+open|открытый; открывать|Is the bank open?|Банк открыт?|A1
+closed|закрытый|The shop is closed on Mondays.|По понедельникам магазин закрыт.|A1
+true|правдивый, верный|Is it true?|Это правда?|A1
+possible|возможный|Is it possible to pay later?|Можно заплатить позже?|A2`,
+"Наречия и связки": `very|очень|Thank you very much.|Большое спасибо.|A1
+really|действительно, правда|I really like it.|Мне правда нравится.|A1
+also|также|I also speak German.|Я также говорю по-немецки.|A1
+too|тоже; слишком|Me too!|Я тоже!|A1
+just|только что; просто|I just arrived.|Я только что приехал.|A2
+only|только|I only have five dollars.|У меня только пять долларов.|A1
+still|всё ещё|I'm still at work.|Я всё ещё на работе.|A2
+already|уже|I already know that.|Я уже это знаю.|A2
+again|снова|Say it again, please.|Повтори, пожалуйста.|A1
+always|всегда|She is always late.|Она всегда опаздывает.|A1
+never|никогда|I never watch TV.|Я никогда не смотрю телевизор.|A1
+often|часто|We often go to the cinema.|Мы часто ходим в кино.|A1
+sometimes|иногда|Sometimes I work at night.|Иногда я работаю ночью.|A1
+usually|обычно|I usually get up at seven.|Я обычно встаю в семь.|A1
+now|сейчас|I'm at home now.|Я сейчас дома.|A1
+then|потом; тогда|First we eat, then we go.|Сначала поедим, потом пойдём.|A1
+soon|скоро|See you soon!|До скорого!|A2
+later|позже|Talk to you later.|Поговорим позже.|A1
+maybe|может быть|Maybe tomorrow.|Может быть, завтра.|A1
+well|хорошо (как?); ну|You speak English well.|Ты хорошо говоришь по-английски.|A1
+much|много (не считается)|I don't sleep much.|Я мало сплю.|A1
+many|много (считается)|How many people are coming?|Сколько людей придёт?|A1
+more|больше, ещё|Can I have more bread?|Можно ещё хлеба?|A1
+most|больше всего; большинство|Most people here speak English.|Большинство людей здесь говорят по-английски.|A1
+enough|достаточно|That's enough, thanks.|Достаточно, спасибо.|A2
+almost|почти|I'm almost ready.|Я почти готов.|A2
+together|вместе|Let's do it together.|Давай сделаем это вместе.|A1
+back|назад, обратно|I'll be back in five minutes.|Я вернусь через пять минут.|A1
+away|прочь; на расстоянии|The station is ten minutes away.|Вокзал в десяти минутах отсюда.|A2
+even|даже|He works even on Sundays.|Он работает даже по воскресеньям.|A2
+actually|на самом деле, вообще-то|Actually, I'm from Kazan.|Вообще-то я из Казани.|A2
+probably|вероятно|It will probably rain.|Наверное, пойдёт дождь.|A2
+of course|конечно|Of course you can.|Конечно, можно.|A1
+something|что-то|I want to eat something.|Я хочу что-нибудь съесть.|A1
+anything|что-нибудь (в вопросе); ничего (с not)|Do you need anything?|Тебе что-нибудь нужно?|A1
+nothing|ничего|Nothing happened.|Ничего не случилось.|A1
+everything|всё|Everything is fine.|Всё хорошо.|A1
+someone|кто-то|Someone is at the door.|Кто-то у двери.|A1
+everyone|все (люди)|Everyone was happy.|Все были довольны.|A1
+nobody|никто|Nobody knows.|Никто не знает.|A2`,
+"Фразы для разговора": `hello / hi|привет, здравствуйте|Hi! How are you?|Привет! Как дела?|A1
+thank you / thanks|спасибо|Thanks for your help.|Спасибо за помощь.|A1
+please|пожалуйста (просьба)|A coffee, please.|Кофе, пожалуйста.|A1
+sorry|извините, простите|Sorry, I didn't hear you.|Извините, я не расслышал.|A1
+excuse me|извините (обратиться)|Excuse me, where is the toilet?|Извините, где туалет?|A1
+you're welcome|не за что|— Thanks! — You're welcome.|— Спасибо! — Не за что.|A1
+how are you?|как дела?|Hey Tom, how are you?|Привет, Том, как дела?|A1
+I'm fine|у меня всё хорошо|I'm fine, thanks. And you?|Всё хорошо, спасибо. А у тебя?|A1
+nice to meet you|приятно познакомиться|I'm Olga. Nice to meet you!|Я Ольга. Приятно познакомиться!|A1
+see you|до встречи|See you tomorrow!|До завтра!|A1
+I don't understand|я не понимаю|Sorry, I don't understand.|Извините, я не понимаю.|A1
+could you repeat that?|можете повторить?|Could you repeat that, please?|Не могли бы вы повторить?|A2
+slowly|медленно|Please speak slowly.|Пожалуйста, говорите медленно.|A1
+what does it mean?|что это значит?|What does "awkward" mean?|Что значит «awkward»?|A1
+how do you say…?|как сказать…?|How do you say "вилка" in English?|Как по-английски «вилка»?|A1
+I think so|думаю, да|— Is it open? — I think so.|— Открыто? — Думаю, да.|A2
+I don't know|я не знаю|I don't know yet.|Я пока не знаю.|A1
+it depends|смотря как, зависит|— Do you like spicy food? — It depends.|— Ты любишь острую еду? — Смотря какую.|B1
+no problem|без проблем|No problem, I can wait.|Без проблем, я подожду.|A2
+never mind|неважно, забудь|Never mind, it's not important.|Неважно, это не главное.|B1
+sounds good|звучит отлично, договорились|Dinner at seven? Sounds good!|Ужин в семь? Отлично!|A2
+let me think|дай подумать|Hmm, let me think.|Хм, дай подумать.|A2
+by the way|кстати|By the way, where is Max?|Кстати, где Макс?|B1
+in my opinion|по-моему|In my opinion, it's too expensive.|По-моему, это слишком дорого.|B1
+I agree|согласен|I agree with you.|Я с тобой согласен.|A2
+I'm not sure|я не уверен|I'm not sure it's a good idea.|Не уверен, что это хорошая идея.|A2
+what about you?|а ты?|I love cats. What about you?|Я люблю кошек. А ты?|A1
+wait a second|подожди секунду|Wait a second, I'm coming.|Секунду, иду.|A2
+how much is it?|сколько стоит?|How much is this jacket?|Сколько стоит эта куртка?|A1
+where is…?|где…?|Where is the nearest metro?|Где ближайшее метро?|A2
+can I have…?|можно мне…?|Can I have the bill, please?|Можно счёт, пожалуйста?|A1
+I'm looking for…|я ищу…|I'm looking for a pharmacy.|Я ищу аптеку.|A2
+I need help|мне нужна помощь|Excuse me, I need help.|Извините, мне нужна помощь.|A1
+it's OK|всё нормально|Don't worry, it's OK.|Не переживай, всё нормально.|A1
+that's right|верно|Yes, that's right.|Да, верно.|A1
+exactly|именно, точно|Exactly! That's what I mean.|Именно! Это я и имею в виду.|A2
+take care|береги себя|Bye, take care!|Пока, береги себя!|A2
+have a nice day|хорошего дня|Thank you, have a nice day!|Спасибо, хорошего дня!|A1
+good luck|удачи|Good luck with your exam!|Удачи на экзамене!|A2
+what's up?|как жизнь? что нового?|Hey, what's up?|Привет, как жизнь?|A2`,
+"Глаголы-2": `close|закрывать|Please close the window.|Пожалуйста, закрой окно.|A1
+wait|ждать|Wait for me here.|Подожди меня здесь.|A1
+stop|останавливать(ся), прекращать|Stop the car, please.|Остановите машину, пожалуйста.|A1
+change|менять(ся)|I want to change my plans.|Я хочу поменять свои планы.|A1
+remember|помнить, вспоминать|Do you remember me?|Ты меня помнишь?|A1
+forget (forgot, forgotten)|забывать|I forgot my password.|Я забыл пароль.|A1
+love|любить|I love my family.|Я люблю свою семью.|A1
+hate|ненавидеть|I hate waiting.|Ненавижу ждать.|A1
+hope|надеяться|I hope you're OK.|Надеюсь, у тебя всё в порядке.|A1
+wish|желать|I wish you good luck!|Желаю тебе удачи!|A2
+plan|планировать|We plan to buy a house.|Мы планируем купить дом.|A1
+decide|решать|I decided to stay.|Я решил остаться.|A2
+choose (chose, chosen)|выбирать|Choose a color.|Выбери цвет.|A1
+send (sent)|отправлять|Send me the photo.|Отправь мне фото.|A1
+carry|нести, носить с собой|I can carry your bag.|Я могу понести твою сумку.|A2
+drive (drove, driven)|водить машину|Can you drive?|Ты умеешь водить?|A1
+walk|ходить пешком, гулять|I walk to work.|Я хожу на работу пешком.|A1
+travel|путешествовать|I love to travel.|Я люблю путешествовать.|A1
+fly (flew, flown)|лететь|We're flying to Turkey tomorrow.|Завтра мы летим в Турцию.|A1
+arrive|прибывать, приезжать|When does the train arrive?|Когда прибывает поезд?|A1
+stay|оставаться, останавливаться|We stayed at a small hotel.|Мы остановились в маленьком отеле.|A1
+return|возвращать(ся)|I need to return this book.|Мне нужно вернуть эту книгу.|A2
+visit|навещать, посещать|Visit us next summer!|Приезжайте к нам следующим летом!|A1
+watch|смотреть (следить)|We watched a film last night.|Вчера вечером мы смотрели фильм.|A1
+listen|слушать|Listen to me.|Послушай меня.|A1
+wear (wore, worn)|носить (одежду)|She always wears black.|Она всегда носит чёрное.|A1
+cook|готовить (еду)|My husband cooks very well.|Мой муж очень хорошо готовит.|A1
+clean|убирать, чистить|I clean the flat on Saturdays.|Я убираю квартиру по субботам.|A1
+wash|мыть, стирать|Wash the dishes, please.|Помой посуду, пожалуйста.|A1
+cut (cut)|резать|I cut my finger.|Я порезал палец.|A1
+break (broke, broken)|ломать, разбивать|I broke my phone.|Я разбил телефон.|A1
+fix|чинить|Can you fix my bike?|Можешь починить мой велосипед?|A2
+build (built)|строить|They built a new school.|Они построили новую школу.|A1
+grow (grew, grown)|расти; выращивать|Kids grow so fast!|Дети так быстро растут!|A1
+fall (fell, fallen)|падать|I fell and hurt my leg.|Я упал и ушиб ногу.|A2
+catch (caught)|ловить; успеть (на транспорт)|I need to catch the bus.|Мне нужно успеть на автобус.|A2
+throw (threw, thrown)|бросать|Don't throw it away!|Не выбрасывай это!|A2
+pull|тянуть|Pull the door.|Потяни дверь на себя.|A2
+push|толкать, нажимать|Push the button.|Нажми на кнопку.|A2
+win (won)|побеждать, выигрывать|Our team won!|Наша команда выиграла!|A1
+spend (spent)|тратить; проводить (время)|I spent the weekend at home.|Я провёл выходные дома.|A2
+cost (cost)|стоить|It costs twenty dollars.|Это стоит двадцать долларов.|A1
+sell (sold)|продавать|They sell fresh bread here.|Здесь продают свежий хлеб.|A1
+borrow|брать взаймы|Can I borrow your pen?|Можно одолжить твою ручку?|A2
+lend (lent)|давать взаймы|Can you lend me some money?|Можешь одолжить мне денег?|A2
+check|проверять|Check your email.|Проверь почту.|A1
+explain|объяснять|Can you explain it again?|Можешь объяснить ещё раз?|A1
+teach (taught)|учить (кого-то), преподавать|She teaches English.|Она преподаёт английский.|A1
+study|учиться, изучать|I study at university.|Я учусь в университете.|A1
+finish|заканчивать|I finished work at six.|Я закончил работу в шесть.|A1
+sing (sang, sung)|петь|She sings beautifully.|Она красиво поёт.|A1
+dance|танцевать|Let's dance!|Давай потанцуем!|A1
+laugh|смеяться|We laughed a lot.|Мы много смеялись.|A2
+smile|улыбаться|Smile! I'm taking a photo.|Улыбнись! Я фотографирую.|A2
+cry|плакать|The baby is crying.|Ребёнок плачет.|A2
+worry|волноваться|Don't worry!|Не волнуйся!|A2
+hurry|спешить|Hurry up, we're late!|Поторопись, мы опаздываем!|A2
+follow|следовать, идти за|Follow me.|Иди за мной.|A1
+share|делиться|Let's share a pizza.|Давай возьмём одну пиццу на двоих.|A2
+enjoy|наслаждаться|Enjoy your meal!|Приятного аппетита!|A1`,
+"Фразовые глаголы": `get up|вставать (с кровати)|I get up at seven.|Я встаю в семь.|A1
+wake up|просыпаться|I woke up late today.|Сегодня я проснулся поздно.|A1
+go out|выходить, ходить развлекаться|We go out on Fridays.|По пятницам мы куда-нибудь выбираемся.|A1
+come back|возвращаться|When will you come back?|Когда ты вернёшься?|A1
+come in|входить|Come in, please!|Входите, пожалуйста!|A1
+sit down|садиться|Please sit down.|Садитесь, пожалуйста.|A1
+look for|искать|I'm looking for my glasses.|Я ищу свои очки.|A2
+look after|присматривать, заботиться|Can you look after my cat?|Можешь присмотреть за моим котом?|A2
+find out|узнавать, выяснять|I found out the truth.|Я узнал правду.|A2
+give up|бросать, сдаваться|Don't give up!|Не сдавайся!|B1
+turn on|включать|Turn on the light.|Включи свет.|A2
+turn off|выключать|Turn off your phone.|Выключи телефон.|A2
+put on|надевать|Put on your coat, it's cold.|Надень пальто, холодно.|A2
+take off|снимать (одежду); взлетать|Take off your shoes, please.|Сними обувь, пожалуйста.|A2
+pick up|поднимать; забирать (кого-то)|I'll pick you up at eight.|Я заберу тебя в восемь.|A2
+get on|садиться (в автобус, поезд)|Get on the bus here.|Садись в автобус здесь.|A2
+get off|выходить (из транспорта)|Get off at the next stop.|Выходи на следующей остановке.|A2
+go on|продолжать; происходить|What's going on?|Что происходит?|A2
+set up|настраивать, устраивать|I set up my new phone.|Я настроил свой новый телефон.|B1
+run out of|заканчиваться (о запасе)|We ran out of milk.|У нас закончилось молоко.|B1
+call back|перезвонить|I'll call you back.|Я тебе перезвоню.|A2
+fill in|заполнять (бланк)|Fill in this form, please.|Заполните эту форму, пожалуйста.|A2
+hang out|тусоваться, проводить время|We hang out after work.|Мы тусуемся вместе после работы.|B1
+figure out|разобраться, понять|I can't figure out this app.|Не могу разобраться в этом приложении.|B2
+work out|тренироваться; получиться|I work out three times a week.|Я тренируюсь три раза в неделю.|B1
+check in|регистрироваться (отель, аэропорт)|We checked in at the hotel.|Мы заселились в отель.|A2
+look forward to|ждать с нетерпением|I'm looking forward to seeing you.|Очень жду встречи.|B1
+make up|выдумывать; мириться|He made up a story.|Он выдумал историю.|B1
+break down|ломаться (о технике)|My car broke down.|У меня сломалась машина.|B1
+calm down|успокаиваться|Calm down, it's OK.|Успокойся, всё нормально.|B1`,
+"Дом, еда, покупки": `kitchen|кухня|We eat in the kitchen.|Мы едим на кухне.|A1
+bed|кровать|I go to bed at eleven.|Я ложусь спать в одиннадцать.|A1
+table|стол|The table is ready.|Стол накрыт.|A1
+chair|стул|Can I take this chair?|Можно взять этот стул?|A1
+window|окно|Open the window, please.|Открой окно, пожалуйста.|A1
+floor|пол; этаж|I live on the third floor.|Я живу на третьем этаже.|A1
+wall|стена|The walls are white.|Стены белые.|A1
+key|ключ|Where is the key?|Где ключ?|A1
+bag|сумка, пакет|Do you need a bag?|Вам нужен пакет?|A1
+clothes|одежда|I need new clothes.|Мне нужна новая одежда.|A1
+shirt|рубашка|This shirt is too big.|Эта рубашка слишком большая.|A1
+shoes|обувь, туфли|Where did you buy these shoes?|Где ты купил эту обувь?|A1
+coat|пальто|Take your coat.|Возьми пальто.|A1
+breakfast|завтрак|What's for breakfast?|Что на завтрак?|A1
+lunch|обед|Let's have lunch together.|Давай пообедаем вместе.|A1
+dinner|ужин|Dinner is at seven.|Ужин в семь.|A1
+bread|хлеб|Buy some bread, please.|Купи хлеба, пожалуйста.|A1
+meat|мясо|I don't eat meat.|Я не ем мясо.|A1
+fish|рыба|The fish is very fresh.|Рыба очень свежая.|A1
+chicken|курица|I'll have the chicken, please.|Мне курицу, пожалуйста.|A1
+egg|яйцо|I eat two eggs for breakfast.|На завтрак я ем два яйца.|A1
+milk|молоко|Coffee with milk, please.|Кофе с молоком, пожалуйста.|A1
+coffee|кофе|Let's get a coffee.|Давай возьмём кофе.|A1
+tea|чай|Do you want some tea?|Хочешь чаю?|A1
+sugar|сахар|No sugar, thanks.|Без сахара, спасибо.|A1
+salt|соль|Pass the salt, please.|Передай соль, пожалуйста.|A2
+fruit|фрукты|I eat a lot of fruit.|Я ем много фруктов.|A1
+apple|яблоко|I eat an apple every day.|Я каждый день съедаю яблоко.|A1
+vegetables|овощи|Eat more vegetables.|Ешь больше овощей.|A1
+rice|рис|Chicken with rice, please.|Курицу с рисом, пожалуйста.|A1
+soup|суп|This soup is delicious.|Этот суп очень вкусный.|A1
+cheese|сыр|I love French cheese.|Я обожаю французский сыр.|A1
+beer|пиво|Two beers, please.|Два пива, пожалуйста.|A1
+wine|вино|Red or white wine?|Красное или белое вино?|A1
+glass|стакан, бокал; стекло|A glass of water, please.|Стакан воды, пожалуйста.|A1
+cup|чашка|A cup of tea?|Чашку чая?|A1
+plate|тарелка|Put it on the plate.|Положи это на тарелку.|A2
+knife|нож|Can I have a knife?|Можно мне нож?|A2
+fork|вилка|I need a fork.|Мне нужна вилка.|A2
+spoon|ложка|Give me a spoon, please.|Дай мне ложку, пожалуйста.|A2
+bill|счёт (в ресторане)|Can we have the bill?|Можно нам счёт?|A2
+price|цена|The price is too high.|Цена слишком высокая.|A1
+card|карта, открытка|Do you take cards?|Вы принимаете карты?|A1
+cash|наличные|I only have cash.|У меня только наличные.|A2
+market|рынок|I buy vegetables at the market.|Я покупаю овощи на рынке.|A1
+size|размер|What size are you?|Какой у тебя размер?|A1
+gift|подарок|I bought a gift for my mom.|Я купил подарок маме.|A1
+box|коробка|Put it in the box.|Положи это в коробку.|A1
+bottle|бутылка|A bottle of water, please.|Бутылку воды, пожалуйста.|A1
+menu|меню|Can I see the menu?|Можно посмотреть меню?|A1`,
+"Город и поездки": `bus|автобус|I take the bus to work.|Я езжу на работу на автобусе.|A1
+train|поезд|The train is late.|Поезд опаздывает.|A1
+plane|самолёт|The plane lands at five.|Самолёт приземляется в пять.|A1
+taxi|такси|Let's call a taxi.|Давай вызовем такси.|A1
+metro / subway|метро|Is there a metro station near here?|Здесь рядом есть метро?|A2
+station|станция, вокзал|Meet me at the station.|Встреть меня на вокзале.|A1
+airport|аэропорт|How do I get to the airport?|Как добраться до аэропорта?|A1
+flight|рейс, перелёт|How was your flight?|Как долетел?|A2
+hotel|отель|Our hotel is near the sea.|Наш отель у моря.|A1
+road|дорога|The road is closed.|Дорога закрыта.|A1
+park|парк|Let's walk in the park.|Давай погуляем в парке.|A1
+river|река|There's a river near my house.|Рядом с моим домом есть река.|A1
+sea|море|The sea is warm today.|Море сегодня тёплое.|A1
+mountain|гора|We climbed a mountain.|Мы поднялись на гору.|A1
+map|карта (местности)|Can you show me on the map?|Можете показать мне на карте?|A1
+left|левый, налево|Turn left here.|Здесь поверните налево.|A1
+straight|прямо|Go straight on.|Идите прямо.|A2
+corner|угол|The bank is on the corner.|Банк на углу.|A2
+center|центр|We live in the city center.|Мы живём в центре города.|A1
+building|здание|That tall building is my office.|То высокое здание — мой офис.|A1
+bank|банк|The bank opens at nine.|Банк открывается в девять.|A1
+hospital|больница|He is in the hospital.|Он в больнице.|A1
+pharmacy|аптека|Is there a pharmacy near here?|Здесь рядом есть аптека?|B1
+museum|музей|Let's go to the museum.|Пойдём в музей.|A1
+cinema|кинотеатр|We met at the cinema.|Мы встретились в кинотеатре.|A1
+office|офис|I'm in the office until six.|Я в офисе до шести.|A1
+police|полиция|Call the police!|Вызовите полицию!|A1
+beach|пляж|Let's go to the beach.|Пойдём на пляж.|A1
+holiday / vacation|отпуск, каникулы|I'm on holiday next week.|На следующей неделе я в отпуске.|A1
+trip|поездка|Have a nice trip!|Хорошей поездки!|A1
+passport|паспорт|Your passport, please.|Ваш паспорт, пожалуйста.|A2
+luggage|багаж|Where can I get my luggage?|Где можно забрать багаж?|A2
+seat|место (сиденье)|Is this seat free?|Это место свободно?|A2
+traffic|движение, пробки|There's a lot of traffic today.|Сегодня большие пробки.|A2
+weather|погода|What's the weather like?|Какая погода?|A1
+rain|дождь|Take an umbrella, it's going to rain.|Возьми зонт, будет дождь.|A1
+snow|снег|It snowed all night.|Снег шёл всю ночь.|A1
+sun|солнце|The sun is shining.|Светит солнце.|A1
+wind|ветер|The wind is very strong.|Ветер очень сильный.|A2
+near|рядом, близко|I live near the park.|Я живу рядом с парком.|A1`,
+"Люди, работа, учёба": `boy|мальчик|The boy is playing outside.|Мальчик играет на улице.|A1
+girl|девочка, девушка|She's a nice girl.|Она милая девушка.|A1
+baby|малыш|The baby is sleeping.|Малыш спит.|A1
+son|сын|My son is five.|Моему сыну пять.|A1
+daughter|дочь|Their daughter is a nurse.|Их дочь — медсестра.|A1
+brother|брат|I have an older brother.|У меня есть старший брат.|A1
+sister|сестра|My sister lives in Canada.|Моя сестра живёт в Канаде.|A1
+husband|муж|Her husband is a pilot.|Её муж — пилот.|A1
+wife|жена|This is my wife, Maria.|Это моя жена Мария.|A1
+parents|родители|My parents live in a village.|Мои родители живут в деревне.|A1
+kid|ребёнок (разг.)|The kids are at school.|Дети в школе.|A2
+boss|начальник|My boss is very nice.|Мой начальник очень хороший.|A2
+colleague|коллега|This is my colleague, Ivan.|Это мой коллега Иван.|B1
+teacher|учитель|Our teacher is from London.|Наш учитель из Лондона.|A1
+student|студент, ученик|I'm a student.|Я студент.|A1
+neighbor|сосед|Our neighbors are very loud.|Наши соседи очень шумные.|A2
+guest|гость|We have guests tonight.|Сегодня вечером у нас гости.|A2
+team|команда|We are a good team.|Мы хорошая команда.|A1
+company|компания|I work for a big company.|Я работаю в большой компании.|A1
+business|бизнес, дело|How's business?|Как идут дела?|A1
+meeting|встреча, совещание|I have a meeting at ten.|У меня совещание в десять.|A1
+project|проект|We started a new project.|Мы начали новый проект.|A1
+email|электронное письмо|I'll send you an email.|Я пришлю тебе письмо.|A1
+computer|компьютер|My computer is very slow.|Мой компьютер очень медленный.|A1
+internet|интернет|Is there internet here?|Здесь есть интернет?|A1
+message|сообщение|Did you get my message?|Ты получил моё сообщение?|A1
+salary|зарплата|The salary is good.|Зарплата хорошая.|B1
+interview|собеседование, интервью|I have a job interview tomorrow.|Завтра у меня собеседование.|A2
+experience|опыт|Do you have any experience?|У вас есть опыт?|A2
+lesson|урок|The lesson starts at five.|Урок начинается в пять.|A1
+homework|домашнее задание|Did you do your homework?|Ты сделал домашнее задание?|A1
+exam|экзамен|I passed the exam!|Я сдал экзамен!|A1
+language|язык|How many languages do you speak?|На скольких языках ты говоришь?|A1
+English|английский|My English is getting better.|Мой английский становится лучше.|A1
+mistake|ошибка|Sorry, my mistake.|Извините, моя ошибка.|A1
+example|пример|Can you give me an example?|Можешь привести пример?|A1
+information|информация|I need more information.|Мне нужно больше информации.|A1
+news|новости|I have good news!|У меня хорошие новости!|A1
+music|музыка|What music do you listen to?|Какую музыку ты слушаешь?|A1
+movie / film|фильм|Let's watch a movie tonight.|Давай посмотрим фильм вечером.|A1
+game|игра|Do you want to play a game?|Хочешь сыграть в игру?|A1
+sport|спорт|What sports do you like?|Какой спорт тебе нравится?|A1
+party|вечеринка|The party was great.|Вечеринка была отличной.|A1
+birthday|день рождения|When is your birthday?|Когда у тебя день рождения?|A1
+health|здоровье|Health is the most important thing.|Здоровье — самое главное.|A2
+heart|сердце|She has a good heart.|У неё доброе сердце.|A2
+face|лицо|Wash your face.|Умойся.|A1
+hair|волосы|She has long hair.|У неё длинные волосы.|A1
+leg|нога|My leg hurts.|У меня болит нога.|A1
+arm|рука (от плеча)|He broke his arm.|Он сломал руку.|A1
+tooth (teeth)|зуб (зубы)|Brush your teeth.|Почисти зубы.|A1`,
+"Время, количество, место": `first|первый; сначала|First, let's have coffee.|Сначала выпьем кофе.|A1
+second|второй; секунда|It's my second time here.|Я здесь второй раз.|A1
+last|последний; прошлый|I saw her last week.|Я видел её на прошлой неделе.|A1
+next|следующий|See you next time!|Увидимся в следующий раз!|A1
+before|до, перед|Wash your hands before dinner.|Помой руки перед ужином.|A1
+after|после|Let's meet after work.|Давай встретимся после работы.|A1
+during|во время|Don't talk during the film.|Не разговаривай во время фильма.|A2
+until|до (какого-то момента)|I'm here until Friday.|Я здесь до пятницы.|A1
+since|с (какого-то момента)|I've lived here since 2020.|Я живу здесь с 2020 года.|A2
+ago|назад (о времени)|I came here two years ago.|Я приехал сюда два года назад.|A1
+evening|вечер|Good evening!|Добрый вечер!|A1
+afternoon|день (после полудня)|See you in the afternoon.|Увидимся днём.|A1
+weekend|выходные|What are you doing this weekend?|Что делаешь в эти выходные?|A1
+Monday|понедельник|I start work on Monday.|Я выхожу на работу в понедельник.|A1
+o'clock|…часов (о целом часе: five o'clock — пять часов)|It's five o'clock.|Сейчас пять часов.|A1
+half|половина|It's half past six.|Половина седьмого.|A1
+quarter|четверть|It's a quarter to nine.|Без четверти девять.|A2
+moment|момент|One moment, please.|Минутку, пожалуйста.|A2
+while|пока, в то время как|I read while I wait.|Я читаю, пока жду.|A2
+once|однажды; один раз|I go to the gym once a week.|Я хожу в спортзал раз в неделю.|A2
+twice|дважды|I called you twice.|Я звонил тебе дважды.|A2
+every|каждый|I run every day.|Я бегаю каждый день.|A1
+each|каждый (по отдельности)|Each room has a TV.|В каждой комнате есть телевизор.|A1
+both|оба|Both answers are right.|Оба ответа правильные.|A1
+other|другой, остальные|Where are the other people?|Где остальные?|A1
+another|ещё один; другой|Can I have another coffee?|Можно ещё один кофе?|A1
+few / a few|мало / несколько|I have a few questions.|У меня есть несколько вопросов.|A1
+a lot of|много|I have a lot of work.|У меня много работы.|A1
+hundred|сто|It costs a hundred dollars.|Это стоит сто долларов.|A1
+thousand|тысяча|Thousands of people came.|Пришли тысячи людей.|A1
+between|между|The shop is between the bank and the café.|Магазин между банком и кафе.|A1
+behind|позади, за|The car is behind the house.|Машина за домом.|A1
+in front of|перед|I'm in front of the station.|Я перед вокзалом.|A1
+next to|рядом с|Sit next to me.|Садись рядом со мной.|A1
+under|под|The cat is under the bed.|Кот под кроватью.|A1
+over|над; закончился|The film is over.|Фильм закончился.|A1
+through|через, сквозь|We walked through the park.|Мы прошли через парк.|A2
+across|через, напротив|The bank is across the street.|Банк через дорогу.|A2
+around|вокруг; около|See you around six.|Увидимся около шести.|A1
+inside|внутри|Let's go inside, it's cold.|Пойдём внутрь, холодно.|A2`,
+"Прилагательные-2": `better|лучше|I feel better today.|Сегодня мне лучше.|A1
+best|лучший|You're the best!|Ты лучший!|A1
+worse|хуже|The weather is getting worse.|Погода становится хуже.|A2
+real|настоящий|Is that his real name?|Это его настоящее имя?|A1
+own|собственный|I have my own room.|У меня своя комната.|A2
+full|полный; сытый|I'm full, thank you.|Я наелся, спасибо.|A2
+empty|пустой|The fridge is empty.|Холодильник пустой.|A2
+dirty|грязный|My shoes are dirty.|У меня грязная обувь.|A2
+heavy|тяжёлый|This bag is heavy.|Эта сумка тяжёлая.|A2
+light|лёгкий; светлый; свет|The box is light.|Коробка лёгкая.|A2
+dark|тёмный|It gets dark early in winter.|Зимой рано темнеет.|A1
+high|высокий|Prices are high here.|Здесь высокие цены.|A1
+strong|сильный; крепкий|I like strong coffee.|Я люблю крепкий кофе.|A2
+weak|слабый|I feel weak.|Я чувствую слабость.|B1
+rich|богатый|He is very rich.|Он очень богатый.|A2
+poor|бедный|It's a poor country.|Это бедная страна.|A2
+safe|безопасный|Is it safe here at night?|Здесь безопасно ночью?|A2
+dangerous|опасный|This road is dangerous.|Эта дорога опасная.|A2
+healthy|здоровый, полезный|I try to eat healthy food.|Я стараюсь есть полезную еду.|A1
+sick / ill|больной|I'm sick today.|Я сегодня болею.|A2
+angry|злой, сердитый|Why are you angry?|Почему ты злишься?|A1
+afraid|испуганный; боюсь|I'm afraid of dogs.|Я боюсь собак.|A2
+bored|скучающий («мне скучно»)|I'm bored.|Мне скучно.|A2
+boring|скучный (о чём-то)|The film was boring.|Фильм был скучным.|A1
+interesting|интересный|What an interesting idea!|Какая интересная идея!|A1
+funny|смешной|He is very funny.|Он очень смешной.|A2
+friendly|дружелюбный|People here are friendly.|Люди здесь дружелюбные.|A1
+quiet|тихий|It's a quiet street.|Это тихая улица.|A2
+loud|громкий|The music is too loud.|Музыка слишком громкая.|A2
+careful|осторожный|Be careful!|Будь осторожен!|A2
+favorite|любимый|What's your favorite food?|Какая твоя любимая еда?|A1
+delicious|очень вкусный|The cake is delicious!|Торт очень вкусный!|A1
+comfortable|удобный|These shoes are very comfortable.|Эта обувь очень удобная.|A2
+wonderful|замечательный|We had a wonderful time.|Мы замечательно провели время.|A1
+terrible|ужасный|The service was terrible.|Обслуживание было ужасным.|A2
+strange|странный|That's strange.|Это странно.|A2
+simple|простой|It's very simple.|Это очень просто.|A2
+special|особенный|Today is a special day.|Сегодня особенный день.|A2
+famous|знаменитый|This place is famous for its pizza.|Это место знаменито своей пиццей.|A2
+lucky|везучий|You're so lucky!|Тебе так повезло!|A2`,
+"Связки-2": `although|хотя|Although it was cold, we went out.|Хотя было холодно, мы пошли гулять.|B1
+however|однако|The hotel was nice. However, it was expensive.|Отель был хороший. Однако он был дорогим.|A2
+instead|вместо этого|Let's have tea instead.|Давай лучше выпьем чаю.|A2
+without|без|Coffee without sugar, please.|Кофе без сахара, пожалуйста.|A2
+except|кроме|Everyone came except Tom.|Пришли все, кроме Тома.|B1
+like|как, вроде (не глагол)|It looks like rain.|Похоже, будет дождь.|B1
+as|как, в качестве|I work as a driver.|Я работаю водителем.|A2
+than|чем|She is older than me.|Она старше меня.|A2
+unless|если не|We'll go unless it rains.|Мы пойдём, если не будет дождя.|B1
+so that|чтобы|Speak slowly so that I can understand.|Говори медленно, чтобы я понял.|B1
+either … or|или … или|We can go either today or tomorrow.|Мы можем пойти или сегодня, или завтра.|A2
+else|ещё, другой|Anything else?|Что-нибудь ещё?|A2
+first of all|прежде всего|First of all, thank you.|Прежде всего, спасибо.|A2
+finally|наконец|Finally, we're home!|Наконец-то мы дома!|A2
+for example|например|I like fruit, for example, apples.|Я люблю фрукты, например, яблоки.|A1
+at least|по крайней мере|At least it's not raining.|По крайней мере, дождя нет.|B1
+at all|совсем, вообще|I don't understand at all.|Я совсем не понимаю.|A2
+in fact|на самом деле|In fact, it was my idea.|На самом деле это была моя идея.|B1
+as well|тоже, также|I'll have a coffee as well.|Мне тоже кофе.|B1
+at first|сначала (поначалу)|At first I didn't like it.|Поначалу мне это не нравилось.|A2
+in the end|в итоге|In the end, we stayed home.|В итоге мы остались дома.|A2
+at the moment|в данный момент|He's busy at the moment.|Он сейчас занят.|A2
+a bit|немного, чуть-чуть|I'm a bit tired.|Я немного устал.|A2
+quite|довольно; вполне|It's quite far.|Это довольно далеко.|A2
+pretty|довольно (разг.); симпатичный|The test was pretty easy.|Тест был довольно лёгким.|A2
+so far|пока что|So far, so good.|Пока всё хорошо.|B1
+kind of|вроде, как бы|I'm kind of tired.|Я вроде как устал.|B1
+I mean|то есть, в смысле|I'll call you tomorrow — I mean, on Monday.|Я позвоню тебе завтра — в смысле, в понедельник.|B1
+you know|знаешь, понимаешь (вставка)|It's, you know, a bit strange.|Это, знаешь, немного странно.|B1
+anyway|в любом случае; короче|Anyway, let's go.|Короче, пошли.|B1`,
+"Частые, которых не хватало": `yes|да|Yes, I'm ready.|Да, я готов.|A1
+him|его, ему|I called him yesterday.|Я позвонил ему вчера.|A1
+them|их, им|I see them every day.|Я вижу их каждый день.|A1
+us|нас, нам|Come with us!|Пойдём с нами!|A1
+those|те|Who are those people?|Кто вон те люди?|A1
+any|какой-нибудь; никакой (с not); любой|Do you have any questions?|У вас есть какие-нибудь вопросы?|A1
+bye / goodbye|пока / до свидания|Goodbye, and thank you!|До свидания, и спасибо!|A1
+OK / okay|хорошо, ладно|OK, let's do it.|Ладно, давай сделаем это.|A1
+yeah|ага, да (разг.)|Yeah, I know.|Ага, я знаю.|A2
+guess|угадывать; I guess — наверное|Guess who called me!|Угадай, кто мне звонил!|A2
+tonight|сегодня вечером|What are you doing tonight?|Что ты делаешь сегодня вечером?|A1
+ever|когда-либо|Have you ever been to Paris?|Ты когда-нибудь был в Париже?|A2
+yet|ещё (не); уже (в вопросе)|I haven't eaten yet.|Я ещё не ел.|A2
+matter|иметь значение|It doesn't matter.|Это не важно.|A2
+hold (held)|держать|Hold my bag, please.|Подержи мою сумку, пожалуйста.|A2
+hurt (hurt)|болеть; ушибить|My back hurts.|У меня болит спина.|A2
+TV|телевизор|There's nothing on TV.|По телевизору ничего нет.|A1
+mom / mum|мама|I call my mom every day.|Я звоню маме каждый день.|A1
+dad|папа|My dad is a driver.|Мой папа — водитель.|A1
+dog|собака|Do you have a dog?|У тебя есть собака?|A1
+cat|кот, кошка|My cat sleeps all day.|Мой кот спит весь день.|A1
+warm|тёплый|It's warm today.|Сегодня тепло.|A1
+photo|фото|Can you take a photo of us?|Можешь нас сфотографировать?|A1
+town|городок, город|I grew up in a small town.|Я вырос в маленьком городке.|A1
+toilet / bathroom|туалет / ванная|Where is the bathroom?|Где туалет?|A1
+fun|веселье; весёлый|Have fun!|Повеселитесь!|A1
+anyone|кто-нибудь; никто (с not)|Does anyone speak Russian?|Кто-нибудь говорит по-русски?|A2
+somewhere|где-то, куда-то|Let's go somewhere warm.|Давай поедем куда-нибудь, где тепло.|A2
+anywhere|где-нибудь; нигде (с not)|I can't find it anywhere.|Я нигде не могу это найти.|A2
+everywhere|везде|I looked everywhere.|Я искал везде.|A2
+myself|себя, сам|I made it myself.|Я сделал это сам.|A1
+mine|мой (без существительного)|This bag is mine.|Эта сумка моя.|A1
+yours|твой (без существительного)|Is this phone yours?|Это твой телефон?|A1
+whose|чей|Whose car is this?|Чья это машина?|A1`,
+"Числа, дни, цвета": `one|один|I have one sister.|У меня одна сестра.|A1
+two|два|Two coffees, please.|Два кофе, пожалуйста.|A1
+three|три|We have three kids.|У нас трое детей.|A1
+four|четыре|The meeting is at four.|Встреча в четыре.|A1
+five|пять|The shop is five minutes from here.|Магазин в пяти минутах отсюда.|A1
+six|шесть|I finish work at six.|Я заканчиваю работу в шесть.|A1
+seven|семь|There are seven days in a week.|В неделе семь дней.|A1
+eight|восемь|The shop opens at eight.|Магазин открывается в восемь.|A1
+nine|девять|My daughter is nine.|Моей дочери девять.|A1
+ten|десять|I can count to ten in English.|Я умею считать до десяти по-английски.|A1
+eleven|одиннадцать|The film starts at eleven.|Фильм начинается в одиннадцать.|A1
+twelve|двенадцать|It's twelve o'clock.|Сейчас двенадцать часов.|A1
+twenty|двадцать|I'm twenty years old.|Мне двадцать лет.|A1
+thirty|тридцать|It's thirty degrees today.|Сегодня тридцать градусов.|A1
+fifty|пятьдесят|It costs fifty euros.|Это стоит пятьдесят евро.|A1
+million|миллион|The city has two million people.|В городе два миллиона жителей.|A1
+Tuesday|вторник|See you on Tuesday.|Увидимся во вторник.|A1
+Wednesday|среда|I'm free on Wednesday.|В среду я свободен.|A1
+Thursday|четверг|The party is on Thursday.|Вечеринка в четверг.|A1
+Friday|пятница|Thank God it's Friday!|Слава богу, пятница!|A1
+Saturday|суббота|I sleep late on Saturdays.|По субботам я долго сплю.|A1
+Sunday|воскресенье|What do you do on Sundays?|Что ты делаешь по воскресеньям?|A1
+spring|весна|Spring is my favorite season.|Весна — моё любимое время года.|A1
+summer|лето|We go to the sea every summer.|Каждое лето мы ездим на море.|A1
+autumn / fall|осень|It rains a lot in autumn.|Осенью часто идут дожди.|A1
+winter|зима|Winter here is very cold.|Зима здесь очень холодная.|A1
+January … December|январь … декабрь (пишутся с большой буквы)|My birthday is in May.|Мой день рождения в мае.|A1
+color / colour|цвет|What color is your car?|Какого цвета твоя машина?|A1
+red|красный|I like red wine.|Я люблю красное вино.|A1
+white|белый|I need a white shirt.|Мне нужна белая рубашка.|A1
+black|чёрный|I have a black cat.|У меня чёрная кошка.|A1
+blue|синий, голубой|The sky is blue today.|Сегодня небо голубое.|A1
+green|зелёный|The light is green, let's go.|Горит зелёный, пошли.|A1
+yellow|жёлтый|She has a yellow dress.|У неё жёлтое платье.|A1
+brown|коричневый; карий|He has brown eyes.|У него карие глаза.|A1
+grey / gray|серый|It's a grey day.|Сегодня пасмурный день.|A1
+date|дата; свидание|What's the date today?|Какое сегодня число?|A1`,
+"Чувства и мнения": `prefer|предпочитать|I prefer tea to coffee.|Я предпочитаю чай кофе.|A2
+mind|возражать; ум|I don't mind.|Я не против.|B1
+care|заботиться; волноваться о|I don't care.|Мне всё равно.|A2
+miss|скучать; пропустить|I miss you.|Я скучаю по тебе.|A2
+glad|рад|I'm glad you came.|Я рад, что ты пришёл.|A2
+excited|в радостном предвкушении|I'm so excited about the trip!|Я так жду эту поездку!|A1
+nervous|нервный; be nervous — нервничать|I'm nervous before the exam.|Я нервничаю перед экзаменом.|A2
+worried|обеспокоенный|I'm worried about my mom.|Я беспокоюсь за маму.|A2
+upset|расстроенный|She's upset because she lost her job.|Она расстроена, потому что потеряла работу.|B1
+surprised|удивлённый|I was surprised to see him.|Я удивился, увидев его.|A2
+proud|гордый|I'm proud of you.|Я горжусь тобой.|B1
+scared|испуганный|Don't be scared.|Не бойся.|A2
+lonely|одинокий|I feel lonely here.|Мне здесь одиноко.|B1
+calm|спокойный|Stay calm.|Сохраняй спокойствие.|B1
+serious|серьёзный|This is a serious problem.|Это серьёзная проблема.|A2
+crazy|сумасшедший|That's crazy!|Это безумие!|A2
+perfect|идеальный|Perfect, thank you!|Отлично, спасибо!|A2
+amazing|потрясающий|The view is amazing.|Вид потрясающий.|A1
+cool|прохладный; классный|That's a cool idea.|Классная идея.|A1
+fine|в порядке; нормально|Ten o'clock is fine.|В десять — нормально.|A1
+feeling|чувство|I have a bad feeling about this.|У меня плохое предчувствие.|A2
+dream|мечта; сон; мечтать|My dream is to live by the sea.|Моя мечта — жить у моря.|A2
+mood|настроение|I'm in a good mood today.|У меня сегодня хорошее настроение.|B1
+joke|шутка; шутить|Tell me a joke.|Расскажи мне анекдот.|A2
+disagree|не соглашаться|Sorry, but I disagree.|Извини, но я не согласен.|A2
+trust|доверять|I trust you.|Я тебе доверяю.|B1
+feel like|хотеться|I feel like pizza tonight.|Мне сегодня хочется пиццы.|B1
+can't stand|терпеть не могу|I can't stand the cold.|Терпеть не могу холод.|B1
+be interested in|интересоваться|I'm interested in history.|Я интересуюсь историей.|A1
+relax|расслабляться, отдыхать|Relax, everything is OK.|Расслабься, всё нормально.|A2
+bother|беспокоить, мешать|Sorry to bother you.|Извините за беспокойство.|B1
+honestly|честно говоря|Honestly, I don't like it.|Честно говоря, мне это не нравится.|B1
+I hope so|надеюсь, что да|— Will it be sunny? — I hope so.|— Будет солнечно? — Надеюсь.|A2
+wonder|интересно (задаваться вопросом)|I wonder where he is.|Интересно, где он.|B1
+suppose|полагать|I suppose you're right.|Полагаю, ты прав.|B1`,
+"Здоровье": `pain|боль|I have a pain in my chest.|У меня болит в груди.|B1
+headache|головная боль|I have a terrible headache.|У меня ужасно болит голова.|A2
+a cold|простуда|I think I have a cold.|Кажется, я простудился.|A2
+medicine|лекарство|Take this medicine twice a day.|Принимай это лекарство два раза в день.|A2
+pill|таблетка|Did you take your pills?|Ты выпил таблетки?|B1
+fever|температура, жар|The child has a fever.|У ребёнка температура.|B1
+cough|кашель; кашлять|I have a bad cough.|У меня сильный кашель.|B1
+dentist|стоматолог|I'm afraid of the dentist.|Я боюсь стоматолога.|A2
+appointment|запись (к врачу), встреча|I have a doctor's appointment at three.|У меня запись к врачу на три.|B1
+ambulance|скорая помощь|Call an ambulance!|Вызовите скорую!|B1
+blood|кровь|There's blood on your shirt.|У тебя кровь на рубашке.|A2
+stomach|живот, желудок|I have a stomach ache.|У меня болит живот.|A2
+throat|горло|I have a sore throat.|У меня болит горло.|B1
+nose|нос|My nose is running.|У меня насморк.|B1
+mouth|рот|Open your mouth, please.|Откройте рот, пожалуйста.|A1
+ear|ухо|I can't hear out of my left ear.|Я не слышу левым ухом.|A1
+finger|палец (руки)|She has a ring on her finger.|У неё на пальце кольцо.|A2
+foot (feet)|ступня (ступни)|My feet are cold.|У меня замёрзли ноги.|A1
+skin|кожа|She has very soft skin.|У неё очень мягкая кожа.|A2
+rest|отдых; отдыхать|You need some rest.|Тебе нужно отдохнуть.|A2
+breathe|дышать|Breathe slowly.|Дыши медленно.|B1
+be allergic to|иметь аллергию на (allergic — аллергический)|I'm allergic to cats.|У меня аллергия на кошек.|B1
+weight|вес|I want to lose weight.|Я хочу похудеть.|A2
+gym|спортзал|I go to the gym after work.|Я хожу в спортзал после работы.|A2
+exercise|упражнения; заниматься спортом|Exercise is good for you.|Спорт полезен для здоровья.|A1
+emergency|экстренный случай|It's an emergency!|Это срочно!|B1`,
+"Деньги и покупки": `change|сдача; мелочь|Here's your change.|Вот ваша сдача.|A2
+receipt|чек|Can I have a receipt?|Можно чек?|B1
+discount|скидка|Is there a discount for students?|Есть скидка для студентов?|B1
+sale|распродажа; продажа|These shoes were on sale.|Эти ботинки были со скидкой.|A2
+wallet|кошелёк|My wallet is empty.|Мой кошелёк пуст.|B1
+coin|монета|I have some coins for the bus.|У меня есть мелочь на автобус.|A2
+dollar|доллар|It's only ten dollars.|Это всего десять долларов.|A1
+rent|аренда; снимать (жильё)|We rent a flat in the center.|Мы снимаем квартиру в центре.|A2
+earn|зарабатывать|He earns good money.|Он хорошо зарабатывает.|A2
+save|копить; экономить; спасать|I'm saving for a car.|Я коплю на машину.|A2
+waste|тратить впустую|Don't waste your time.|Не трать время зря.|B1
+afford|позволить себе (по деньгам)|I can't afford it.|Я не могу себе это позволить.|B1
+order|заказывать; заказ|Are you ready to order?|Вы готовы сделать заказ?|A2
+delivery|доставка|Is delivery free?|Доставка бесплатная?|B1
+try on|примерять|Can I try it on?|Можно примерить?|A2
+line / queue|очередь|There's a long line.|Там длинная очередь.|A2
+cashier|кассир|Please pay the cashier.|Заплатите кассиру, пожалуйста.|B1
+customer|покупатель, клиент|The customer is always right.|Клиент всегда прав.|A2
+shopping|покупки, шопинг|Let's go shopping.|Пойдём по магазинам.|A1
+ATM|банкомат|Is there an ATM near here?|Здесь рядом есть банкомат?|B1
+account|счёт (банковский); аккаунт|I need to open a bank account.|Мне нужно открыть банковский счёт.|B1
+tip|чаевые; совет|Should I leave a tip?|Нужно оставить чаевые?|B1
+refund|возврат денег|I'd like a refund, please.|Я бы хотел вернуть деньги.|B2
+worth|стоящий, стоит того|It's worth it.|Оно того стоит.|B1`,
+"Глаголы-3": `agree|соглашаться|We agree on everything.|Мы во всём согласны.|A2
+allow|разрешать|Smoking is not allowed here.|Здесь нельзя курить.|B1
+answer|отвечать|Answer the phone, please.|Ответь на звонок, пожалуйста.|A1
+appear|появляться|He appeared out of nowhere.|Он появился из ниоткуда.|B1
+complain|жаловаться|He always complains about work.|Он всегда жалуется на работу.|B1
+continue|продолжать|Let's continue tomorrow.|Давай продолжим завтра.|A2
+count|считать|Count the money, please.|Посчитай деньги, пожалуйста.|A2
+cover|накрывать, покрывать|Cover the pot.|Накрой кастрюлю крышкой.|A2
+describe|описывать|Can you describe him?|Можешь его описать?|A1
+die|умирать|My grandfather died last year.|Мой дедушка умер в прошлом году.|A2
+draw (drew, drawn)|рисовать|My daughter loves to draw.|Моя дочь любит рисовать.|A1
+drop|ронять|I dropped my phone.|Я уронил телефон.|A2
+expect|ожидать|I didn't expect that.|Я этого не ожидал.|A2
+fill|наполнять|Fill the glass with water.|Наполни стакан водой.|A2
+fit|подходить (по размеру)|These jeans don't fit me.|Эти джинсы мне не подходят.|A2
+forgive (forgave, forgiven)|прощать|Please forgive me.|Пожалуйста, прости меня.|B1
+hide (hid, hidden)|прятать(ся)|Where did you hide the keys?|Куда ты спрятал ключи?|A2
+hit (hit)|ударять, попадать|The ball hit the window.|Мяч попал в окно.|A2
+improve|улучшать|I want to improve my English.|Я хочу улучшить свой английский.|A2
+invite|приглашать|Thanks for inviting me.|Спасибо, что пригласил.|A2
+join|присоединяться|Can I join you?|Можно к вам присоединиться?|A2
+jump|прыгать|The kids jumped into the pool.|Дети прыгнули в бассейн.|A2
+kiss|целовать|He kissed her goodbye.|Он поцеловал её на прощание.|A2
+knock|стучать|Someone is knocking at the door.|Кто-то стучит в дверь.|B1
+lie (lied / lay, lain)|лгать (lied); лежать (lay, lain)|Don't lie to me.|Не ври мне.|B1
+mention|упоминать|He never mentioned it.|Он никогда об этом не упоминал.|B1
+notice|замечать|I didn't notice you.|Я тебя не заметил.|A2
+offer|предлагать|They offered me a job.|Мне предложили работу.|A2
+pass|передавать; сдать (экзамен)|Can you pass the bread?|Передай, пожалуйста, хлеб.|A2
+prepare|готовить(ся)|I need to prepare for the meeting.|Мне нужно подготовиться к встрече.|A2
+promise|обещать|I promise I'll call.|Обещаю, что позвоню.|A2
+reach|достигать, дотягиваться|I can't reach the top shelf.|Я не достаю до верхней полки.|B1
+realize|осознавать|I didn't realize it was so late.|Я не заметил, что уже так поздно.|A2
+recognize|узнавать (кого-то)|I didn't recognize you!|Я тебя не узнал!|A2
+recommend|рекомендовать|What do you recommend?|Что вы посоветуете?|A2
+refuse|отказываться|He refused to help.|Он отказался помочь.|B1
+remind|напоминать|Remind me to buy milk.|Напомни мне купить молоко.|B1
+repeat|повторять|Repeat after me.|Повторяй за мной.|A1
+reply|отвечать (на письмо)|He didn't reply to my message.|Он не ответил на моё сообщение.|A2
+ride (rode, ridden)|ездить (на велосипеде, верхом)|I ride my bike to work.|Я езжу на работу на велосипеде.|A1
+shout|кричать|Don't shout at me!|Не кричи на меня!|A2
+sign|подписывать; знак|Sign here, please.|Подпишите здесь, пожалуйста.|A2
+smell|пахнуть; нюхать|It smells good!|Вкусно пахнет!|A2
+sound|звучать|That sounds great!|Звучит отлично!|A2
+suggest|предлагать (идею)|I suggest we take a taxi.|Предлагаю взять такси.|A2
+swim (swam, swum)|плавать|Let's swim in the sea.|Давай поплаваем в море.|A1
+taste|быть на вкус; вкус|It tastes great.|На вкус отлично.|A2
+thank|благодарить|I want to thank you.|Я хочу тебя поблагодарить.|A1
+touch|трогать|Don't touch it!|Не трогай!|A2
+translate|переводить|Can you translate this?|Можешь это перевести?|A2`,
+"Дом и вещи": `shower|душ|I take a shower every morning.|Я принимаю душ каждое утро.|A1
+sofa|диван|The cat is on the sofa.|Кот на диване.|A2
+fridge|холодильник|Put the milk in the fridge.|Поставь молоко в холодильник.|A2
+lamp|лампа|Turn on the lamp.|Включи лампу.|A2
+mirror|зеркало|Look in the mirror.|Посмотри в зеркало.|A2
+garden|сад|We grow tomatoes in our garden.|Мы выращиваем помидоры в саду.|A1
+stairs|лестница|Take the stairs.|Поднимитесь по лестнице.|A2
+elevator / lift|лифт|The elevator doesn't work.|Лифт не работает.|A2
+apartment / flat|квартира|We live in a small apartment.|Мы живём в небольшой квартире.|A1
+towel|полотенце|Can I have a clean towel?|Можно чистое полотенце?|A2
+soap|мыло|There's no soap.|Нет мыла.|B1
+blanket|одеяло, плед|I need another blanket.|Мне нужно ещё одно одеяло.|B1
+pillow|подушка|This pillow is too hard.|Эта подушка слишком жёсткая.|B1
+dishes|посуда|Whose turn is it to do the dishes?|Чья очередь мыть посуду?|A2
+trash / rubbish|мусор|Take out the trash, please.|Вынеси мусор, пожалуйста.|B1
+shelf|полка|The books are on the shelf.|Книги на полке.|B1
+glasses|очки (а glasses от glass — ещё и «стаканы»)|I can't read without my glasses.|Я не могу читать без очков.|A1
+umbrella|зонт|Don't forget your umbrella.|Не забудь зонт.|A2
+hat|шапка, шляпа|Put on a hat, it's cold.|Надень шапку, холодно.|A1
+dress|платье|What a beautiful dress!|Какое красивое платье!|A1
+jeans|джинсы|I usually wear jeans.|Я обычно ношу джинсы.|A1
+T-shirt|футболка|Bring a T-shirt for the gym.|Возьми футболку в спортзал.|A1
+jacket|куртка|Take a jacket, it's windy.|Возьми куртку, ветрено.|A1
+sweater|свитер|This sweater is very warm.|Этот свитер очень тёплый.|A1
+socks|носки|Where are my socks?|Где мои носки?|A1
+pocket|карман|My phone is in my pocket.|Телефон у меня в кармане.|A2
+pen|ручка|Do you have a pen?|У тебя есть ручка?|A1
+paper|бумага|I need a piece of paper.|Мне нужен лист бумаги.|A1
+letter|письмо; буква|I got a letter from the bank.|Я получил письмо из банка.|A1
+charger|зарядка|Can I borrow your charger?|Можно одолжить твою зарядку?|B1
+battery|батарея, аккумулятор|My battery is low.|У меня садится батарея.|A2
+password|пароль|What's the Wi-Fi password?|Какой пароль от вайфая?|A2
+app|приложение|Download this app.|Скачай это приложение.|A2
+screen|экран|My phone screen is broken.|У меня разбит экран телефона.|A2
+website|сайт|Check their website.|Посмотри на их сайте.|A1`,
+"Природа": `animal|животное|Do you like animals?|Ты любишь животных?|A1
+bird|птица|I can hear the birds.|Я слышу птиц.|A1
+tree|дерево|There's a big tree in our yard.|У нас во дворе большое дерево.|A1
+flower|цветок|He gave her flowers.|Он подарил ей цветы.|A1
+grass|трава|Don't walk on the grass.|Не ходите по траве.|A2
+forest|лес|We went for a walk in the forest.|Мы гуляли в лесу.|A2
+lake|озеро|The lake is very clean.|Озеро очень чистое.|A1
+island|остров|They live on an island.|Они живут на острове.|A2
+sky|небо|There are no clouds in the sky.|На небе ни облачка.|A1
+moon|луна|Look at the moon!|Посмотри на луну!|A2
+star|звезда|You can see the stars here.|Здесь видны звёзды.|A1
+air|воздух|The air is fresh here.|Здесь свежий воздух.|A1
+fire|огонь, пожар|Let's make a fire.|Давай разведём костёр.|A2
+ice|лёд|Coke with ice, please.|Колу со льдом, пожалуйста.|A1
+ground|земля (поверхность)|It fell on the ground.|Это упало на землю.|A2
+nature|природа|I love nature.|Я люблю природу.|A2
+village|деревня|It's a quiet village by the river.|Это тихая деревня у реки.|A1
+field|поле|The cows are in the field.|Коровы в поле.|A2
+hill|холм|Our house is on a hill.|Наш дом на холме.|A2
+sand|песок|The sand is hot.|Песок горячий.|A2
+cloud|облако, туча|Dark clouds — it's going to rain.|Тёмные тучи — будет дождь.|A2
+storm|буря, гроза|There was a big storm last night.|Ночью была сильная гроза.|A2
+temperature|температура|What's the temperature outside?|Какая температура на улице?|A2
+degree|градус|It's minus ten degrees.|Минус десять градусов.|A2
+horse|лошадь|Can you ride a horse?|Ты умеешь ездить верхом?|A1`,
+"Время-2": `recently|недавно|I recently moved here.|Я недавно сюда переехал.|A2
+the day after tomorrow|послезавтра|I'm leaving the day after tomorrow.|Я уезжаю послезавтра.|A2
+the day before yesterday|позавчера|I saw him the day before yesterday.|Я видел его позавчера.|A2
+last night|вчера вечером / этой ночью|I didn't sleep last night.|Я не спал этой ночью.|A1
+on time|вовремя (по расписанию)|The train is on time.|Поезд идёт по расписанию.|A2
+in time|вовремя (успеть)|We arrived just in time.|Мы приехали как раз вовремя.|B1
+at night|ночью|I can't sleep at night.|Я не могу спать по ночам.|A1
+these days|в наши дни, сейчас|These days everyone has a phone.|Сейчас у всех есть телефон.|B1
+from time to time|время от времени|I see him from time to time.|Я вижу его время от времени.|B1
+in a minute|через минуту|I'll be ready in a minute.|Я буду готов через минуту.|A2
+right away|сразу, немедленно|I'll do it right away.|Я сделаю это сразу.|B1
+for a while|какое-то время|Let's stay here for a while.|Давай побудем здесь какое-то время.|B1
+as soon as|как только|Call me as soon as you arrive.|Позвони, как только приедешь.|B1
+nowadays|нынче, в наше время|Nowadays many people work from home.|Сейчас многие работают из дома.|B1
+forever|навсегда; вечно|I can't wait forever.|Я не могу ждать вечно.|B1
+past|прошлое; мимо|Forget the past.|Забудь прошлое.|A2
+future|будущее|What are your plans for the future?|Какие у тебя планы на будущее?|A2
+age|возраст|Age is just a number.|Возраст — это просто число.|A2
+schedule|расписание, график|What's your schedule for tomorrow?|Какой у тебя график на завтра?|B1
+deadline|срок, дедлайн|The deadline is Friday.|Срок — пятница.|B2`,
+"Фразы-2": `good morning|доброе утро|Good morning! Did you sleep well?|Доброе утро! Хорошо спал?|A1
+how's it going?|как дела? (разг.)|Hi Anna, how's it going?|Привет, Анна! Как дела?|A2
+not bad|неплохо|— How are you? — Not bad.|— Как дела? — Неплохо.|A1
+long time no see|сто лет не виделись|Long time no see! How are you?|Сто лет не виделись! Как ты?|B1
+what do you do for a living?|кем ты работаешь?|So, what do you do for a living?|Ну а кем ты работаешь?|B1
+where are you from?|откуда ты?|Where are you from originally?|А ты сам откуда?|B1
+how old are you?|сколько тебе лет?|— How old are you? — I'm thirty.|— Сколько тебе лет? — Тридцать.|A1
+I'm sorry to hear that|мне жаль это слышать|— I lost my job. — I'm sorry to hear that.|— Я потерял работу. — Мне очень жаль.|B1
+congratulations!|поздравляю!|Congratulations on your new job!|Поздравляю с новой работой!|A2
+cheers!|будем! за нас! (тост)|Cheers! To us!|Будем! За нас!|B1
+bless you|будь здоров (при чихании)|— Achoo! — Bless you!|— Апчхи! — Будь здоров!|B1
+help yourself|угощайся|Help yourself to some cake.|Угощайся тортом.|B1
+after you|только после вас|— Please, after you. — Thank you.|— Прошу, только после вас. — Спасибо.|B1
+go ahead|давай, пожалуйста (разрешение)|— Can I ask something? — Sure, go ahead.|— Можно спросить? — Конечно, давай.|B1
+hang on|подожди (разг.)|Hang on, I'll check.|Погоди, я проверю.|B1
+take your time|не торопись|Take your time, there's no hurry.|Не торопись, спешить некуда.|B1
+just kidding|шучу|Just kidding, I'm not angry.|Шучу, я не злюсь.|B1
+really?|правда?|— I'm moving to Spain. — Really?|— Я переезжаю в Испанию. — Правда?|A1
+are you serious?|ты серьёзно?|You quit your job? Are you serious?|Ты уволился? Серьёзно?|B1
+I see|понятно|— The shop is closed today. — I see.|— Магазин сегодня закрыт. — Понятно.|A2
+makes sense|логично, понятно|OK, that makes sense.|Ладно, это логично.|B1
+fair enough|справедливо, ладно|— I'm too tired to go. — Fair enough.|— Я слишком устал, чтобы идти. — Ну ладно, понимаю.|B2
+I can't wait|жду не дождусь|I can't wait for the weekend!|Жду не дождусь выходных!|B1
+what do you think?|как ты думаешь?|What do you think about this plan?|Что ты думаешь об этом плане?|A1
+is everything OK?|всё в порядке?|You look sad. Is everything OK?|Ты какой-то грустный. Всё в порядке?|A2
+do you mind if…?|ничего, если…?|Do you mind if I call you later?|Ничего, если я перезвоню тебе позже?|B1
+I'd love to|с удовольствием|— Want to join us? — I'd love to!|— Присоединишься к нам? — С удовольствием!|A2
+maybe next time|может, в следующий раз|Sorry, I'm busy. Maybe next time.|Извини, я занят. Может, в следующий раз.|A2
+I have to go|мне пора|Sorry, I have to go.|Извини, мне пора.|A2
+keep in touch|не пропадай, будем на связи|Bye, keep in touch!|Пока, не пропадай!|B1
+text me|напиши мне (сообщение)|Text me when you get home.|Напиши, когда будешь дома.|A2
+my pleasure|мне было приятно (ответ на спасибо)|— Thanks for dinner! — My pleasure.|— Спасибо за ужин! — Мне было приятно.|B1
+not at all|вовсе нет; не за что|— Am I bothering you? — Not at all.|— Я вам не мешаю? — Вовсе нет.|B1
+me neither|я тоже нет|— I don't like coffee. — Me neither.|— Я не люблю кофе. — Я тоже.|B1
+same here|у меня так же|— I'm so tired. — Same here.|— Я так устал. — Я тоже.|B1
+it's up to you|решай сам|Pizza or sushi? It's up to you.|Пицца или суши? Решай сам.|B1
+let me know|дай знать|Let me know if you need help.|Дай знать, если нужна помощь.|A2
+what's wrong?|что случилось? что не так?|What's wrong? You look upset.|Что случилось? Ты какой-то расстроенный.|A2
+I'm lost|я заблудился|Excuse me, I'm lost. Where is the station?|Извините, я заблудился. Где вокзал?|A2
+I'm on my way|я уже еду / иду|Don't worry, I'm on my way.|Не волнуйся, я уже еду.|B1
+I'll be right back|сейчас вернусь|Wait here, I'll be right back.|Подожди здесь, я сейчас вернусь.|A2
+how was it?|ну как?|You went to the concert? How was it?|Ты ходил на концерт? Ну как?|A1
+I'm starving|умираю с голоду|Let's eat, I'm starving!|Давай поедим, умираю с голоду!|B1
+here you are|вот, держите|— Your passport, please. — Here you are.|— Ваш паспорт, пожалуйста. — Вот, держите.|A2
+what a pity|как жаль|You can't come? What a pity!|Ты не сможешь прийти? Как жаль!|B1`,
+"Работа и учёба-2": `career|карьера|She has a great career.|У неё отличная карьера.|B1
+manager|менеджер, руководитель|I'd like to speak to the manager.|Я бы хотел поговорить с менеджером.|A2
+client|клиент|I have a meeting with a client.|У меня встреча с клиентом.|B1
+contract|контракт, договор|Read the contract before you sign it.|Прочитай договор, прежде чем подписывать.|B1
+task|задача|I have three tasks for today.|У меня три задачи на сегодня.|B1
+report|отчёт|I need to finish the report.|Мне нужно закончить отчёт.|A2
+presentation|презентация|My presentation is tomorrow.|Моя презентация завтра.|B1
+skill|навык|Communication is an important skill.|Общение — важный навык.|A2
+university|университет|Where did you go to university?|В каком университете ты учился?|A1
+course|курс|I'm taking an English course.|Я прохожу курс английского.|A2
+practice|практика; практиковаться|Practice makes perfect.|Повторение — мать учения.|A2
+level|уровень|What's your English level?|Какой у тебя уровень английского?|A2
+beginner|начинающий|I'm a beginner.|Я начинающий.|B1
+vocabulary|словарный запас|My vocabulary is growing every day.|Мой словарный запас растёт каждый день.|A2
+grammar|грамматика|English grammar isn't so hard.|Английская грамматика не такая уж сложная.|A2
+pronunciation|произношение|Your pronunciation is very good.|У тебя очень хорошее произношение.|B1
+sentence|предложение|Make a sentence with this word.|Составь предложение с этим словом.|A1
+meaning|значение|What's the meaning of this word?|Что значит это слово?|A2
+dictionary|словарь|Look it up in the dictionary.|Посмотри в словаре.|A2
+accent|акцент|You have a nice accent.|У тебя приятный акцент.|B1
+fluent|свободный (о языке)|I want to be fluent in English.|Я хочу свободно говорить по-английски.|B2
+native speaker|носитель языка|I practice with a native speaker.|Я практикуюсь с носителем языка.|B2
+day off|выходной|Tomorrow is my day off.|Завтра у меня выходной.|B1
+quit (quit)|бросать; увольняться|I quit my job last month.|Я уволился с работы в прошлом месяце.|B1`
+};
+
+// Пояснения «как понимать»: ключ — слово (или «группа:слово», если слово встречается дважды).
+const NOTES_RAW = `the|Указывает на конкретный предмет, известный и мне, и собеседнику: о нём уже говорили, он один такой или виден прямо сейчас. A boy — какой-то мальчик, один из многих; the boy — тот самый, конкретный мальчик. The и that — родственники: оба выросли из одного древнего слова со значением «тот».
+a / an|Значит «один, какой-то» — один из многих, неважно какой. Произошло от one, поэтому ставится только перед одним исчисляемым предметом: a dog, но просто dogs и water (a few, a little, a lot of — устойчивые выражения, их учи целиком). An — перед гласным звуком: an apple, an hour. Сначала a («какая-то книга»), потом the («та самая книга»).
+to|Две роли. 1) Направление «куда, к чему»: go to Moscow. 2) Метка начальной формы глагола, как русское -ть: to go — идти. После can, must, will, should метку to не ставят: I can go.
+of|Передаёт русский родительный падеж — «чего, кого». Порядок как в русском: сначала что, потом of + чего: a cup of tea — чашка (чего?) чая. Но если владелец — человек, чаще говорят через 's: Anna's car — машина Анны.
+in|Внутри чего-то с границами: in the box, in the city. Во времени — большие отрезки: in May, in 2020, in the morning.
+on|На поверхности: on the table. Во времени — дни и даты: on Monday, on my birthday.
+at|Точка: место как точка на карте или точное время. At the station, at 7 o'clock. Отдельно запомни: at night (но in the morning, in the evening).
+for|«Для» (for you) и «в течение» — сколько длится: for two hours.
+if|После if о будущем говорят в настоящем времени: If it rains, I'll stay home (не «if it will rain»). Но если if значит «ли», will нужен: I don't know if he will come.
+because|Отвечает на вопрос why. Перед существительным — because of: because of the rain.
+I|Всегда пишется с большой буквы. I — только подлежащее («я»), во всех остальных местах — me: help me, with me.
+you|Одно слово и для «ты», и для «вы». Глагол всегда как с «они»: you are, you were (не «you is», «you was»).
+it|«Он, она, оно, это» — о любом предмете и о животных: у вещей в английском нет рода, стол и книга — тоже it. Ещё it — «пустое» подлежащее там, где в русском его нет: It's cold — холодно; it's five o'clock — пять часов.
+me|Me — «меня, мне, мной»: форма слова I везде, где это не подлежащее: tell me, for me. В коротких ответах тоже me: Me too! Так же: he → him, she → her, we → us, they → them.
+my|Притяжательные слова (my, your, his, her, our, their) стоят перед существительным и заменяют артикль: my car, а не the my car.
+this|This — «этот», близко ко мне, рукой достать. That — «тот», далеко. Во множественном числе: these и those.
+that|Три значения: «тот» (далеко), союз «что» (I think that he is right) и «который» (the book that I read). Союз that в речи часто опускают: I think he is right.
+there|There is / there are — «имеется, есть где-то». Так сообщают, что что-то где-то есть: There is a café near here. Переводить удобно с конца: «Рядом есть кафе».
+not|Ставится после вспомогательного слова: I am not, I do not (don't), I can't. С обычным глаголом напрямую не стоит: не «I not like», а «I don't like».
+no|«Нет» в ответе и «никакой» перед существительным: no money — никаких денег, нет денег.
+some|Неопределённое количество — «сколько-то, немного». В утверждениях some, в вопросах и отрицаниях обычно any: I have some water. Do you have any water? Но в просьбах и предложениях — some: Can I have some water?
+be (was / were, been)|Главный глагол английского — «быть, являться, находиться». В русском «Я — врач» глагола нет, а в английском он обязателен: I am a doctor. В настоящем три формы: I am, he/she/it is, we/you/they are.
+have (had)|«Иметь». Где русский говорит «у меня есть», англичанин говорит «я имею»: I have a car. С he/she/it — has. Ещё have — вспомогательное слово в Present Perfect: I have seen.
+do (did, done)|Две роли. 1) Обычный глагол «делать». 2) Служебное слово для вопросов и отрицаний в Present и Past Simple: Do you work? I don't know. Did you see? В этой роли do не переводится.
+say (said)|Say — произнести слова: say yes, say something. Tell — сообщить кому-то: tell me, tell him the truth. «Кому» после tell — сразу (tell me), после say — только через to (say hello to her). Поэтому не «she said me», а she told me.
+tell (told)|Tell — сообщить кому-то: tell me, tell her («кому» — сразу после tell, без to). Без «кому» — в сочетаниях tell the truth, tell a story, tell a joke. Say — произнести слова; «кому» после say — через to: say hello to her.
+get (got)|Самый «резиновый» глагол. Общая идея — прийти к новому состоянию: получить (get a message), стать (get tired), добраться (get home).
+make (made)|Make — создать, получить результат (новую вещь или ситуацию): make dinner, make a cake, make a mistake (не «do a mistake»), make friends. Do — выполнять действие, работу: do homework, do sport.
+take (took, taken)|Взять и унести с собой: take an umbrella. О времени: It takes ten minutes — это занимает десять минут.
+see (saw, seen)|See — видеть, само попадает в глаза. Look — смотреть, направить взгляд (look at). Watch — смотреть, следить за тем, что движется (watch TV).
+look|Look — направить взгляд; на что смотришь — через предлог, чаще всего at: look at me (не «look me»). Ещё «выглядеть»: you look tired.
+watch|Watch — смотреть и следить за происходящим: watch TV, watch a film.
+come (came, come)|Come — прийти туда, где я или ты: Come here! Go — уйти отсюда куда-то: go home.
+go (went, gone)|Go — двигаться отсюда туда. Домой — go home, без to.
+hear (heard)|Hear — слышать, само доносится. Listen — слушать, стараться услышать; кого или что слушаешь — через to: listen to music (не «listen music»).
+listen|Listen — слушать специально; кого или что — через to: listen to me. Hear — просто слышать.
+speak (spoke, spoken)|Speak — говорить на языке, выступать: speak English. Talk — разговаривать, болтать с кем-то: talk to a friend.
+Главные глаголы:like|Строится наоборот русскому «мне нравится»: тот, кому нравится, — подлежащее. I like it — по строю «я люблю это», по смыслу «мне это нравится».
+learn|Learn — учиться самому, учить что-то (learn words), узнавать. Teach — учить кого-то другого.
+teach (taught)|Teach — учить кого-то. Учиться самому — learn.
+let (let)|«Позволять». Let's = let us — «давай(те)»: Let's go!
+put (put)|Все три формы одинаковые: put — put — put.
+read (read)|Пишется одинаково, но читается по-разному: сейчас [рид], в прошедшем [ред].
+can|«Могу, умею». После can глагол без to: I can swim. Вопрос — can в начало: Can you swim? Отрицание — can't.
+could|Прошедшее от can — «мог». Ещё вежливая просьба: Could you…? — «Не могли бы вы…?»
+will|Метка будущего. Само не переводится, просто показывает «потом»: I will go — я пойду. Сокращение I'll, отрицание won't.
+would|Слово «бы»: делает фразу условной или вежливой. I would like — я хотел бы.
+should|Совет: «стоит, следует». You should rest — тебе стоит отдохнуть.
+must|«Должен» строго — по правилу или собственному убеждению. Mustn't — нельзя.
+have to|«Приходится» — из-за обстоятельств. Don't have to — не обязательно, можно не делать (а mustn't — нельзя).
+be going to|План уже есть, решение принято: I'm going to buy a car. Will — решение прямо сейчас: OK, I'll buy it. Ещё — когда признаки уже видны: Look at the clouds — it's going to rain.
+used to|То, что раньше было регулярно или постоянно, а теперь нет: I used to smoke — раньше курил (сейчас нет); I used to live in Kazan — раньше жил в Казани.
+would like (I'd like)|Вежливое «хотел бы». I'd like a coffee звучит мягче, чем I want a coffee.
+people|Всегда множественное число: people are. Один человек — a person.
+man (men)|Неправильное множественное число: man — men, woman — women, child — children.
+home|Home — свой дом, где живёшь. House — здание. Домой — go home, без to.
+money|Неисчисляемое: money is, much money. Нельзя «a money» или «moneys».
+time|Две роли: «время» — неисчисляемое (much time) и «раз» — исчисляемое (three times).
+news|Выглядит как множественное, но глагол — как с единственным: The news is good. И без a: good news, a piece of news (не «a news»).
+information|Неисчисляемое: some information, much information. Нельзя «an information» или «informations».
+little|Small — маленький по размеру. Little — маленький с оттенком «милый, небольшой». A little — немного (с тем, что не считается): a little water.
+good|Good — какой? хороший. Well — как? хорошо. Good English, но speak English well.
+well|Well — как? хорошо. Good — какой? хороший.
+bored|-ed — что чувствую я: I'm bored — мне скучно. -ing — какой предмет сам по себе: the film is boring — фильм скучный.
+boring|-ing — какой предмет: boring film. -ed — что чувствует человек: I'm bored. Сказать «I'm boring» — «я зануда».
+better|Неправильное сравнение: good — better — best, bad — worse — worst.
+much|Much — с тем, что нельзя посчитать: much money, much time. Many — с тем, что можно: many people. В утверждениях обычно a lot of.
+many|Many — с тем, что можно посчитать: many friends. Much — с неисчисляемым: much water.
+too|Два значения: «тоже» в конце фразы (me too) и «слишком» перед прилагательным (too hot).
+already|Already — «уже» в утверждениях: I already know that. В вопросе «уже?» обычно yet: Have you eaten yet? «Ещё не» — not … yet: I haven't eaten yet, а «уже не» — not … anymore: I don't smoke anymore.
+yet|Not yet — ещё не. В вопросе — «уже?»: Have you eaten yet? Ставится в конце фразы.
+still|Still — «всё ещё»: дело продолжается. I'm still here.
+always|Слова частоты (always, never, often, usually, sometimes) ставятся перед обычным глаголом, но после am/is/are и после can, have: I always get up early, she is always late, I have never been there. Sometimes можно ставить и в начало: Sometimes I work at night.
+never|Never уже содержит отрицание, поэтому второе «не» ставить нельзя: I never watch TV, а не «I don't never watch TV».
+ever|«Когда-либо» — в вопросах, обычно с Present Perfect: Have you ever been to Paris?
+something|Some- (something, someone) — в утверждениях, просьбах и предложениях: Would you like something to drink? Any- (anything, anyone) — обычно в вопросах и с not. No- (nothing, nobody) — уже отрицание.
+anything|В вопросе — «что-нибудь»: Do you need anything? С not — «ничего»: I don't need anything.
+nothing|Nothing уже «ничего», поэтому второе отрицание ставить нельзя: I know nothing = I don't know anything. В правильном английском двойного отрицания нет (в песнях и просторечии бывает, но это не норма).
+nobody|Nobody уже отрицание: Nobody knows. Нельзя «Nobody doesn't know».
+enough|После прилагательного: big enough. Перед существительным: enough money.
+than|Сравнение: older than me — старше меня, bigger than — больше чем.
+a lot of|«Много» в утвердительных фразах — подходит ко всему: a lot of people, a lot of money.
+few / a few|A few — несколько (немного, но есть). Few — мало (почти нет). То же с неисчисляемым: a little / little.
+since|Since — с какого момента: since 2020, since Monday. For — сколько длится: for two years. Обычно с Present Perfect.
+ago|Ставится после отрезка времени: two years ago — два года назад. Глагол — в прошедшем (обычно Past Simple), не в Present Perfect: I came here two years ago.
+last|Last week, last year — без the и без in: I saw her last week.
+every|Every — каждый, все вместе как одно целое: every day. Each — каждый по отдельности.
+another|Another = an + other: ещё один или другой (один): another coffee. Other — другие: other people; с the — и в единственном: the other side — другая сторона.
+get up|Фразовый глагол = глагол + маленькое слово (up, out, on, off). Маленькое слово меняет смысл: get — получать, get up — вставать. Учи целиком, как одно слово.
+look for|Look for — искать (процесс). Find — найти (результат): I'm looking for my keys… I found them!
+find (found)|Find — найти (результат). Искать — look for.
+put on|Put on — надеть (действие). Wear — быть одетым, носить (состояние): I put on a coat. I'm wearing a coat.
+wear (wore, worn)|Wear — носить, быть одетым (состояние). Надеть (действие) — put on.
+please|«Пожалуйста» в просьбе. В ответ на спасибо говорят не please, а you're welcome.
+sorry|Sorry — после, когда извиняешься за что-то. Excuse me — до, чтобы обратиться или попросить пропустить.
+excuse me|Excuse me — до: чтобы обратиться к человеку или попросить пропустить. Sorry — после, когда извиняешься.
+how are you?|Это приветствие, а не настоящий вопрос о жизни. Отвечают коротко: Fine, thanks. And you?
+him|Объектные формы — везде, где местоимение не подлежащее: me, you, him, her, it, us, them. Tell him, with them.
+any|В вопросах и отрицаниях вместо some: Do you have any questions? В утверждении — «любой»: any time.
+mine|Мой без существительного: This bag is mine = This is my bag. Так же: yours, his, hers, ours, theirs.
+Monday|Дни недели и месяцы — с большой буквы. С днями предлог on (on Monday), с месяцами in (in May).
+January … December|Месяцы — с большой буквы и с предлогом in: in May, in December.
+fun|Fun — весело, приятно провести время: It was fun. Funny — смешной: a funny joke.
+funny|Funny — смешной. Fun — весёлый, приятный: The party was fun.
+mind|Do you mind? — дословно «вы возражаете?». Поэтому ответ No значит «не против, пожалуйста».
+do you mind if…?|Дословно «вы возражаете, если…?». Ответ No, not at all значит «пожалуйста, не против».
+borrow|Borrow — взять у кого-то на время. Lend — дать кому-то на время. Can I borrow your pen? / Can you lend me your pen?
+lend (lent)|Lend — дать кому-то на время. Взять у кого-то — borrow.
+feel like|После feel like — существительное или глагол с -ing: I feel like pizza, I feel like sleeping.
+on time|On time — точно по расписанию. In time — успеть, не опоздать.
+in time|In time — успеть вовремя. On time — точно по расписанию.
+very|Very — «очень» перед прилагательным или наречием: very good, very fast. С глаголом так нельзя: не «I very like it», а I like it very much (в конце фразы) или I really like it.
+agree|Agree — глагол «соглашаться», а не «согласен», поэтому без am: I agree (не «I am agree»). С кем — with: I agree with you. Не согласен — I don't agree или I disagree.
+explain|Кому объясняют — только через to: explain it to me, а не «explain me», хотя по-русски «объясни мне». Can you explain this word to me?
+during|During — «во время» события: during the film, during the day. А «в течение двух часов» — for: for two hours (не «during two hours»).
+how|Русское «как» — не всегда how. Как тебя зовут? — What's your name? Как ты думаешь? — What do you think? How — «каким образом, в каком состоянии»: How are you? How do you say…?
+hair|Hair — все волосы на голове вместе, неисчисляемое: Her hair is long (не «her hairs are long»). Hairs — отдельные волоски.
+actually|Ложный друг: не «актуально», а «на самом деле, вообще-то». Так мягко поправляют или уточняют: Actually, I'm from Kazan.
+pass|Pass an exam — сдать экзамен, то есть успешно. Сдавать (ещё неизвестно, сдашь ли) — take an exam; провалить — fail. Ещё pass — передать: Can you pass the bread?
+bring (brought)|Bring — нести или вести сюда, туда, где я (или ты): Bring your friend! Take — уносить отсюда: Take an umbrella. Та же пара, что come и go.
+wait|Ждать кого-то или что-то — wait for: wait for me, wait for the bus (не «wait me»). Просто «подожди» — Wait! или Wait a minute.`;
+
+const NOTES = {};
+for (const line of NOTES_RAW.split('\n')) { const i = line.indexOf('|'); const v = line.slice(i + 1); if (v) NOTES[line.slice(0, i)] = v; }
+
+const W = [];
+for (const [blk, txt] of Object.entries(RAW)) for (const line of txt.split('\n')) {
+  const [w, tr, en, ru, lv] = line.split('|');
+  const id = blk + ':' + w;
+  W.push({ id, blk, w, tr, en, ru, lv: lv || 'A1', note: NOTES[id] || NOTES[w] || '' });
+}
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* CHECK-BEGIN — проверка перевода: регистр, знаки и сокращения (I'm = I am) не считаются ошибкой */
+const CK = (() => {
+  const TOK = /[\p{L}\p{N}]+(?:['’‘ʼ`´\-][\p{L}\p{N}]+)*/gu;
+  const APOS = /[’‘ʼ`´]/g;
+  const NUM = { zero: '0', one: '1', two: '2', three: '3', four: '4', five: '5', six: '6', seven: '7', eight: '8', nine: '9', ten: '10', eleven: '11', twelve: '12', thirteen: '13', fourteen: '14', fifteen: '15', sixteen: '16', seventeen: '17', eighteen: '18', nineteen: '19', twenty: '20', thirty: '30', forty: '40', fifty: '50', sixty: '60', seventy: '70', eighty: '80', ninety: '90' };
+  // Британское и американское написание одного и того же слова.
+  const SAME = { colour: 'color', colours: 'colors', favourite: 'favorite', favourites: 'favorites', centre: 'center', theatre: 'theater', grey: 'gray', realise: 'realize', realised: 'realized', organise: 'organize', organised: 'organized', apologise: 'apologize', neighbour: 'neighbor', neighbours: 'neighbors', travelling: 'traveling', travelled: 'traveled', cancelled: 'canceled', practise: 'practice', okay: 'ok', mum: 'mom', movie: 'film', movies: 'films', store: 'shop', stores: 'shops', apartment: 'flat', apartments: 'flats' };
+  // После этих слов 's — это is или has.
+  const S_AFTER = new Set('he she it that what who where how there here when why everything everyone everybody nothing nobody something someone somebody'.split(' '));
+  // Сокращения, набранные без апострофа (dont → don't). Нет its, lets, were, well, ill, id, wed, shed: это настоящие слова.
+  const NOAPOS = {};
+  for (const c of "don't doesn't didn't isn't aren't wasn't weren't haven't hasn't hadn't won't wouldn't can't couldn't shouldn't mustn't i'm you're they're i've you've we've they've you'll they'll it'll you'd they'd that's what's there's here's how's where's who's he's she's o'clock".split(' ')) NOAPOS[c.replace("'", '')] = c;
+
+  function expand(t) {
+    if (t === 'cannot' || t === "can't") return ['can', 'not'];
+    if (t === "won't") return ['will', 'not'];
+    if (t === "shan't") return ['shall', 'not'];
+    if (t === "let's") return ['let', 'us'];
+    let m = t.match(/^(.+)n't$/);
+    if (m) return [m[1], 'not'];
+    m = t.match(/^(.+)'(m|re|ve|ll|d|s)$/);
+    if (m) {
+      const b = m[1], c = m[2];
+      if (c === 'm') return [b, 'am'];
+      if (c === 're') return [b, 'are'];
+      if (c === 've') return [b, 'have'];
+      if (c === 'll') return [b, 'will'];
+      if (c === 'd') return [b, "'d"];
+      if (S_AFTER.has(b)) return [b, "'s"];
+    }
+    return [t];
+  }
+
+  // Слова фразы: где стоят в тексте и на какие части раскладываются (I'm → i am).
+  function words(s, typed) {
+    const out = [];
+    for (const m of s.matchAll(TOK)) {
+      let t = m[0].toLowerCase().replace(APOS, "'").replace(/-/g, '');
+      let fix = '';
+      if (typed && NOAPOS[t]) { fix = NOAPOS[t]; t = fix; }
+      out.push({ at: m.index, len: m[0].length, fix, c: expand(t).map(p => NUM[p] || SAME[p] || p) });
+    }
+    return out;
+  }
+
+  const eq = (a, b) => a === b ||
+    (a === "'s" && (b === 'is' || b === 'has')) || (b === "'s" && (a === 'is' || a === 'has')) ||
+    (a === "'d" && (b === 'would' || b === 'had')) || (b === "'d" && (a === 'would' || a === 'had'));
+
+  // Расстояние между фразами в словах; отмечает лишние, пропущенные и неверные слова.
+  function align(a, b) {
+    const n = a.length, m = b.length, D = [];
+    for (let i = 0; i <= n; i++) { D.push(new Array(m + 1).fill(0)); D[i][0] = i; }
+    for (let j = 0; j <= m; j++) D[0][j] = j;
+    for (let i = 1; i <= n; i++) for (let j = 1; j <= m; j++)
+      D[i][j] = Math.min(D[i - 1][j - 1] + (eq(a[i - 1], b[j - 1]) ? 0 : 1), D[i - 1][j] + 1, D[i][j - 1] + 1);
+    const A = new Array(n).fill(false), B = new Array(m).fill(false);
+    let i = n, j = m;
+    while (i > 0 || j > 0) {
+      if (i > 0 && j > 0) {
+        const same = eq(a[i - 1], b[j - 1]);
+        if (D[i][j] === D[i - 1][j - 1] + (same ? 0 : 1)) { if (!same) A[i - 1] = B[j - 1] = true; i--; j--; continue; }
+      }
+      if (i > 0 && D[i][j] === D[i - 1][j] + 1) { A[i - 1] = true; i--; } else { B[j - 1] = true; j--; }
+    }
+    return { d: D[n][m], a: A, b: B };
+  }
+
+  const flat = ws => { const t = [], wi = []; ws.forEach((w, i) => w.c.forEach(p => { t.push(p); wi.push(i); })); return { t, wi }; };
+
+  function check(ans, ref, alts) {
+    const U = words(ans, true), R = words(ref, false), u = flat(U), r = flat(R);
+    const al = align(u.t, r.t), badU = new Set(), badR = new Set();
+    al.a.forEach((bad, k) => { if (bad) badU.add(u.wi[k]); });
+    al.b.forEach((bad, k) => { if (bad) badR.add(r.wi[k]); });
+    let ok = al.d === 0, alt = false;
+    if (!ok && u.t.length) for (const s of alts || []) if (align(u.t, s.split(' ')).d === 0) { ok = alt = true; break; }
+    return { ok, alt, errs: al.d, U, R, badU, badR, fixes: U.filter(w => w.fix).map(w => w.fix.replace(/^i'/, "I'")), key: u.t.join(' ') };
+  }
+
+  // HTML фразы, где отмеченные слова обёрнуты в <span class="cls">.
+  function mark(s, ws, bad, cls) {
+    let h = '', p = 0;
+    ws.forEach((w, i) => {
+      const t = esc(s.slice(w.at, w.at + w.len));
+      h += esc(s.slice(p, w.at)) + (bad.has(i) ? `<span class="${cls}">${t}</span>` : t);
+      p = w.at + w.len;
+    });
+    return h + esc(s.slice(p));
+  }
+
+  // Подсказка: первые буквы слов, остальное — подчёркивания.
+  const mask = s => s.replace(TOK, t => t[0] + t.slice(1).replace(/[\p{L}\p{N}]/gu, '_'));
+
+  return { check, mark, mask };
+})();
+/* CHECK-END */
+let known = new Set();
+try { known = new Set(JSON.parse(localStorage.getItem('core-known') || '[]')); } catch (e) {}
+const save = () => { try { localStorage.setItem('core-known', JSON.stringify([...known])); } catch (e) {} };
+
+const S = { blk: 'Все', lv: 'Все', mode: 'card', hide: false, unk: false, q: '', i: 0 };
+try { Object.assign(S, JSON.parse(localStorage.getItem('core-ui') || '{}')); } catch (e) {}
+const saveUi = () => { try { localStorage.setItem('core-ui', JSON.stringify({ blk: S.blk, lv: S.lv, mode: S.mode, hide: S.hide, unk: S.unk })); } catch (e) {} };
+
+const $ = id => document.getElementById(id);
+const blocks = ['Все', ...Object.keys(RAW)];
+const LEVELS = ['A1', 'A2', 'B1', 'B2'];
+const LVSUB = { 'Все': 'все уровни сразу', A1: 'начало', A2: 'базовый', B1: 'средний', B2: 'выше среднего' };
+const plural = n => n % 10 === 1 && n % 100 !== 11 ? 'слово' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'слова' : 'слов';
+const FOLDER = '<svg class="fic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 6A1.5 1.5 0 0 1 4 4.5h5l2 2.2h9A1.5 1.5 0 0 1 21.5 8.2v10.3a1.5 1.5 0 0 1-1.5 1.5H4a1.5 1.5 0 0 1-1.5-1.5z"/></svg>';
+const inLv = x => S.lv === 'Все' || x.lv === S.lv;
+const inBlk = x => S.blk === 'Все' || x.blk === S.blk;
+if (S.lv !== 'Все' && !LEVELS.includes(S.lv)) S.lv = 'Все';
+
+function say(t) {
+  try { const u = new SpeechSynthesisUtterance(t.replace(/[—]/g, '')); u.lang = 'en-US'; u.rate = .9; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {}
+}
+
+function pool() {
+  const q = S.q.trim().toLowerCase();
+  return W.filter(x => inBlk(x) && inLv(x) && (!S.unk || !known.has(x.id)) && (!S.notes || x.note) &&
+    (!q || (x.w + ' ' + x.tr + ' ' + x.en + ' ' + x.ru).toLowerCase().includes(q)));
+}
+
+/* Практикум: русское предложение → пишешь по-английски → проверка. Ошибки возвращаются в конце раунда. */
+const PS = { stats: {}, alt: {}, size: 10, voice: false };
+try { Object.assign(PS, JSON.parse(localStorage.getItem('core-prac') || '{}')); } catch (e) {}
+const savePrac = () => { try { localStorage.setItem('core-prac', JSON.stringify(PS)); } catch (e) {} };
+let PR = null, pFocus = false;
+const pKey = () => [S.blk, S.lv, !!S.unk, !!S.notes, PS.size].join('|');
+const pPool = () => W.filter(x => inBlk(x) && inLv(x) && (!S.unk || !known.has(x.id)) && (!S.notes || x.note));
+
+function newRound(list) {
+  if (!list) {
+    // Сначала слова с ошибками, потом новые, потом те, что уже получались.
+    const sc = id => { const s = PS.stats[id] || [0, 0]; return s[0] - 2 * s[1]; };
+    list = pPool().map(x => [x, sc(x.id), Math.random()]).sort((a, b) => a[1] - b[1] || a[2] - b[2]).slice(0, PS.size).map(a => a[0]);
+  }
+  list = list.slice();
+  for (let i = list.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [list[i], list[j]] = [list[j], list[i]]; }
+  PR = { items: list, q: list.slice(), first: {}, ans: '', res: null, hint: 0, key: pKey(), t: 0 };
+}
+
+function pCheck(skip) {
+  const x = PR && PR.q[0];
+  if (!x || PR.res) return;
+  const ans = PR.ans.trim();
+  if (!ans && !skip) { pFocus = true; render(); return; }
+  // Набрано русскими буквами — это не попытка, а не та раскладка.
+  PR.warn = !skip && /[а-яё]/i.test(ans) && !/[а-яё]/i.test(x.en);
+  if (PR.warn) { pFocus = true; render(); return; }
+  const r = skip ? { ok: false, skip: true } : CK.check(ans, x.en, PS.alt[x.id]);
+  r.ans = ans;
+  if (!(x.id in PR.first)) {
+    PR.first[x.id] = r.ok; r.firstTry = true;
+    const s = PS.stats[x.id] || [0, 0]; s[r.ok ? 0 : 1]++; PS.stats[x.id] = s; savePrac();
+  }
+  PR.res = r; PR.t = Date.now(); pFocus = true;
+  if (PS.voice) say(x.en);
+  render();
+}
+
+function pNext(over) {
+  const x = PR && PR.q[0];
+  if (!x || !PR.res || Date.now() - PR.t < 300) return;
+  if (over && !PR.res.ok && !PR.res.skip) {
+    // «Я ответил правильно»: засчитываем и запоминаем этот вариант на будущее.
+    if (PR.res.firstTry) { PR.first[x.id] = true; const s = PS.stats[x.id]; s[1]--; s[0]++; }
+    const a = PS.alt[x.id] || [];
+    if (PR.res.key && !a.includes(PR.res.key)) a.push(PR.res.key);
+    PS.alt[x.id] = a; savePrac();
+    PR.res.ok = true;
+  }
+  PR.q.shift();
+  if (!PR.res.ok) PR.q.push(x);
+  PR.res = null; PR.ans = ''; PR.hint = 0; PR.warn = false; pFocus = true;
+  render();
+}
+
+function pAct(a) {
+  if (a === 'check') return pCheck(false);
+  if (a === 'skip') return pCheck(true);
+  if (a === 'next') return pNext(false);
+  if (a === 'over') return pNext(true);
+  if (a === 'say') { if (PR.q[0]) say(PR.q[0].en); return; }
+  if (a === 'hint') PR.hint = Math.min(2, PR.hint + 1);
+  if (a === 'new') newRound();
+  if (a === 'redo') newRound(PR.items.filter(x => PR.first[x.id] === false));
+  pFocus = true; render();
+}
+
+function renderPrac() {
+  if (!PR || PR.key !== pKey()) newRound();
+  const total = PR.items.length, done = total - PR.q.length;
+  $('pt').textContent = `Раунд: ${done} из ${total}`;
+  $('pb').style.width = (total ? done / total * 100 : 0) + '%';
+  if (!total) { $('view').innerHTML = '<p>Здесь пусто — всё выучено или ничего не найдено. Выключи «Только невыученные» или выбери другую группу.</p>'; return; }
+
+  if (!PR.q.length) {
+    const firstOk = PR.items.filter(x => PR.first[x.id]).length;
+    const miss = PR.items.filter(x => PR.first[x.id] === false);
+    $('view').innerHTML = `<div class="pcard"><div class="meta">Раунд пройден</div>
+      <div class="pru">С первого раза: ${firstOk} из ${total}</div>
+      <div class="hint">${miss.length ? 'Где были ошибки — ниже. Эти слова чаще попадут в следующие раунды.' : 'Без единой ошибки!'}</div></div>
+      ${miss.length ? '<div class="list">' + miss.map(x => `<div class="item"><b>${esc(x.w)}</b><span class="tr">${esc(x.tr)}</span><span>${esc(x.en)}</span><span class="ru">${esc(x.ru)}</span></div>`).join('') + '</div>' : ''}
+      <div class="cardbtns"><button data-p="new" class="know">Новый раунд</button>${miss.length ? `<button data-p="redo">Повторить ошибки (${miss.length})</button>` : ''}</div>`;
+  } else {
+    const x = PR.q[0], r = PR.res;
+    let h = `<div class="pcard">
+      <div class="meta">Переведи на английский${x.id in PR.first && !r ? ' · ещё раз' : ''}</div>
+      <div class="pru" lang="ru">${esc(x.ru)}</div>
+      ${PR.hint || r ? `<div class="hint">Слово: <b>${esc(x.w)}</b> — ${esc(x.tr)}</div>` : ''}
+      ${PR.hint > 1 && !r ? `<div class="mask" aria-label="Первые буквы слов">${esc(CK.mask(x.en))}</div>` : ''}
+    </div>`;
+    if (!r) {
+      h += `${PR.warn ? '<p class="small" role="alert" style="color:var(--red);margin:12px 0 0">Похоже, включена русская раскладка — переключи на английскую.</p>' : ''}<textarea id="ans" rows="2" placeholder="Напиши перевод на английском и нажми Enter" aria-label="Перевод на английском" autocomplete="off" autocorrect="off" autocapitalize="sentences" spellcheck="false" enterkeyhint="done" lang="en"></textarea>
+      <div class="cardbtns"><button data-p="check" class="know">Проверить</button>${PR.hint < 2 ? `<button data-p="hint">${PR.hint ? 'Первые буквы' : 'Подсказка'}</button>` : ''}<button data-p="skip">Не знаю</button></div>`;
+    } else {
+      const verdict = r.ok ? '✓ Верно!' : r.skip ? 'Вот правильный ответ' : r.errs === 1 ? '✗ Почти! Одна ошибка' : '✗ Неверно';
+      h += `<div class="res${r.ok ? '' : ' bad'}" role="status">
+        <div class="verdict">${verdict}</div>
+        ${!r.ok && !r.skip ? `<div class="line"><span class="lbl">Твой ответ</span>${CK.mark(r.ans, r.U, r.badU, 'x')}</div>` : ''}
+        <div class="line"><span class="lbl">Правильно</span>${r.R && !r.ok ? CK.mark(x.en, r.R, r.badR, 'm') : esc(x.en)}<button class="say" data-p="say">Послушать</button></div>
+        ${r.ok && r.fixes && r.fixes.length ? `<div class="small">Засчитано, но не забудь апостроф: ${r.fixes.map(esc).join(', ')}</div>` : ''}
+        ${r.alt ? '<div class="small">Засчитано: этот вариант ты раньше отметил как правильный.</div>' : ''}
+        ${!r.ok && x.note ? `<div class="note"><b>Как понимать:</b> ${esc(x.note)}</div>` : ''}
+        ${!r.ok ? `<div class="small">Это предложение вернётся в конце раунда.${r.skip ? '' : ' Если перевёл верно, но другими словами, — жми «Я ответил правильно».'}</div>` : ''}
+      </div>
+      <div class="cardbtns"><button data-p="next" class="know">Дальше →</button>${!r.ok && !r.skip ? '<button data-p="over">Я ответил правильно</button>' : ''}</div>`;
+    }
+    $('view').innerHTML = h;
+    if ($('ans')) $('ans').value = PR.ans;
+  }
+  if (pFocus) {
+    pFocus = false;
+    const el = $('ans') || document.querySelector('#view [data-p=next], #view [data-p=new]');
+    if (el) el.focus();
+  }
+}
+
+function render() {
+  $('levels').innerHTML = ['Все', ...LEVELS].map(l => {
+    const n = W.filter(x => l === 'Все' || x.lv === l).length;
+    return `<button data-l="${l}" class="fold${l === S.lv ? ' on' : ''}" aria-pressed="${l === S.lv}">${FOLDER}<span class="fn">${l === 'Все' ? 'Все слова' : l}</span><span class="fc" aria-label="${n} ${plural(n)}">${n}</span><span class="fs">${LVSUB[l]}</span></button>`;
+  }).join('');
+  $('blocks').innerHTML = blocks.map(b => {
+    const n = W.filter(x => inLv(x) && (b === 'Все' || x.blk === b)).length;
+    if (!n && b !== 'Все' && b !== S.blk) return '';
+    return `<button data-b="${esc(b)}" class="${b === S.blk ? 'on' : ''}">${esc(b)} · ${n}</button>`;
+  }).join('');
+  $('mCard').classList.toggle('on', S.mode === 'card');
+  $('mList').classList.toggle('on', S.mode === 'list');
+  const pr = S.mode === 'prac';
+  $('mPrac').classList.toggle('on', pr);
+  $('hideBtn').hidden = pr; $('q').hidden = pr; $('popts').hidden = !pr;
+  $('psize').value = String(PS.size); $('pvoice').classList.toggle('on', !!PS.voice);
+  $('hideBtn').classList.toggle('on', S.hide);
+  $('unk').classList.toggle('on', S.unk);
+  $('notesOnly').classList.toggle('on', !!S.notes);
+  const scope = W.filter(x => inBlk(x) && inLv(x));
+  const k = scope.filter(x => known.has(x.id)).length;
+  $('pt').textContent = `Выучено ${k} из ${scope.length}`;
+  $('pb').style.width = (scope.length ? k / scope.length * 100 : 0) + '%';
+  if (pr) { renderPrac(); return; }
+
+  const P = pool();
+  if (!P.length) { $('view').innerHTML = '<p>Здесь пусто — всё выучено или ничего не найдено.</p>'; return; }
+  const h = S.hide ? ' hide' : '';
+  if (S.mode === 'card') {
+    if (S.i >= P.length) S.i = 0;
+    const x = P[S.i];
+    $('view').innerHTML = `<div id="card">
+      <div class="meta">${esc(x.blk)} · ${S.i + 1} / ${P.length}${known.has(x.id) ? ' · выучено' : ''}</div>
+      <div class="w">${esc(x.w)}</div>
+      <div class="tr${h}" data-r>${esc(x.tr)}</div>
+      ${x.note ? `<div class="note${h}" data-r><b>Как понимать:</b> ${esc(x.note)}</div>` : ''}
+      <div class="en">${esc(x.en)}</div>
+      <div class="ru${h}" data-r>${esc(x.ru)}</div>
+    </div>
+    <div class="cardbtns">
+      <button data-a="prev">← Назад</button>
+      <button data-a="say">Послушать</button>
+      <button data-a="show">Показать перевод</button>
+      <button data-a="know" class="know">${known.has(x.id) ? 'Убрать из выученных' : 'Знаю'}</button>
+      <button data-a="next">Дальше →</button>
+      <button data-a="shuf">Перемешать</button>
+    </div>`;
+  } else {
+    $('view').innerHTML = '<div class="list">' + P.map(x => `<div class="item${known.has(x.id) ? ' k' : ''}">
+      <b>${esc(x.w)}</b><span class="tr${h}" data-r>${esc(x.tr)}</span>${x.note ? `<span class="note${h}" data-r>${esc(x.note)}</span>` : ''}
+      <span>${esc(x.en)}</span><span class="ru${h}" data-r>${esc(x.ru)}</span>
+      <div class="row"><button data-say="${esc(x.id)}">Послушать</button><button data-k="${esc(x.id)}">${known.has(x.id) ? 'Не знаю' : 'Знаю'}</button></div>
+    </div>`).join('') + '</div>';
+  }
+}
+
+$('levels').addEventListener('click', e => { const b = e.target.closest('[data-l]'); if (!b) return; S.lv = b.dataset.l; if (!W.some(x => inLv(x) && inBlk(x))) S.blk = 'Все'; S.i = 0; saveUi(); render(); });
+$('blocks').addEventListener('click', e => { const b = e.target.closest('[data-b]'); if (!b) return; S.blk = b.dataset.b; S.i = 0; saveUi(); render(); });
+$('mCard').onclick = () => { S.mode = 'card'; saveUi(); render(); };
+$('mList').onclick = () => { S.mode = 'list'; saveUi(); render(); };
+$('mPrac').onclick = () => { S.mode = 'prac'; saveUi(); pFocus = true; render(); };
+$('psize').onchange = e => { PS.size = +e.target.value; savePrac(); pFocus = true; render(); };
+$('pvoice').onclick = () => { PS.voice = !PS.voice; savePrac(); render(); };
+$('hideBtn').onclick = () => { S.hide = !S.hide; saveUi(); render(); };
+$('unk').onclick = () => { S.unk = !S.unk; S.i = 0; saveUi(); render(); };
+$('notesOnly').onclick = () => { S.notes = !S.notes; S.i = 0; render(); };
+$('q').addEventListener('input', e => { S.q = e.target.value; S.i = 0; render(); });
+
+let order = null;
+$('view').addEventListener('click', e => {
+  const pa = e.target.closest('[data-p]');
+  if (pa) { pAct(pa.dataset.p); return; }
+  const r = e.target.closest('[data-r]');
+  if (r && r.classList.contains('hide')) { r.classList.remove('hide'); return; }
+  const P = pool();
+  const a = e.target.closest('[data-a]');
+  if (a) {
+    const x = P[S.i];
+    const act = a.dataset.a;
+    if (act === 'next') S.i = (S.i + 1) % P.length;
+    if (act === 'prev') S.i = (S.i - 1 + P.length) % P.length;
+    if (act === 'say') { say(x.w.replace(/\(.*\)/, '') + '. ' + x.en); return; }
+    if (act === 'show') { document.querySelectorAll('#card [data-r]').forEach(n => n.classList.remove('hide')); return; }
+    if (act === 'know') {
+      if (known.has(x.id)) known.delete(x.id); else { known.add(x.id); if (!S.unk) S.i = (S.i + 1) % P.length; }
+      save();
+    }
+    if (act === 'shuf') { for (let i = W.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [W[i], W[j]] = [W[j], W[i]]; } S.i = 0; }
+    render(); return;
+  }
+  const s = e.target.closest('[data-say]');
+  if (s) { const x = W.find(y => y.id === s.dataset.say); if (x) say(x.w.replace(/\(.*\)/, '') + '. ' + x.en); return; }
+  const k = e.target.closest('[data-k]');
+  if (k) { const id = k.dataset.k; known.has(id) ? known.delete(id) : known.add(id); save(); render(); }
+});
+
+$('view').addEventListener('input', e => { if (e.target.id === 'ans') PR.ans = e.target.value; });
+$('view').addEventListener('keydown', e => {
+  if (e.target.id === 'ans' && e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); pCheck(false); }
+});
+
+document.addEventListener('keydown', e => {
+  if (S.mode !== 'card' || e.target.tagName === 'INPUT') return;
+  const P = pool(); if (!P.length) return;
+  if (e.key === 'ArrowRight') { S.i = (S.i + 1) % P.length; render(); }
+  if (e.key === 'ArrowLeft') { S.i = (S.i - 1 + P.length) % P.length; render(); }
+  if (e.key === ' ') { e.preventDefault(); document.querySelectorAll('#card [data-r]').forEach(n => n.classList.remove('hide')); }
+});
+
+const MUST = [
+  ['Present Simple', 55, 'Привычки, факты, расписание', ['<code>I work</code> from home. — Я работаю из дома.', '<code>Do you work</code> on Sundays? — Ты работаешь по воскресеньям?', 'He <code>doesn\'t work</code> here. — Он здесь не работает.'], 'Не забывай -s у he / she / it: he work<b>s</b>.'],
+  ['Past Simple', 20, 'Что было и закончилось', ['I <code>worked</code> yesterday. / I <code>went</code> home.', '<code>Did you see</code> him? — Ты его видел?', 'I <code>didn\'t go</code>. — Я не пошёл.'], 'Неправильные глаголы — учи вместе со словом (go — went).'],
+  ['Будущее: will и going to', 8, 'Решение / обещание и план', ['I <code>will call</code> you. — Я тебе позвоню.', 'I\'m <code>going to buy</code> a car. — Я собираюсь купить машину.', 'Договорённость: I\'m <code>meeting</code> Tom tomorrow.'], 'Для разговора хватит will для всего — тебя поймут.'],
+  ['Present Continuous', 7, 'Происходит прямо сейчас', ['I\'m <code>working</code> now. — Я сейчас работаю.', '<code>Are you listening</code>? — Ты слушаешь?', 'She <code>isn\'t sleeping</code>. — Она не спит.'], 'am / is / are + глагол с -ing.'],
+  ['Present Perfect', 7, 'Опыт и результат к сегодняшнему дню', ['I <code>have been</code> to London. — Я бывал в Лондоне.', 'I\'ve <code>lost</code> my keys. — Я потерял ключи (и их нет).', '<code>Have you ever tried</code> sushi? — Ты когда-нибудь пробовал суши?'], 'Если сомневаешься — Past Simple тоже поймут.']
+];
+$('must').innerHTML = MUST.map(([n, p, use, ex, tip]) => `<div class="t"><h3>${n}</h3>
+  <div class="pct"><div class="track"><i style="width:${p / 55 * 100}%"></i></div>~${p}% речи</div>
+  <div><b>${use}</b></div><ul>${ex.map(e => `<li>${e}</li>`).join('')}</ul><p class="small">${tip}</p></div>`).join('');
+
+const REC = [
+  ['Past Continuous', 'I <b>was working</b> when you called. — Я работал, когда ты позвонил.'],
+  ['Present Perfect Continuous', 'I\'<b>ve been waiting</b> for an hour. — Я жду уже час.'],
+  ['Past Perfect', 'The film <b>had started</b> when we came. — Фильм уже начался, когда мы пришли.'],
+  ['Пассив (be + 3-я форма)', 'It <b>was made</b> in China. — Это сделано в Китае.'],
+  ['Условные: if + would', 'If I <b>had</b> money, I <b>would buy</b> it. — Если бы у меня были деньги, я бы купил.'],
+  ['Future Continuous / Perfect', 'I\'<b>ll be working</b> at 5. — В пять я буду работать. Встречаются редко.']
+];
+$('rec').innerHTML = REC.map(([n, e]) => `<div><b>${n}</b><br>${e}</div>`).join('');
+
+const STEPS = [
+  ['80/20', 'Сначала частотное', 'Слова этой страницы встречаются в речи постоянно. Редкие слова учи, только когда они нужны тебе лично.'],
+  ['1', 'Слово — только в предложении', 'Запоминай куски целиком: «Can I have the bill?», а не «have = иметь». Так грамматика усваивается сама.'],
+  ['2', 'Переделай под себя', 'Каждое предложение перепиши про свою жизнь: «I live in a small town» → «I live in Samara». Своё запоминается в разы лучше.'],
+  ['3', 'Повторяй с интервалами', 'Через 1 день, 3 дня, неделю, две недели. Не помнишь — слово снова в начало. Отлично работает в Anki.'],
+  ['4', 'Много понятного слушания', 'Сериалы и YouTube на английском с английскими субтитрами, где понимаешь большую часть. Это главный источник новых слов.'],
+  ['5', 'Говори с первого дня, с ошибками', 'Цель — чтобы тебя поняли, а не идеальность. Ошибки во временах редко ломают смысл.']
+];
+$('steps').innerHTML = STEPS.map(([n, h, t]) => `<div><div class="big">${n}</div><h3>${h}</h3><p>${t}</p></div>`).join('');
+
+const PLAN = [
+  ['10 мин', 'Новые слова', '10 новых карточек: прочитай вслух, послушай, переделай предложение под себя.'],
+  ['5 мин', 'Практикум', 'Раунд из 10 предложений: читаешь по-русски, пишешь по-английски. Ошибки вернутся в конце раунда и чаще — в следующих раундах.'],
+  ['10 мин', 'Слушание', 'Видео или подкаст на английском. Не переводи каждое слово — лови смысл.'],
+  ['5 мин', 'Говорение', 'Расскажи вслух про свой день: 5 предложений в Past Simple, 3 — про планы с will.']
+];
+$('plan').innerHTML = PLAN.map(([n, h, t]) => `<div><div class="big">${n}</div><h3>${h}</h3><p>${t}</p></div>`).join('');
+
+$('cnt').textContent = W.length;
+render();
+}
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  // После обновления слов новая версия подхватывается сразу: страница один раз перезагружается.
+  const had = !!navigator.serviceWorker.controller; let done = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (had && !done) { done = true; location.reload(); } });
+  addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
+</script>
+</body>
+</html>
