@@ -64,6 +64,15 @@ button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
 .t code{font-family:inherit;font-weight:600;color:var(--red)}
 .t ul{margin:6px 0 0;padding-left:18px}
 .t li{margin:3px 0}
+.t h4{font:600 15px/1.3 Rubik,sans-serif;margin:14px 0 4px;color:var(--ink)}
+.t .use{margin:0}
+.form{width:100%;border-collapse:collapse}
+.form th{width:26px;text-align:center;vertical-align:top;font:700 18px/1.5 Rubik,sans-serif;color:var(--red);padding:4px 0}
+.form td{padding:4px 0 4px 6px;border-bottom:1px solid var(--line)}
+.form tr:last-child td{border-bottom:0}
+.rules li{font-size:15px}
+.forms3{background:var(--card);border-left:4px solid var(--red);border-radius:0 12px 12px 0;padding:12px 16px;margin:14px 0 18px;max-width:75ch}
+.forms3 code,.rec code{font-family:inherit;font-weight:600;color:var(--red)}
 .rec{columns:2 300px;gap:20px}
 .rec div{break-inside:avoid;margin-bottom:12px;border-left:3px solid var(--line);padding-left:12px}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:10px}
@@ -134,8 +143,10 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 <section id="tenses"><div class="wrap">
 <h2>Времена: 5 выучить, остальные — узнавать</h2>
 <p>В разговорной речи примерно половина всех глагольных форм — Present Simple, около пятой части — Past Simple. Среди времён эти пять — подавляющее большинство (кроме них в речи много повелительного наклонения и can / should + глагол). Проценты — приблизительные оценки по корпусам разговорного английского.</p>
+<div class="forms3"><b>Три формы глагола.</b> У каждого глагола три формы: <code>1-я</code> — начальная (work, go), <code>2-я</code> — для Past Simple (worked, went), <code>3-я</code> — для Present Perfect и пассива (worked, gone). У правильных глаголов 2-я и 3-я форма = глагол + <code>-ed</code>. Неправильные надо выучить: в карточках они в скобках — go (<code>went</code>, <code>gone</code>). Если в скобках одна форма, 2-я и 3-я совпадают: find (<code>found</code>).</div>
 <div class="tenses" id="must"></div>
 <h3 style="margin-top:26px">Достаточно узнавать на слух и в тексте</h3>
+<p class="small">Формула — после тире, ниже пример.</p>
 <div class="rec" id="rec"></div>
 </div></section>
 
@@ -1639,25 +1650,211 @@ document.addEventListener('keydown', e => {
 });
 
 const MUST = [
-  ['Present Simple', 55, 'Привычки, факты, расписание', ['<code>I work</code> from home. — Я работаю из дома.', '<code>Do you work</code> on Sundays? — Ты работаешь по воскресеньям?', 'He <code>doesn\'t work</code> here. — Он здесь не работает.'], 'Не забывай -s у he / she / it: he work<b>s</b>.'],
-  ['Past Simple', 20, 'Что было и закончилось', ['I <code>worked</code> yesterday. / I <code>went</code> home.', '<code>Did you see</code> him? — Ты его видел?', 'I <code>didn\'t go</code>. — Я не пошёл.'], 'Неправильные глаголы — учи вместе со словом (go — went).'],
-  ['Будущее: will и going to', 8, 'Решение / обещание и план', ['I <code>will call</code> you. — Я тебе позвоню.', 'I\'m <code>going to buy</code> a car. — Я собираюсь купить машину.', 'Договорённость: I\'m <code>meeting</code> Tom tomorrow.'], 'Для разговора хватит will для всего — тебя поймут.'],
-  ['Present Continuous', 7, 'Происходит прямо сейчас', ['I\'m <code>working</code> now. — Я сейчас работаю.', '<code>Are you listening</code>? — Ты слушаешь?', 'She <code>isn\'t sleeping</code>. — Она не спит.'], 'am / is / are + глагол с -ing.'],
-  ['Present Perfect', 7, 'Опыт и результат к сегодняшнему дню', ['I <code>have been</code> to London. — Я бывал в Лондоне.', 'I\'ve <code>lost</code> my keys. — Я потерял ключи (и их нет).', '<code>Have you ever tried</code> sushi? — Ты когда-нибудь пробовал суши?'], 'Если сомневаешься — Past Simple тоже поймут.']
+{
+"n": "Present Simple",
+"p": 55,
+"use": "Привычки, факты, расписание — то, что бывает вообще, обычно",
+"form": [
+[
+"+",
+"I / you / we / they <code>work</code> · he / she / it <code>works</code>"
+],
+[
+"−",
+"I <code>don't work</code> · he <code>doesn't work</code> (после doesn't — без ‑s)"
+],
+[
+"?",
+"<code>Do</code> you <code>work</code>? · <code>Does</code> she <code>work</code>?"
+]
+],
+"rt": "Окончание ‑s у he / she / it",
+"rules": [
+"обычно <code>+s</code>: work → work<code>s</code>, play → play<code>s</code>",
+"после s, sh, ch, x, o — <code>+es</code>: watch → watch<code>es</code>, go → go<code>es</code>, do → do<code>es</code>",
+"согласная + y — <code>ies</code>: study → stud<code>ies</code>, try → tr<code>ies</code>",
+"have → <code>has</code>",
+"be: I <code>am</code>, he / she / it <code>is</code>, you / we / they <code>are</code>; не — <code>'m not / isn't / aren't</code>; вопрос без do: <code>Are</code> you…?"
+],
+"ex": [
+"I <code>work</code> from home. — Я работаю из дома.",
+"<code>Do you work</code> on Sundays? — Ты работаешь по воскресеньям?",
+"He <code>doesn't work</code> here. — Он здесь не работает."
+],
+"marks": "always, usually, often, sometimes, never, every day, on Mondays"
+},
+{
+"n": "Past Simple",
+"p": 20,
+"use": "Что было в прошлом и закончилось: вчера, год назад, тогда",
+"form": [
+[
+"+",
+"правильные: глагол + <code>-ed</code> — I <code>worked</code>; неправильные: 2-я форма — I <code>went</code>. Для всех лиц одинаково"
+],
+[
+"−",
+"I <code>didn't work</code> · she <code>didn't go</code> (после didn't — начальная форма, без ‑ed)"
+],
+[
+"?",
+"<code>Did</code> you <code>work</code>? · <code>Did</code> she <code>go</code>? (тоже без ‑ed)"
+]
+],
+"rt": "Как пишется ‑ed",
+"rules": [
+"обычно <code>+ed</code>: work → work<code>ed</code>, play → play<code>ed</code>",
+"на ‑e — только <code>+d</code>: like → like<code>d</code>, live → live<code>d</code>",
+"согласная + y — <code>ied</code>: study → stud<code>ied</code>, try → tr<code>ied</code>",
+"короткий глагол «согласная-гласная-согласная» — согласная удваивается: stop → sto<code>pped</code>, plan → pla<code>nned</code>",
+"читается: после t и d — [ид]: want<code>ed</code>; после k, p, s, sh, ch, f — [т]: work<code>ed</code>; в остальных — [д]: play<code>ed</code>",
+"be: I / he / she / it <code>was</code>, you / we / they <code>were</code>; не — <code>wasn't / weren't</code>; вопрос: <code>Were</code> you…?"
+],
+"ex": [
+"I <code>worked</code> yesterday. / I <code>went</code> home.",
+"<code>Did you see</code> him? — Ты его видел?",
+"I <code>didn't go</code>. — Я не пошёл."
+],
+"marks": "yesterday, last week, two days ago, in 2020, when I was a child"
+},
+{
+"n": "Будущее: will и going to",
+"p": 8,
+"use": "will — решаю сейчас, обещаю, предполагаю; going to — уже решил, есть план",
+"form": [
+[
+"+",
+"<code>will</code> + начальная форма: I <code>will call</code> (I'll call) · going to: I <code>am going to buy</code>"
+],
+[
+"−",
+"I <code>won't call</code> (= will not) · I'm <code>not going to</code> buy"
+],
+[
+"?",
+"<code>Will</code> you <code>call</code>? · <code>Are</code> you <code>going to</code> buy…?"
+]
+],
+"rt": "Что важно",
+"rules": [
+"после will глагол без to и без окончаний, для всех лиц одинаково: he <code>will go</code> (не «will goes»)",
+"going to: am / is / are меняются по лицу — I'm / she's / they're <code>going to</code>",
+"договорились о встрече на время — Present Continuous: I'm <code>meeting</code> Tom tomorrow"
+],
+"ex": [
+"I <code>will call</code> you. — Я тебе позвоню.",
+"I'm <code>going to buy</code> a car. — Я собираюсь купить машину.",
+"Договорённость: I'm <code>meeting</code> Tom tomorrow."
+],
+"marks": "tomorrow, tonight, next week, soon, in two days"
+},
+{
+"n": "Present Continuous",
+"p": 7,
+"use": "Происходит прямо сейчас, в процессе",
+"form": [
+[
+"+",
+"<code>am / is / are</code> + глагол <code>-ing</code>: I <code>am working</code>, she <code>is working</code>, they <code>are working</code>"
+],
+[
+"−",
+"I'm <code>not working</code> · he <code>isn't working</code> · we <code>aren't working</code>"
+],
+[
+"?",
+"<code>Are</code> you <code>working</code>? · <code>Is</code> she <code>sleeping</code>?"
+]
+],
+"rt": "Как пишется ‑ing",
+"rules": [
+"обычно <code>+ing</code>: work → work<code>ing</code>, play → play<code>ing</code>",
+"на ‑e — e убирается: make → mak<code>ing</code>, come → com<code>ing</code>",
+"короткий «согласная-гласная-согласная» — удвоение: run → ru<code>nning</code>, sit → si<code>tting</code>",
+"на ‑ie — <code>ying</code>: lie → l<code>ying</code>, die → d<code>ying</code>",
+"глаголы состояния обычно без ‑ing: know, like, want, need, understand — I <code>know</code> (не «I'm knowing»)"
+],
+"ex": [
+"I'm <code>working</code> now. — Я сейчас работаю.",
+"<code>Are you listening</code>? — Ты слушаешь?",
+"She <code>isn't sleeping</code>. — Она не спит."
+],
+"marks": "now, right now, at the moment, today, Look! Listen!"
+},
+{
+"n": "Present Perfect",
+"p": 7,
+"use": "Результат или опыт к сегодняшнему дню: важно, что есть сейчас, а не когда это было",
+"form": [
+[
+"+",
+"<code>have / has</code> + 3-я форма: I <code>have worked</code> (I've), she <code>has seen</code> (she's)"
+],
+[
+"−",
+"I <code>haven't seen</code> · he <code>hasn't done</code>"
+],
+[
+"?",
+"<code>Have</code> you <code>seen</code>…? · <code>Has</code> she <code>finished</code>?"
+]
+],
+"rt": "3-я форма и что важно",
+"rules": [
+"правильные: 3-я форма = <code>-ed</code>, как в Past Simple: work → <code>worked</code>",
+"неправильные: последняя форма в скобках — go (went, <code>gone</code>), see (saw, <code>seen</code>), do (did, <code>done</code>)",
+"has — только для he / she / it, для остальных have",
+"с точным временем в прошлом (yesterday, ago, last year) — не Present Perfect, а Past Simple: I <code>saw</code> him yesterday"
+],
+"ex": [
+"I <code>have been</code> to London. — Я бывал в Лондоне.",
+"I've <code>lost</code> my keys. — Я потерял ключи (и их нет).",
+"<code>Have you ever tried</code> sushi? — Ты когда-нибудь пробовал суши?"
+],
+"marks": "ever, never, already, just, yet, so far, recently, today, this week"
+}
 ];
-$('must').innerHTML = MUST.map(([n, p, use, ex, tip]) => `<div class="t"><h3>${n}</h3>
-  <div class="pct"><div class="track"><i style="width:${p / 55 * 100}%"></i></div>~${p}% речи</div>
-  <div><b>${use}</b></div><ul>${ex.map(e => `<li>${e}</li>`).join('')}</ul><p class="small">${tip}</p></div>`).join('');
+$('must').innerHTML = MUST.map(t => `<div class="t"><h3>${t.n}</h3>
+  <div class="pct"><div class="track"><i style="width:${t.p / 55 * 100}%"></i></div>~${t.p}% речи</div>
+  <p class="use"><b>Когда:</b> ${t.use}</p>
+  <h4>Как строится</h4><table class="form">${t.form.map(([k, v]) => `<tr><th aria-label="${k === '+' ? 'Утверждение' : k === '?' ? 'Вопрос' : 'Отрицание'}">${k}</th><td>${v}</td></tr>`).join('')}</table>
+  <h4>${t.rt}</h4><ul class="rules">${t.rules.map(r => `<li>${r}</li>`).join('')}</ul>
+  <h4>Примеры</h4><ul>${t.ex.map(e => `<li>${e}</li>`).join('')}</ul>
+  <p class="small"><b>Слова-подсказки:</b> ${t.marks}</p></div>`).join('');
 
 const REC = [
-  ['Past Continuous', 'I <b>was working</b> when you called. — Я работал, когда ты позвонил.'],
-  ['Present Perfect Continuous', 'I\'<b>ve been waiting</b> for an hour. — Я жду уже час.'],
-  ['Past Perfect', 'The film <b>had started</b> when we came. — Фильм уже начался, когда мы пришли.'],
-  ['Пассив (be + 3-я форма)', 'It <b>was made</b> in China. — Это сделано в Китае.'],
-  ['Условные: if + would', 'If I <b>had</b> money, I <b>would buy</b> it. — Если бы у меня были деньги, я бы купил.'],
-  ['Future Continuous / Perfect', 'I\'<b>ll be working</b> at 5. — В пять я буду работать. Встречаются редко.']
+[
+"Past Continuous",
+"<code>was / were</code> + ‑ing",
+"I <code>was working</code> when you called. — Я работал, когда ты позвонил."
+],
+[
+"Present Perfect Continuous",
+"<code>have / has been</code> + ‑ing",
+"I've <code>been waiting</code> for an hour. — Я жду уже час."
+],
+[
+"Past Perfect",
+"<code>had</code> + 3-я форма",
+"The film <code>had started</code> when we came. — Фильм уже начался, когда мы пришли."
+],
+[
+"Пассив",
+"<code>be</code> (am / is / are / was / were) + 3-я форма",
+"It <code>was made</code> in China. — Это сделано в Китае."
+],
+[
+"Условные: if + would",
+"<code>if</code> + Past Simple, <code>would</code> + глагол",
+"If I <code>had</code> money, I <code>would buy</code> it. — Если бы у меня были деньги, я бы купил."
+],
+[
+"Future Continuous / Perfect",
+"<code>will be</code> + ‑ing · <code>will have</code> + 3-я форма",
+"I'll <code>be working</code> at 5. — В пять я буду работать. Встречаются редко."
+]
 ];
-$('rec').innerHTML = REC.map(([n, e]) => `<div><b>${n}</b><br>${e}</div>`).join('');
+$('rec').innerHTML = REC.map(([n, f, e]) => `<div><b>${n}</b> — ${f}<br>${e}</div>`).join('');
 
 const STEPS = [
   ['80/20', 'Сначала частотное', 'Слова этой страницы встречаются в речи постоянно. Редкие слова учи, только когда они нужны тебе лично.'],
