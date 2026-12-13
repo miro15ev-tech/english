@@ -450,6 +450,13 @@ html.own-open,html.own-open body{overflow:hidden}
 .sayb.playing{background:#fff;color:var(--blue);border-color:#fff}
 .lcard.back .sayb.playing,.item .sayb.playing{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .sayl.playing,#vTest.playing{border-color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok)}
+
+/* Своя карточка: два поля; длинные фразы на карточке — помельче */
+.orow textarea{flex:1}
+.ownin textarea#oW,.ownin textarea#oTr{min-height:58px;resize:none}
+#card .w.long{font-size:clamp(26px,4.6vw,38px);line-height:1.2}
+.lq.long,.la.long{font-size:clamp(24px,4.6vw,34px);line-height:1.25}
+.ltr.long{font-size:20px}
 header{padding-top:calc(28px + env(safe-area-inset-top))}
 body{padding-bottom:env(safe-area-inset-bottom)}
 .wrap{padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
@@ -542,13 +549,9 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 <div id="own" hidden role="dialog" aria-modal="true" aria-labelledby="ownTitle">
 <form class="ownin" id="ownForm" autocomplete="off" novalidate>
 <div class="ownh"><h3 id="ownTitle">Своя карточка</h3><button type="button" class="fsback" id="ownX" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div>
-<p class="small">Карточка попадёт в папку «Мои слова»: её можно учить в карточках, заучивании и списке, а с примером — и в практикуме.</p>
-<label><span>Слово или фраза по-английски</span><input id="oW" lang="en" maxlength="80" placeholder="borrow" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next"></label>
-<p class="small">Неправильный глагол — формы в скобках: go (went, gone).</p>
-<label><span>Перевод</span><span class="orow"><input id="oTr" maxlength="120" placeholder="брать взаймы" enterkeyhint="next"><button type="button" id="oTrMt">Подставить</button></span></label>
-<label><span>Пример по-английски <span class="oopt">— необязательно</span></span><input id="oEn" lang="en" maxlength="220" placeholder="Can I borrow your pen?" autocorrect="off" spellcheck="false" enterkeyhint="next"></label>
-<label><span>Перевод примера <span class="oopt">— необязательно</span></span><span class="orow"><input id="oRu" maxlength="220" placeholder="Можно взять твою ручку?" enterkeyhint="done"><button type="button" id="oRuMt">Перевести</button></span></label>
-<label><span>Заметка <span class="oopt">— необязательно</span></span><textarea id="oNote" rows="2" maxlength="500" placeholder="Например: borrow — брать, lend — давать"></textarea></label>
+<p class="small">Карточка попадёт в папку «Мои слова». Можно записать слово, фразу или целое предложение — и учить его в карточках, заучивании, практикуме и списке.</p>
+<label><span>По-английски</span><textarea id="oW" lang="en" rows="2" maxlength="200" placeholder="borrow — или целиком: Can I borrow your pen?" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next"></textarea></label>
+<label><span>По-русски</span><span class="orow"><textarea id="oTr" rows="2" maxlength="200" placeholder="брать взаймы" enterkeyhint="done"></textarea><button type="button" id="oTrMt">Подставить</button></span></label>
 <p class="omsg" id="oMsg" role="status" aria-live="polite"></p>
 <div class="cardbtns"><button type="submit" class="know" id="oSave">Сохранить</button><button type="button" id="oDel" hidden>Удалить</button><button type="button" id="oCancel">Закрыть</button></div>
 </form>
@@ -2035,14 +2038,23 @@ try { Object.assign(PS, JSON.parse(localStorage.getItem('core-prac') || '{}')); 
 const savePrac = () => { try { localStorage.setItem('core-prac', JSON.stringify(PS)); } catch (e) {} };
 let PR = loadPR(), pFocus = false;
 const pKey = () => [S.blk, S.lv, !!S.unk, !!S.notes, PS.size].join('|');
-const pPool = () => W.filter(x => x.en && x.ru && inBlk(x) && inLv(x) && (!S.unk || !known.has(x.id)) && (!S.notes || x.note));
+// Своя карточка без примера идёт в практикум как есть: переводишь русскую часть на английский.
+function lng(t) { return String(t || '').length > 24 ? ' long' : ''; }
+const PV = new Map();
+function pv(x) {
+  if (!x.own || x.en) return x;
+  let d = PV.get(x.id);
+  if (!d || d.w !== x.w || d.tr !== x.tr) { d = Object.assign({}, x, { en: x.w.replace(/\s*\(.*?\)\s*/g, ' ').trim(), ru: x.tr }); PV.set(x.id, d); }
+  return d;
+}
+const pPool = () => W.map(pv).filter(x => x.en && x.ru && inBlk(x) && inLv(x) && (!S.unk || !known.has(x.id)) && (!S.notes || x.note));
 
 // Начатый раунд Практикума тоже сохраняется: после перезапуска продолжается с того же места.
 function loadPR() {
   try {
     const o = JSON.parse(localStorage.getItem('core-round') || 'null');
     if (!o) return null;
-    const byId = new Map(W.map(x => [x.id, x]));
+    const byId = new Map(W.map(x => [x.id, pv(x)]));
     const items = o.items.map(id => byId.get(id)), q = o.q.map(id => byId.get(id));
     if (items.some(x => !x) || q.some(x => !x)) return null;
     return { items, q, first: o.first || {}, ans: o.ans || '', res: o.res || null, hint: o.hint || 0, key: o.key, t: 0 };
@@ -2134,7 +2146,7 @@ function renderPrac() {
     let h = `<div class="pcard">
       <div class="meta">Переведи на английский${x.id in PR.first && !r ? ' · ещё раз' : ''}</div>
       <div class="pru" lang="ru">${esc(x.ru)}</div>
-      ${PR.hint || r ? `<div class="hint">Слово: <b>${esc(x.w)}</b> — ${esc(x.tr)}</div>` : ''}
+      ${(PR.hint || r) && !(x.own && x.ru === x.tr) ? `<div class="hint">Слово: <b>${esc(x.w)}</b> — ${esc(x.tr)}</div>` : ''}
       ${PR.hint > 1 && !r ? `<div class="mask" aria-label="Первые буквы слов">${esc(CK.mask(x.en))}</div>` : ''}
     </div>`;
     if (!r) {
@@ -2255,7 +2267,7 @@ function render() {
     else if (rp) $('fsSub').textContent += ` · повторить ${rp}`;
     $('view').innerHTML = `<div id="card">
       <div class="meta">${RS && RS.pass > 1 ? `Круг ${RS.pass} · ` : ''}${esc(x.blk)} · ${S.i + 1} / ${P.length}${known.has(x.id) ? ' · выучено' : ''}${mk === 'r' ? ' · повторить' : ''}</div>
-      <div class="wrow"><div class="w">${esc(x.w)}</div>${sayBtn('sw', x, 'Послушать слово')}</div>${heHtml(x)}
+      <div class="wrow"><div class="w${lng(x.w)}">${esc(x.w)}</div>${sayBtn('sw', x, 'Послушать слово')}</div>${heHtml(x)}
       <div class="tr${h}" data-r>${esc(x.tr)}</div>
       ${x.note ? `<div class="note${h}" data-r><b>Как понимать:</b> ${esc(x.note)}</div>` : ''}
       ${x.en ? `<div class="enrow"><div class="en">${esc(x.en)}</div>${sayBtn('se', x, 'Послушать предложение')}</div>` : ''}
@@ -2267,14 +2279,14 @@ function render() {
       <button data-a="know" class="know">Знаю</button>
       <button data-a="next">Дальше →</button>
       <button data-a="shuf">Перемешать</button>
-    </div><div class="clinks">${shuffled ? '<button data-a="order" class="linkbtn">Вернуть обычный порядок</button>' : ''}${x.own ? `<button data-edit="${esc(x.id)}" class="linkbtn">Изменить карточку</button>` : ''}<button data-add class="linkbtn">+ Своя карточка</button><button data-voice class="linkbtn">Голос озвучки</button></div>`;
+    </div><div class="clinks">${shuffled ? '<button data-a="order" class="linkbtn">Вернуть обычный порядок</button>' : ''}${x.own ? `<button data-edit="${esc(x.id)}" class="linkbtn">Изменить карточку</button>` : ''}${S.lv === 'Мои' ? '<button data-add class="linkbtn">+ Своя карточка</button>' : ''}<button data-voice class="linkbtn">Голос озвучки</button></div>`;
     fitCard(); prefetchView();
   } else {
     $('view').innerHTML = '<div class="list">' + P.map(x => `<div class="item${known.has(x.id) ? ' k' : ''}">
       <b>${esc(x.w)}</b>${heHtml(x)}<span class="tr${h}" data-r>${esc(x.tr)}</span>${x.note ? `<span class="note${h}" data-r>${esc(x.note)}</span>` : ''}
       <span>${esc(x.en)}</span><span class="ru${h}" data-r>${esc(x.ru)}</span>
       <div class="row"><button data-sw="${esc(x.id)}" class="sayl" aria-label="Послушать слово">${SPK}Слово</button>${x.en ? `<button data-se="${esc(x.id)}" class="sayl" aria-label="Послушать пример">${SPK}Пример</button>` : ''}<button data-k="${esc(x.id)}">${known.has(x.id) ? 'Не знаю' : 'Знаю'}</button>${x.own ? `<button data-edit="${esc(x.id)}">Изменить</button>` : ''}</div>
-    </div>`).join('') + '</div><button data-add class="linkbtn">+ Своя карточка</button>';
+    </div>`).join('') + '</div>' + (S.lv === 'Мои' ? '<button data-add class="linkbtn">+ Своя карточка</button>' : '');
   }
 }
 
@@ -2299,7 +2311,7 @@ $('q').addEventListener('input', e => { S.q = e.target.value; S.i = 0; render();
 let order = null;
 $('view').addEventListener('click', e => {
   const sw = e.target.closest('[data-sw]');
-  if (sw) { const x = W.find(y => y.id === sw.dataset.sw); if (x) sayWord(x.w); return; }
+  if (sw) { const x = W.find(y => y.id === sw.dataset.sw); if (x) x.own ? say(x.w) : sayWord(x.w); return; }
   const se = e.target.closest('[data-se]');
   if (se) { const x = W.find(y => y.id === se.dataset.se); if (x && x.en) say(x.en); return; }
   const vo = e.target.closest('[data-voice]');
@@ -2426,7 +2438,7 @@ function heHtml(x) {
 }
 
 function emptyHtml() {
-  if (S.lv === 'Мои' && !OWN.length) return `<div class="ownempty"><p><b>Своих карточек пока нет.</b> Добавь слово или фразу, которые хочешь выучить: перевод, пример и заметку — как в обычных карточках.</p><button data-add class="bigadd">+ Добавить карточку</button></div>`;
+  if (S.lv === 'Мои' && !OWN.length) return `<div class="ownempty"><p><b>Своих карточек пока нет.</b> Добавь слово, фразу или целое предложение с переводом — и учи их здесь, в заучивании и практикуме.</p><button data-add class="bigadd">+ Добавить карточку</button></div>`;
   return '<p>Здесь пусто — всё выучено или ничего не найдено.</p>' + (S.lv === 'Мои' ? '<button data-add class="linkbtn">+ Своя карточка</button>' : '');
 }
 
@@ -2443,11 +2455,10 @@ function openOwn(id) {
   OF.id = o ? o.id : null; OF.dup = ''; OF.del = false;
   if (!OF.open) OF.from = document.activeElement;
   $('ownTitle').textContent = o ? 'Изменить карточку' : 'Своя карточка';
-  $('oW').value = o ? o.w : ''; $('oTr').value = o ? o.tr : ''; $('oEn').value = o ? o.en || '' : '';
-  $('oRu').value = o ? o.ru || '' : ''; $('oNote').value = o ? o.note || '' : '';
+  $('oW').value = o ? o.w : ''; $('oTr').value = o ? o.tr : '';
   $('oDel').hidden = !o; $('oDel').textContent = 'Удалить';
   const mt = typeof window.CORE_MT_ON === 'function' && window.CORE_MT_ON();
-  $('oTrMt').hidden = $('oRuMt').hidden = !mt;
+  $('oTrMt').hidden = !mt;
   oMsg('');
   if (!OF.open) { OF.open = true; history.pushState(Object.assign({}, history.state, { own: 1 }), ''); }
   $('own').hidden = false; document.documentElement.classList.add('own-open');
@@ -2467,12 +2478,10 @@ addEventListener('popstate', () => { if (OF.open && !(history.state && history.s
 if (history.state && history.state.own) { const st = Object.assign({}, history.state); delete st.own; history.replaceState(Object.keys(st).length ? st : null, ''); }
 
 function saveOwnForm() {
-  const w = clean($('oW').value), tr = clean($('oTr').value), en = clean($('oEn').value), ru = clean($('oRu').value), note = $('oNote').value.trim();
-  if (!w) return oMsg('Впиши слово по-английски.', false, 'oW');
-  if (/[а-яё]/i.test(w) || !/[a-z]/i.test(w)) return oMsg('Слово нужно написать по-английски — похоже, включена русская раскладка.', false, 'oW');
-  if (!tr) return oMsg('Впиши перевод.', false, 'oTr');
-  if (en && /[а-яё]/i.test(en)) return oMsg('Пример нужно написать по-английски.', false, 'oEn');
-  if (ru && !en) return oMsg('Есть перевод примера, но нет самого примера — впиши его по-английски.', false, 'oEn');
+  const w = clean($('oW').value), tr = clean($('oTr').value);
+  if (!w) return oMsg('Впиши слово, фразу или предложение по-английски.', false, 'oW');
+  if (/[а-яё]/i.test(w) || !/[a-z]/i.test(w)) return oMsg('Первое поле — по-английски. Похоже, включена русская раскладка.', false, 'oW');
+  if (!tr) return oMsg('Впиши, как это по-русски.', false, 'oTr');
   const twin = W.find(y => y.id !== OF.id && baseW(y.w) === baseW(w));
   if (twin && OF.dup !== baseW(w)) {
     OF.dup = baseW(w);
@@ -2482,14 +2491,14 @@ function saveOwnForm() {
   const editing = !!OF.id;
   const o = editing ? OWN.find(y => y.id === OF.id) : { id: 'own:' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), t: Date.now() };
   if (!o) return closeOwn();
-  Object.assign(o, { w, tr, en, ru, note });
+  Object.assign(o, { w, tr });
   if (editing) { const x = W.find(y => y.id === o.id); if (x) Object.assign(x, ownItem(o)); }
   else { OWN.push(o); const x = ownItem(o); W.push(x); W0.push(x); if (shuffled) saveOrder(); }
   saveOwn(); render();
   if (editing) { closeOwn(); return; }
   OF.dup = '';
-  for (const k of ['oW', 'oTr', 'oEn', 'oRu', 'oNote']) $(k).value = '';
-  oMsg(`✓ «${w}» — в папке «Мои слова». Можно добавить ещё одно слово.`, true, 'oW');
+  for (const k of ['oW', 'oTr']) $(k).value = '';
+  oMsg(`✓ «${w}» — в папке «Мои слова». Можно добавить ещё одну.`, true, 'oW');
 }
 function delOwn() {
   if (!OF.id) return;
@@ -2507,13 +2516,13 @@ function delOwn() {
 }
 async function ownMt(src, dst, btn) {
   const t = clean($(src).value).replace(/\(.*?\)/g, '').trim();
-  if (!t) return oMsg(src === 'oW' ? 'Сначала впиши слово по-английски.' : 'Сначала впиши пример по-английски.', false, src);
+  if (!t) return oMsg('Сначала впиши английский текст.', false, src);
   if (/[а-яё]/i.test(t)) return oMsg('Переводится с английского — впиши английский текст.', false, src);
   const old = btn.textContent; btn.disabled = true; btn.textContent = '…';
   try {
     let v = await window.CORE_MT(t);
     if (src === 'oW' && /^[a-z]/.test(t)) v = v.charAt(0).toLowerCase() + v.slice(1);
-    if (src === 'oW') v = v.replace(/[.!]$/, '');
+    if (!/[.!?]$/.test(t)) v = v.replace(/[.!]$/, '');
     $(dst).value = v; oMsg('Проверь перевод — его можно поправить.', true);
   } catch (e) { oMsg((window.CORE_MT_ERR && e && window.CORE_MT_ERR[e.code]) || 'Не получилось перевести.'); }
   btn.disabled = false; btn.textContent = old;
@@ -2523,7 +2532,6 @@ $('oDel').onclick = delOwn;
 $('oCancel').onclick = () => closeOwn();
 $('ownX').onclick = () => closeOwn();
 $('oTrMt').onclick = e => ownMt('oW', 'oTr', e.currentTarget);
-$('oRuMt').onclick = e => ownMt('oEn', 'oRu', e.currentTarget);
 $('own').addEventListener('click', e => { if (e.target === $('own')) closeOwn(); });
 $('levels').addEventListener('click', e => { if (e.target.closest('[data-add]')) openOwn(null); });
 // Пока открыта форма, клавиши не листают карточки и не закрывают экран под ней.
@@ -2531,6 +2539,10 @@ addEventListener('keydown', e => {
   if (!OF.open) return;
   e.stopPropagation();
   if (e.key === 'Escape') { e.preventDefault(); closeOwn(); }
+  else if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && e.target.tagName === 'TEXTAREA') {
+    e.preventDefault();
+    if (e.target.id === 'oW') $('oTr').focus(); else saveOwnForm();
+  }
 }, true);
 
 /* ---------- заучивание: видишь слово, вспоминаешь, переворачиваешь ---------- */
@@ -2585,12 +2597,12 @@ function renderLearn() {
   let face;
   if (!fl) {
     face = ru
-      ? `<div class="lq" lang="ru">${esc(x.tr)}</div>${LS.ex && x.ru ? `<div class="lex" lang="ru">${esc(x.ru)}</div>` : ''}<div class="ltap">Вспомни, как это по-английски, и нажми на карточку</div>`
-      : `<div class="wrow lmid"><div class="lq" lang="en">${esc(x.w)}</div>${sayBtn('sw', x, 'Послушать слово')}</div>${heHtml(x)}${LS.ex && x.en ? `<div class="wrow"><div class="lex" lang="en">${esc(x.en)}</div>${sayBtn('se', x, 'Послушать пример')}</div>` : ''}<div class="ltap">Вспомни перевод и нажми на карточку</div>`;
+      ? `<div class="lq${lng(x.tr)}" lang="ru">${esc(x.tr)}</div>${LS.ex && x.ru ? `<div class="lex" lang="ru">${esc(x.ru)}</div>` : ''}<div class="ltap">Вспомни, как это по-английски, и нажми на карточку</div>`
+      : `<div class="wrow lmid"><div class="lq${lng(x.w)}" lang="en">${esc(x.w)}</div>${sayBtn('sw', x, 'Послушать слово')}</div>${heHtml(x)}${LS.ex && x.en ? `<div class="wrow"><div class="lex" lang="en">${esc(x.en)}</div>${sayBtn('se', x, 'Послушать пример')}</div>` : ''}<div class="ltap">Вспомни перевод и нажми на карточку</div>`;
   } else {
     face = (ru
-      ? `<div class="wrow"><div class="la" lang="en">${esc(x.w)}</div>${sayBtn('sw', x, 'Послушать слово')}</div>${heHtml(x)}<div class="ltr">${esc(x.tr)}</div>`
-      : `<div class="la" lang="ru">${esc(x.tr)}</div><div class="wrow"><div class="ltr" lang="en">${esc(x.w)}</div>${sayBtn('sw', x, 'Послушать слово')}</div>${heHtml(x)}`)
+      ? `<div class="wrow"><div class="la${lng(x.w)}" lang="en">${esc(x.w)}</div>${sayBtn('sw', x, 'Послушать слово')}</div>${heHtml(x)}<div class="ltr">${esc(x.tr)}</div>`
+      : `<div class="la${lng(x.tr)}" lang="ru">${esc(x.tr)}</div><div class="wrow"><div class="ltr${lng(x.w)}" lang="en">${esc(x.w)}</div>${sayBtn('sw', x, 'Послушать слово')}</div>${heHtml(x)}`)
       + (x.en ? `<div class="lex2"><div class="wrow"><div lang="en">${esc(x.en)}</div>${sayBtn('se', x, 'Послушать пример')}</div><div class="lru">${esc(x.ru)}</div></div>` : '')
       + (x.note ? `<div class="note"><b>Как понимать:</b> ${esc(x.note)}</div>` : '');
   }
@@ -2607,7 +2619,7 @@ function lFlip() {
   if (!LR || LR.flip || !LR.q.length || lBusy) return;
   LR.flip = true; lT = Date.now(); saveLR(); lFocus = true;
   const x = byId(LR.q[0]);
-  if (LS.voice && x) sayWord(x.w);
+  if (LS.voice && x) x.own ? say(x.w) : sayWord(x.w);
   const c = document.querySelector('#view .lcard');
   if (!c || !c.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) { renderLearn(); return; }
   lBusy = true;
