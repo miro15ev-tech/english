@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Inter:wght@400;600&family=Literata:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1530);--ink:light-dark(#111827,#eef1fa);--mut:light-dark(#5b6476,#a8b1c7);--blue:light-dark(#1d3fa6,#1a2f74);--card:light-dark(#f2f5fc,#16214a);--line:light-dark(#dbe2f2,#2a3768);--red:light-dark(#e0352b,#ff5a4f);--ok:light-dark(#1d3fa6,#8fb0ff)}
+:root{--top:max(env(safe-area-inset-top),min(calc(env(safe-area-inset-top)*100),calc(env(safe-area-inset-top) + 28px)));color-scheme:light dark;--bg:light-dark(#ffffff,#0d1530);--ink:light-dark(#111827,#eef1fa);--mut:light-dark(#5b6476,#a8b1c7);--blue:light-dark(#1d3fa6,#1a2f74);--card:light-dark(#f2f5fc,#16214a);--line:light-dark(#dbe2f2,#2a3768);--red:light-dark(#e0352b,#ff5a4f);--ok:light-dark(#1d3fa6,#8fb0ff)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -131,7 +131,7 @@ select{min-height:44px;border-radius:10px;border:1px solid var(--line);backgroun
 #mCard .ss{color:#ffe3e0}
 @media (max-width:700px){.starts{grid-template-columns:1fr 1fr}.starts #mCard{grid-column:1/-1}.start{padding:12px 14px}.start .sn{font-size:19px}}
 /* Экран на весь экран */
-#fs{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+#fs{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;flex-direction:column;padding:var(--top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
 #fs[hidden]{display:none}
 html.fs-open,html.fs-open body{overflow:hidden}
 .fsbar,#fsTools,#view{width:100%;max-width:960px;margin:0 auto;padding-left:16px;padding-right:16px}
@@ -164,7 +164,7 @@ html.fs-open,html.fs-open body{overflow:hidden}
 .cv i{position:relative;font-style:normal;font-size:12px;line-height:1.2;opacity:.9}
 .cv .cvl{position:absolute;top:8px;left:12px;background:#fff;color:#111;font:700 12px/1 Rubik,sans-serif;padding:4px 6px;border-radius:6px}
 .cv:hover{filter:brightness(1.08)}
-#lib,#rd{position:fixed;inset:0;z-index:110;background:var(--bg);display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+#lib,#rd{position:fixed;inset:0;z-index:110;background:var(--bg);display:flex;flex-direction:column;padding:var(--top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
 #rd{z-index:120}
 #lib[hidden],#rd[hidden]{display:none}
 html.lib-open,html.lib-open body{overflow:hidden}
@@ -188,7 +188,7 @@ html.lib-open,html.lib-open body{overflow:hidden}
 ::highlight(rdw){background-color:#ffe27a;color:#111}
 .rdnav{max-width:68ch;margin:22px auto 0;padding:0 20px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .rdnav .next{background:var(--red);border-color:var(--red);color:#fff;margin-left:auto}
-#rdSheet{position:absolute;z-index:3;top:calc(env(safe-area-inset-top) + 68px);right:max(10px,env(safe-area-inset-right));width:min(440px,calc(100% - 20px));max-height:min(70vh,640px);overflow-y:auto;background:var(--bg);border:1px solid var(--line);border-radius:16px;box-shadow:0 14px 34px rgba(0,0,0,.28);padding:12px}
+#rdSheet{position:absolute;z-index:3;top:calc(var(--top) + 68px);right:max(10px,env(safe-area-inset-right));width:min(440px,calc(100% - 20px));max-height:min(70vh,640px);overflow-y:auto;background:var(--bg);border:1px solid var(--line);border-radius:16px;box-shadow:0 14px 34px rgba(0,0,0,.28);padding:12px}
 #rdSheet[hidden]{display:none}
 #rdSheet h4{font:700 16px/1.2 Rubik,sans-serif;margin:4px 0 8px}
 #rdSheet .toc button{display:block;width:100%;text-align:left;margin:0 0 6px;padding:8px 12px;line-height:1.3}
@@ -222,7 +222,7 @@ html.lib-open,html.lib-open body{overflow:hidden}
 .tnstarts{grid-template-columns:repeat(2,minmax(0,1fr));max-width:760px}
 #openTn{background:var(--blue);border-color:var(--blue);color:#fff}
 #openTn .ss{color:#dfe6ff}
-#tn{position:fixed;inset:0;z-index:112;background:var(--bg);display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+#tn{position:fixed;inset:0;z-index:112;background:var(--bg);display:flex;flex-direction:column;padding:var(--top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
 #tn[hidden]{display:none}
 html.tn-open,html.tn-open body{overflow:hidden}
 #tn .fsbar{max-width:960px}
@@ -396,7 +396,7 @@ html.own-open,html.own-open body{overflow:hidden}
 .lbtns .lyes{background:var(--ok);border-color:var(--ok);color:var(--bg);font-weight:600}
 .fsset{flex:none;height:46px;min-height:0;padding:0 14px;border-radius:23px;font:600 15px/1 Inter,sans-serif}
 .fsset[hidden]{display:none}
-#lSheet{position:absolute;z-index:3;top:calc(env(safe-area-inset-top) + 68px);right:max(10px,env(safe-area-inset-right));width:min(440px,calc(100% - 20px));max-height:min(78vh,640px);overflow-y:auto;background:var(--bg);border:1px solid var(--line);border-radius:16px;box-shadow:0 14px 34px rgba(0,0,0,.28);padding:14px}
+#lSheet{position:absolute;z-index:3;top:calc(var(--top) + 68px);right:max(10px,env(safe-area-inset-right));width:min(440px,calc(100% - 20px));max-height:min(78vh,640px);overflow-y:auto;background:var(--bg);border:1px solid var(--line);border-radius:16px;box-shadow:0 14px 34px rgba(0,0,0,.28);padding:14px}
 #lSheet[hidden]{display:none}
 #lSheet h4{font:700 16px/1.2 Rubik,sans-serif;margin:4px 0 8px}
 .lseg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
@@ -457,6 +457,7 @@ html.own-open,html.own-open body{overflow:hidden}
 #card .w.long{font-size:clamp(26px,4.6vw,38px);line-height:1.2}
 .lq.long,.la.long{font-size:clamp(24px,4.6vw,34px);line-height:1.25}
 .ltr.long{font-size:20px}
+section[id]{scroll-margin-top:var(--top)}
 header{padding-top:calc(28px + env(safe-area-inset-top))}
 body{padding-bottom:env(safe-area-inset-bottom)}
 .wrap{padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
@@ -1910,7 +1911,12 @@ function playUrl(u, t, tok) {
   const pr = AEL.play();
   if (pr) pr.catch(err => { if (tok === aTok && (!err || err.name !== 'AbortError')) speak(t); });
 }
-function stopVoice() { aTok++; if (vCur) { vCur.classList.remove('playing'); vCur = null; } try { speechSynthesis.cancel(); } catch (e) {} try { AEL.pause(); } catch (e) {} }
+// Время, когда оборвали звучащую фразу голоса телефона: сразу после этого iPhone глотает новую.
+let ttsCut = 0, ttsT = 0, ttsU = null;
+function ttsStop() {
+  try { const S = speechSynthesis; if (S.speaking || S.pending) { ttsCut = performance.now(); S.cancel(); } } catch (e) {}
+}
+function stopVoice() { aTok++; clearTimeout(ttsT); if (vCur) { vCur.classList.remove('playing'); vCur = null; } ttsStop(); try { AEL.pause(); } catch (e) {} }
 function say(t) {
   const k = akey(t), e = VS.src === 'rec' && AIX && AIX.t[k], btn = vBtn;
   vBtn = null;
@@ -1953,15 +1959,26 @@ function loadVoices() {
 }
 try { loadVoices(); if (speechSynthesis.addEventListener) speechSynthesis.addEventListener('voiceschanged', loadVoices); else speechSynthesis.onvoiceschanged = loadVoices; } catch (e) {}
 const pickVoice = () => (VS.voice && VOICES.find(v => v.voiceURI === VS.voice)) || VOICES[0] || null;
+const AQ = new Audio(SILENT);
 function speak(t) {
   try {
-    const u = new SpeechSynthesisUtterance(String(t).replace(/—/g, ''));
+    const S = speechSynthesis, u = new SpeechSynthesisUtterance(String(t).replace(/—/g, ''));
     const v = pickVoice();
     if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'en-US';
     u.rate = .9 * VS.speed;
     const tok = aTok;
-    u.onend = u.onerror = () => vDone(tok);
-    speechSynthesis.cancel(); speechSynthesis.speak(u);
+    u.onend = u.onerror = () => { if (ttsU === u) ttsU = null; vDone(tok); };
+    // Тишина через обычный звук прямо в нажатии: так речь слышна и в беззвучном режиме.
+    try { const pr = AQ.play(); if (pr) pr.catch(() => {}); } catch (e) {}
+    ttsStop(); clearTimeout(ttsT);
+    const go = () => {
+      if (tok !== aTok) return;
+      ttsU = u; // держим ссылку, иначе конец фразы может не прийти
+      try { if (S.paused) S.resume(); } catch (e) {}
+      S.speak(u);
+    };
+    const wait = 250 - (performance.now() - ttsCut);
+    if (wait > 0) ttsT = setTimeout(go, wait); else go();
   } catch (e) {}
 }
 // Заранее скачиваем пачку с записями карточки на экране — тогда звук включается сразу.
