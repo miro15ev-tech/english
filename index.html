@@ -213,6 +213,197 @@ html.lib-open,html.lib-open body{overflow:hidden}
 .tpr button{min-height:40px;margin-top:2px}
 @media (max-width:600px){.cvs{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}.cv b{font-size:15px}#rdText{padding:4px 16px 0}.rdbtn{padding:0 10px}}
 @media (prefers-reduced-motion:reduce){.bkstrip{scroll-behavior:auto}}
+/* Времена */
+#tenses .lead{max-width:70ch;margin:0 0 14px}
+.tnstrip{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.tnchip{min-height:40px;border-radius:99px;padding:0 14px;font-size:15px}
+.tnchip.main{border-color:var(--red)}
+.tnchip .ok{color:var(--ok);font-weight:700;margin-left:4px}
+.tnstarts{grid-template-columns:repeat(2,minmax(0,1fr));max-width:760px}
+#openTn{background:var(--blue);border-color:var(--blue);color:#fff}
+#openTn .ss{color:#dfe6ff}
+#tn{position:fixed;inset:0;z-index:112;background:var(--bg);display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+#tn[hidden]{display:none}
+html.tn-open,html.tn-open body{overflow:hidden}
+#tn .fsbar{max-width:960px}
+#tnView{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-bottom:max(28px,env(safe-area-inset-bottom))}
+.tnin{max-width:960px;margin:0 auto;padding:0 16px}
+.tk{color:var(--red);font-weight:600}
+.tnlead{font-size:17px;max-width:68ch;margin:4px 0 12px}
+.tnacts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:6px 0 8px}
+.tnacts .start:first-child{background:var(--red);border-color:var(--red);color:#fff}
+.tnacts .start:first-child .ss{color:#ffe3e0}
+.tngrp{padding:14px 0 4px}
+.tngrp h3{font-size:22px;margin-bottom:10px}
+.tncards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.tncard{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:12px 14px;min-height:124px;border-radius:14px;line-height:1.3}
+.tncard b{font:700 18px/1.15 Rubik,sans-serif}
+.tncard.main{border-left:5px solid var(--red)}
+.tnc-ru{font-size:14px;color:var(--mut)}
+.tnc-top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tnlv{font:700 12px/1 Rubik,sans-serif;background:var(--blue);color:#fff;padding:4px 6px;border-radius:6px}
+.tnstar{font-size:12px;font-weight:600;color:var(--red)}
+.tnfq{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--mut)}
+.dots{display:inline-flex;gap:3px}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--red)}
+.tnc-p{font-size:13px;color:var(--mut);margin-top:auto}
+.tnc-p b{color:var(--ok)}
+.tnblock{padding:18px 0 4px;border-top:1px solid var(--line);margin-top:16px}
+.tnblock h3{font-size:22px;margin-bottom:8px}
+.tnblock p{font-size:15px}
+.tnhow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px}
+.tnhow div{background:var(--card);border-radius:12px;padding:12px 14px}
+.tnhow b{font:700 17px/1.2 Rubik,sans-serif}
+.tnhow em{font-style:normal;color:var(--mut);font-size:14px;display:block}
+.tnhow p{margin:6px 0 0}
+.tnaux{width:100%;border-collapse:collapse;font-size:15px}
+.tnaux th,.tnaux td{text-align:left;padding:8px 10px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.tnaux th{font-size:13px;color:var(--mut);font-weight:600}
+@media (max-width:640px){.tnaux thead{display:none}.tnaux tr{display:block;padding:8px 0;border-bottom:1px solid var(--line)}.tnaux td{display:block;border:0;padding:2px 0}.tnaux td:first-child{font-weight:700}.tnaux td:nth-child(2){color:var(--mut)}}
+.tnhero{padding:6px 0 12px}
+.tnidea{font-size:19px;line-height:1.45;margin:10px 0 14px;max-width:62ch}
+.tnpr{background:var(--red);border-color:var(--red);color:#fff;min-height:54px;font:600 17px/1.2 Inter,sans-serif;padding:8px 18px;display:inline-flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;border-radius:12px;text-align:left}
+.tnpr span{font-size:13px;font-weight:400;color:#ffe3e0}
+.tnjump{position:sticky;top:0;z-index:2;background:var(--bg);display:flex;flex-wrap:nowrap;gap:6px;overflow-x:auto;scrollbar-width:none;padding:8px 16px;margin:0 -16px;border-bottom:1px solid var(--line);-webkit-overflow-scrolling:touch}
+.tnjump::-webkit-scrollbar{display:none}
+.tnjump button{flex:none;min-height:36px;border-radius:99px;font-size:14px;padding:0 12px}
+.tnjump .go{background:var(--red);border-color:var(--red);color:#fff}
+.tnsec{padding:20px 0 4px;scroll-margin-top:58px}
+.tnsec h3{font-size:22px;margin-bottom:10px}
+.tnsec p{font-size:15px}
+.tnform td{font-size:16px}
+.tnnotes{margin:10px 0 0;padding-left:18px}
+.tnnotes li{margin:6px 0;font-size:15px}
+.tnuses{margin:0;padding:0;list-style:none;counter-reset:u}
+.tnuses>li{counter-increment:u;background:var(--card);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.tnuses h4{font:700 17px/1.25 Rubik,sans-serif;margin:0 0 4px}
+.tnuses h4::before{content:counter(u) '. ';color:var(--red)}
+.tnuses p{margin:0 0 4px;color:var(--mut);font-size:15px}
+.tnex{list-style:none;margin:6px 0 0;padding:0}
+.tnex li{display:flex;gap:10px;align-items:flex-start;padding:7px 0 3px;border-top:1px solid var(--line)}
+.tnex .en{display:block;font-size:17px;line-height:1.35}
+.tnex .ru{display:block;font-size:14px;color:var(--mut);line-height:1.35;margin-top:2px}
+.tnsay{flex:none;width:38px;height:38px;min-height:0;padding:0;border-radius:50%;display:grid;place-items:center}
+.tnsay svg{width:18px;height:18px}
+.tnchips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.tnchips span{background:var(--card);border-radius:99px;padding:4px 12px;font-size:15px}
+.tnspell{margin:0;padding-left:18px}
+.tnspell li{font-size:15px;margin:6px 0}
+.tnnu,.tnerr,.tncmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px}
+.tnnu div{background:var(--card);border-radius:14px;padding:12px 14px}
+.tnnu h4{font:700 16px/1.25 Rubik,sans-serif;margin:0 0 4px}
+.tnnu p{margin:0}
+.tnerr>div{border:1px solid var(--line);border-radius:14px;padding:10px 14px;display:flex;flex-direction:column;gap:3px}
+.tnw{color:var(--mut)}
+.tnw s{text-decoration-color:var(--red);text-decoration-thickness:2px}
+.tnw i,.tnr i{font-style:normal;font-weight:700;color:var(--red);margin-right:6px}
+.tnr{font-size:17px}
+.tnr i{color:var(--ok)}
+.tny{font-size:14px;color:var(--mut)}
+.tncmp button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:10px 14px;line-height:1.3}
+.tncmp b{font:700 16px/1.2 Rubik,sans-serif}
+.tncmp b::after{content:'\00a0→'}
+.tncmp span{font-size:14px;color:var(--mut)}
+.tnend{padding:22px 0 8px}
+.tnirr{width:100%;border-collapse:collapse;margin-top:10px}
+.tnirr th,.tnirr td{text-align:left;padding:7px 8px 7px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.tnirr th{font-size:13px;color:var(--mut);font-weight:600}
+.tnirr td{font-size:17px}
+.tnirr td .ru{display:block;font-size:13px;color:var(--mut)}
+.tnirr td:last-child{width:44px;padding-right:0}
+#tnQ{width:100%;min-height:46px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:0 12px;margin-top:14px}
+.pcard .gap{display:inline-block;min-width:3.5ch;border-bottom:3px solid #ffd1cd;margin:0 2px}
+.pcard .vh{color:#ffd1cd}
+.pcard .pru b.tk,.res .tk{color:inherit;text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:3px;text-underline-offset:4px}
+#tnAns{display:block;width:100%;margin-top:12px;min-height:56px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:inherit;padding:12px 14px;font:inherit;font-size:20px}
+textarea#tnAns{min-height:84px;resize:vertical}
+#tnAns:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.opts{display:grid;gap:8px;margin-top:12px}
+.opt{min-height:54px;text-align:left;font-size:19px;padding:8px 16px;border-width:2px}
+.opt.ok{border-color:var(--ok);color:var(--ok);font-weight:700}
+.opt.ok::before{content:'✓\00a0'}
+.opt.bad{border-color:var(--red);color:var(--red)}
+.opt.bad::before{content:'✗\00a0'}
+.opt[disabled]{cursor:default}
+.tnmiss{display:grid;gap:10px;margin-top:12px}
+.tnmiss .item{gap:3px}
+.tnmiss .item b.tk{font:inherit;font-weight:700;color:var(--red)}
+.tnmiss .tny{margin-top:2px}
+@media (max-width:600px){.tnstarts,.tnacts{grid-template-columns:1fr}.tncards{grid-template-columns:repeat(2,minmax(0,1fr))}.tncard{min-height:132px;padding:10px 12px}.tncard b{font-size:16px}.tnidea{font-size:18px}}
+
+/* he / she / it на карточках */
+.he{font-size:16px;line-height:1.4;color:#b9c6f2}
+.he b{color:#fff;font-weight:700}
+.he i{font-style:normal;opacity:.85}
+.item .he{font-size:14px;color:var(--mut)}
+.item .he b{font:inherit;font-weight:700;color:var(--ink)}
+/* Мои слова */
+.fold.own .fic{fill:var(--red)}
+.fold.own.on .fic{fill:#fff}
+.addown{grid-column:2/-1;min-height:68px;border:2px dashed var(--line);background:transparent;border-radius:14px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;padding:10px 16px;text-align:left}
+.addown b{font:700 18px/1.2 Rubik,sans-serif;color:var(--red)}
+.addown span{font-size:13px;line-height:1.3;color:var(--mut)}
+.addown:hover{border-color:var(--red)}
+@media (max-width:900px){.addown{grid-column:auto;padding:10px 12px}.addown b{font-size:17px}}
+.clinks{flex:none;display:flex;flex-wrap:wrap;gap:0 18px}
+.ownempty{background:var(--card);border-radius:14px;padding:18px;margin-top:12px}
+.ownempty p{margin:0 0 12px}
+.bigadd{background:var(--red);color:#fff;border-color:var(--red);font-weight:600}
+#own{position:fixed;inset:0;z-index:130;background:rgba(8,12,30,.55);display:flex;align-items:center;justify-content:center;padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom))}
+#own[hidden]{display:none}
+html.own-open,html.own-open body{overflow:hidden}
+.ownin{width:min(560px,100%);max-height:100%;overflow-y:auto;overscroll-behavior:contain;background:var(--bg);color:var(--ink);border-radius:18px;padding:18px 18px 16px;box-shadow:0 18px 40px rgba(0,0,0,.35);display:flex;flex-direction:column;gap:10px}
+.ownh{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ownh h3{margin:0;font-size:22px}
+.ownin .small{margin:-4px 0 0}
+.ownin label{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:15px}
+.ownin label .oopt{font-weight:400;color:var(--mut)}
+.ownin input,.ownin textarea{width:100%;min-height:46px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:inherit;padding:8px 12px;font:inherit;font-size:17px;font-weight:400}
+.ownin textarea{resize:vertical;min-height:64px}
+.orow{display:flex;gap:6px}
+.orow input{flex:1}
+.orow button{flex:none;font-weight:400}
+.omsg{margin:0;font-size:15px;color:var(--red);min-height:0}
+.omsg.ok{color:var(--ok)}
+.omsg:empty{display:none}
+.ownin .cardbtns{margin-top:2px}
+/* Заучивание */
+#words .starts{grid-template-columns:repeat(4,minmax(0,1fr))}
+#mLearn{background:var(--blue);border-color:var(--blue);color:#fff}
+#mLearn .ss{color:#dfe6ff}
+@media (max-width:700px){#words .starts{grid-template-columns:1fr 1fr}#words .starts #mCard{grid-column:auto}}
+#fs.m-learn #view{display:flex;flex-direction:column;overflow:hidden}
+.lcard{flex:1 1 auto;min-height:0;max-height:600px;background:var(--blue);color:#fff;border-radius:18px;padding:clamp(20px,4vw,40px);display:flex;flex-direction:column;gap:12px;overflow-y:auto;overscroll-behavior:contain;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.lcard.back{background:var(--card);color:var(--ink);cursor:default;box-shadow:inset 0 0 0 2px var(--blue)}
+.lcard .meta{font-size:14px;color:#b9c6f2}
+.lcard.back .meta{color:var(--mut)}
+.lq{font-family:Rubik,sans-serif;font-size:clamp(32px,7vw,54px);font-weight:700;line-height:1.1;margin-top:auto;overflow-wrap:anywhere}
+.lex{font-size:19px;line-height:1.4;color:#dfe6ff}
+.ltap{margin-top:auto;font-size:14px;color:#b9c6f2}
+.la{font-family:Rubik,sans-serif;font-size:clamp(34px,7vw,56px);font-weight:700;line-height:1.05;color:var(--ok);overflow-wrap:anywhere}
+.lcard.back .he{color:var(--mut)}
+.lcard.back .he b{color:var(--ink)}
+.ltr{font-size:20px;color:var(--red)}
+.lex2{margin-top:auto;font-size:clamp(19px,3vw,23px);line-height:1.4}
+.lex2 .lru{font-size:16px;color:var(--mut)}
+.lcard .note{color:var(--ink);flex-shrink:0}
+.lbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.lbtns button{min-height:54px;margin:0;font-size:18px}
+.lbtns .lflip{grid-column:1/-1}
+.lbtns .lsm{min-height:44px;font-size:15px}
+.lbtns .lno{border:2px solid var(--red);color:var(--red);background:transparent;font-weight:600}
+.lbtns .lyes{background:var(--ok);border-color:var(--ok);color:var(--bg);font-weight:600}
+.fsset{flex:none;height:46px;min-height:0;padding:0 14px;border-radius:23px;font:600 15px/1 Inter,sans-serif}
+.fsset[hidden]{display:none}
+#lSheet{position:absolute;z-index:3;top:calc(env(safe-area-inset-top) + 68px);right:max(10px,env(safe-area-inset-right));width:min(440px,calc(100% - 20px));max-height:min(78vh,640px);overflow-y:auto;background:var(--bg);border:1px solid var(--line);border-radius:16px;box-shadow:0 14px 34px rgba(0,0,0,.28);padding:14px}
+#lSheet[hidden]{display:none}
+#lSheet h4{font:700 16px/1.2 Rubik,sans-serif;margin:4px 0 8px}
+.lseg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.lseg button{flex:1 1 auto;min-height:44px;line-height:1.25;padding:6px 12px}
+.lseg button.on{box-shadow:inset 0 0 0 2px var(--ok);font-weight:600}
+.lsdone{width:100%;background:var(--red);color:#fff;border-color:var(--red);font-weight:600}
+@media (prefers-reduced-motion:no-preference){.lcard{transition:background-color .15s}}
 header{padding-top:calc(28px + env(safe-area-inset-top))}
 body{padding-bottom:env(safe-area-inset-bottom)}
 .wrap{padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
@@ -231,6 +422,7 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 <div class="bar" id="blocks"></div>
 <div class="starts">
 <button class="start" id="mCard"><span class="sn">Карточки</span><span class="ss" id="sCard"></span></button>
+<button class="start" id="mLearn"><span class="sn">Заучивание</span><span class="ss" id="sLearn"></span></button>
 <button class="start" id="mPrac"><span class="sn">Практикум</span><span class="ss" id="sPrac"></span></button>
 <button class="start" id="mList"><span class="sn">Список</span><span class="ss" id="sList"></span></button>
 </div>
@@ -240,7 +432,7 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 <button id="notesOnly">С пояснениями</button>
 </div>
 <div class="prog"><span id="pt"></span><div class="track"><i id="pb"></i></div></div>
-<p class="small">Отметки «Знаю» и результаты практикума хранятся только на этом устройстве.</p>
+<p class="small">Отметки «Знаю», свои карточки и результаты хранятся только на этом устройстве.</p>
 </div></section>
 
 <section id="books"><div class="wrap">
@@ -275,12 +467,23 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 <div id="tpBody" aria-live="polite"></div>
 </div></div>
 
+<!-- Времена: теория и практика, отдельный экран. -->
+<div id="tn" hidden role="dialog" aria-modal="true" aria-labelledby="tnTitle">
+<div class="fsbar">
+<button id="tnBack" class="fsback" aria-label="Назад"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<div class="fshead"><div class="fst" id="tnTitle">Времена</div><div class="fsprog"><span id="tnSub"></span><div class="track" id="tnTrack" hidden><i id="tnBar"></i></div></div></div>
+</div>
+<div id="tnView"></div>
+</div>
+
 <!-- Отдельный экран на весь экран: карточки, практикум или список. «←» возвращает к папкам. -->
 <div id="fs" hidden role="dialog" aria-modal="true" aria-labelledby="fsTitle">
 <div class="fsbar">
 <button id="fsBack" class="fsback" aria-label="Назад к папкам"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <div class="fshead"><div id="fsTitle"></div><div class="fsprog"><span id="fsSub"></span><div class="track"><i id="fsBar"></i></div></div></div>
+<button class="fsset" id="lSet" hidden aria-expanded="false" aria-controls="lSheet">Настройки</button>
 </div>
+<div id="lSheet" hidden role="dialog" aria-label="Настройки заучивания"></div>
 <div id="fsTools">
 <span id="popts" hidden><select id="psize" aria-label="Сколько предложений в раунде"><option value="5">По 5 предложений</option><option value="10">По 10 предложений</option><option value="20">По 20 предложений</option></select><button id="pvoice">Озвучивать ответ</button></span>
 <input id="q" type="search" placeholder="Поиск: слово или перевод" aria-label="Поиск" hidden>
@@ -288,14 +491,30 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 <div id="view"></div>
 </div>
 
+<!-- Своя карточка: добавить или изменить. -->
+<div id="own" hidden role="dialog" aria-modal="true" aria-labelledby="ownTitle">
+<form class="ownin" id="ownForm" autocomplete="off" novalidate>
+<div class="ownh"><h3 id="ownTitle">Своя карточка</h3><button type="button" class="fsback" id="ownX" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div>
+<p class="small">Карточка попадёт в папку «Мои слова»: её можно учить в карточках, заучивании и списке, а с примером — и в практикуме.</p>
+<label><span>Слово или фраза по-английски</span><input id="oW" lang="en" maxlength="80" placeholder="borrow" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next"></label>
+<p class="small">Неправильный глагол — формы в скобках: go (went, gone).</p>
+<label><span>Перевод</span><span class="orow"><input id="oTr" maxlength="120" placeholder="брать взаймы" enterkeyhint="next"><button type="button" id="oTrMt">Подставить</button></span></label>
+<label><span>Пример по-английски <span class="oopt">— необязательно</span></span><input id="oEn" lang="en" maxlength="220" placeholder="Can I borrow your pen?" autocorrect="off" spellcheck="false" enterkeyhint="next"></label>
+<label><span>Перевод примера <span class="oopt">— необязательно</span></span><span class="orow"><input id="oRu" maxlength="220" placeholder="Можно взять твою ручку?" enterkeyhint="done"><button type="button" id="oRuMt">Перевести</button></span></label>
+<label><span>Заметка <span class="oopt">— необязательно</span></span><textarea id="oNote" rows="2" maxlength="500" placeholder="Например: borrow — брать, lend — давать"></textarea></label>
+<p class="omsg" id="oMsg" role="status" aria-live="polite"></p>
+<div class="cardbtns"><button type="submit" class="know" id="oSave">Сохранить</button><button type="button" id="oDel" hidden>Удалить</button><button type="button" id="oCancel">Закрыть</button></div>
+</form>
+</div>
+
 <section id="tenses"><div class="wrap">
-<h2>Времена: 5 выучить, остальные — узнавать</h2>
-<p>В разговорной речи примерно половина всех глагольных форм — Present Simple, около пятой части — Past Simple. Среди времён эти пять — подавляющее большинство (кроме них в речи много повелительного наклонения и can / should + глагол). Проценты — приблизительные оценки по корпусам разговорного английского.</p>
-<div class="forms3"><b>Три формы глагола.</b> У каждого глагола три формы: <code>1-я</code> — начальная (work, go), <code>2-я</code> — для Past Simple (worked, went), <code>3-я</code> — для Present Perfect и пассива (worked, gone). У правильных глаголов 2-я и 3-я форма = глагол + <code>-ed</code>. Неправильные надо выучить: в карточках они в скобках — go (<code>went</code>, <code>gone</code>). Если в скобках одна форма, 2-я и 3-я совпадают: find (<code>found</code>).</div>
-<div class="tenses" id="must"></div>
-<h3 style="margin-top:26px">Достаточно узнавать на слух и в тексте</h3>
-<p class="small">Формула — после тире, ниже пример.</p>
-<div class="rec" id="rec"></div>
+<h2>Времена</h2>
+<p class="lead">Все 13 времён английского на отдельной вкладке: как строится, когда используется, слова-подсказки, нюансы и типичные ошибки. После каждого времени — практика с автоматической проверкой.</p>
+<div class="tnstrip" id="tnStrip" aria-label="Времена"></div>
+<div class="starts tnstarts">
+<button class="start" id="openTn"><span class="sn">Открыть времена</span><span class="ss" id="tnOpenSub">13 времён, неправильные глаголы</span></button>
+<button class="start" id="tnMix"><span class="sn">Смешанная практика</span><span class="ss">15 заданий: какое время подходит</span></button>
+</div>
 </div></section>
 
 <section id="method"><div class="wrap">
@@ -1445,6 +1664,13 @@ for (const [blk, txt] of Object.entries(RAW)) for (const line of txt.split('\n')
   const id = blk + ':' + w;
   W.push({ id, blk, w, tr, en, ru, lv: lv || 'A1', note: NOTES[id] || NOTES[w] || '' });
 }
+// Свои карточки: хранятся в этом браузере и лежат в папке «Мои слова».
+const OWN_BLK = 'Мои слова';
+let OWN = [];
+try { OWN = (JSON.parse(localStorage.getItem('core-own') || '[]') || []).filter(o => o && o.id && o.w && o.tr); } catch (e) {}
+function ownItem(o) { return { id: o.id, blk: OWN_BLK, w: o.w, tr: o.tr, en: o.en || '', ru: o.ru || '', lv: 'Мои', note: o.note || '', own: true }; }
+const saveOwn = () => { try { localStorage.setItem('core-own', JSON.stringify(OWN)); } catch (e) {} };
+for (const o of OWN) W.push(ownItem(o));
 window.CORE_DICT = W.map(x => [x.w, x.tr]);
 // Перемешанный порядок карточек сохраняется между запусками.
 const W0 = W.slice();
@@ -1557,6 +1783,7 @@ const CK = (() => {
   return { check, mark, mask };
 })();
 /* CHECK-END */
+window.CORE_CK = CK;
 let known = new Set();
 try { known = new Set(JSON.parse(localStorage.getItem('core-known') || '[]')); } catch (e) {}
 const save = () => { try { localStorage.setItem('core-known', JSON.stringify([...known])); } catch (e) {} };
@@ -1572,14 +1799,14 @@ const posKey = () => [S.lv, S.blk, S.unk ? 1 : 0, S.notes ? 1 : 0].join('|');
 let posFor = null;
 
 const $ = id => document.getElementById(id);
-const blocks = ['Все', ...Object.keys(RAW)];
+const blocks = ['Все', ...Object.keys(RAW), OWN_BLK];
 const LEVELS = ['A1', 'A2', 'B1', 'B2'];
-const LVSUB = { 'Все': 'все уровни сразу', A1: 'начало', A2: 'базовый', B1: 'средний', B2: 'выше среднего' };
+const LVSUB = { 'Все': 'все уровни сразу', A1: 'начало', A2: 'базовый', B1: 'средний', B2: 'выше среднего', 'Мои': 'свои карточки' };
 const plural = n => n % 10 === 1 && n % 100 !== 11 ? 'слово' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'слова' : 'слов';
 const FOLDER = '<svg class="fic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 6A1.5 1.5 0 0 1 4 4.5h5l2 2.2h9A1.5 1.5 0 0 1 21.5 8.2v10.3a1.5 1.5 0 0 1-1.5 1.5H4a1.5 1.5 0 0 1-1.5-1.5z"/></svg>';
 const inLv = x => S.lv === 'Все' || x.lv === S.lv;
 const inBlk = x => S.blk === 'Все' || x.blk === S.blk;
-if (S.lv !== 'Все' && !LEVELS.includes(S.lv)) S.lv = 'Все';
+if (S.lv !== 'Все' && S.lv !== 'Мои' && !LEVELS.includes(S.lv)) S.lv = 'Все';
 
 function say(t) {
   try { const u = new SpeechSynthesisUtterance(t.replace(/[—]/g, '')); u.lang = 'en-US'; u.rate = .9; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {}
@@ -1599,7 +1826,7 @@ try { Object.assign(PS, JSON.parse(localStorage.getItem('core-prac') || '{}')); 
 const savePrac = () => { try { localStorage.setItem('core-prac', JSON.stringify(PS)); } catch (e) {} };
 let PR = loadPR(), pFocus = false;
 const pKey = () => [S.blk, S.lv, !!S.unk, !!S.notes, PS.size].join('|');
-const pPool = () => W.filter(x => inBlk(x) && inLv(x) && (!S.unk || !known.has(x.id)) && (!S.notes || x.note));
+const pPool = () => W.filter(x => x.en && x.ru && inBlk(x) && inLv(x) && (!S.unk || !known.has(x.id)) && (!S.notes || x.note));
 
 // Начатый раунд Практикума тоже сохраняется: после перезапуска продолжается с того же места.
 function loadPR() {
@@ -1737,7 +1964,7 @@ function fitCard() {
 }
 addEventListener('resize', fitCard);
 
-const scopeName = () => (S.lv === 'Все' ? 'Все слова' : S.lv) + (S.blk === 'Все' ? '' : ' · ' + S.blk);
+const scopeName = () => (S.lv === 'Все' ? 'Все слова' : S.lv === 'Мои' ? 'Мои слова' : S.lv) + (S.blk === 'Все' ? '' : ' · ' + S.blk);
 
 // Подписи на больших кнопках главной: где остановился, как идёт раунд.
 function renderStarts(total) {
@@ -1746,29 +1973,32 @@ function renderStarts(total) {
   const live = PR && PR.key === pKey() && PR.q.length && PR.q.length < PR.items.length;
   $('sPrac').textContent = live ? `Продолжить раунд: ${PR.items.length - PR.q.length} из ${PR.items.length}` : `Переводишь фразы, по ${PS.size}`;
   $('sList').textContent = `${total} ${plural(total)} одним списком`;
+  const lLive = LR && LR.key === lKey() && LR.q.length && LR.q.length < LR.items.length;
+  $('sLearn').textContent = lLive ? `Продолжить: ${LR.items.length - LR.q.length} из ${LR.items.length}` : `${LS.dir === 'ru' ? 'Русский → английский' : 'Английский → русский'}, по ${LS.size}`;
 }
 
 function openFs(mode) {
   S.mode = mode;
   if (!S.full) { S.full = true; history.pushState({ fs: 1 }, ''); }
+  lFocus = mode === 'learn';
   saveUi(); pFocus = mode === 'prac'; render();
   $('view').scrollTop = 0;
-  if (mode !== 'prac') $('fsBack').focus({ preventScroll: true });
+  if (mode !== 'prac' && mode !== 'learn') $('fsBack').focus({ preventScroll: true });
 }
 function closeFs() {
   if (!S.full) return;
   S.full = false; saveUi(); render();
-  const b = $('m' + { card: 'Card', prac: 'Prac', list: 'List' }[S.mode]), r = b.getBoundingClientRect();
+  const b = $('m' + { card: 'Card', prac: 'Prac', list: 'List', learn: 'Learn' }[S.mode]), r = b.getBoundingClientRect();
   // Возвращаемся к папкам и большим кнопкам, даже если страница открылась сразу на карточках.
   if (r.top < 0 || r.bottom > innerHeight) b.scrollIntoView({ block: 'center' });
   b.focus({ preventScroll: true });
 }
 
 function render() {
-  $('levels').innerHTML = ['Все', ...LEVELS].map(l => {
+  $('levels').innerHTML = ['Все', ...LEVELS, 'Мои'].map(l => {
     const n = W.filter(x => l === 'Все' || x.lv === l).length;
-    return `<button data-l="${l}" class="fold${l === S.lv ? ' on' : ''}" aria-pressed="${l === S.lv}">${FOLDER}<span class="fn">${l === 'Все' ? 'Все слова' : l}</span><span class="fc" aria-label="${n} ${plural(n)}">${n}</span><span class="fs">${LVSUB[l]}</span></button>`;
-  }).join('');
+    return `<button data-l="${l}" class="fold${l === S.lv ? ' on' : ''}${l === 'Мои' ? ' own' : ''}" aria-pressed="${l === S.lv}">${FOLDER}<span class="fn">${l === 'Все' ? 'Все слова' : l === 'Мои' ? 'Мои слова' : l}</span><span class="fc" aria-label="${n} ${plural(n)}">${n}</span><span class="fs">${l === 'Мои' && !n ? 'пока пусто' : LVSUB[l]}</span></button>`;
+  }).join('') + '<button data-add class="addown"><b>+ Своя карточка</b><span>добавь слово, которое хочешь выучить</span></button>';
   $('blocks').innerHTML = blocks.map(b => {
     const n = W.filter(x => inLv(x) && (b === 'Все' || x.blk === b)).length;
     if (!n && b !== 'Все' && b !== S.blk) return '';
@@ -1789,15 +2019,17 @@ function render() {
   document.documentElement.classList.toggle('fs-open', S.full);
   if (!S.full) return;
   $('fs').className = 'm-' + S.mode;
-  $('fsTitle').textContent = { card: 'Карточки', prac: 'Практикум', list: 'Список' }[S.mode] + ' · ' + scopeName();
+  $('fsTitle').textContent = { card: 'Карточки', prac: 'Практикум', list: 'Список', learn: 'Заучивание' }[S.mode] + ' · ' + scopeName();
   $('fsSub').textContent = `Выучено ${k} из ${scope.length}`;
   $('fsBar').style.width = (scope.length ? k / scope.length * 100 : 0) + '%';
-  $('popts').hidden = !pr; $('q').hidden = S.mode !== 'list'; $('fsTools').hidden = S.mode === 'card';
+  $('popts').hidden = !pr; $('q').hidden = S.mode !== 'list'; $('fsTools').hidden = S.mode === 'card' || S.mode === 'learn';
+  $('lSet').hidden = S.mode !== 'learn'; if (S.mode !== 'learn') { $('lSheet').hidden = true; $('lSet').setAttribute('aria-expanded', 'false'); }
   $('psize').value = String(PS.size); $('pvoice').classList.toggle('on', !!PS.voice);
   if (pr) { renderPrac(); savePR(); return; }
+  if (S.mode === 'learn') { renderLearn(); return; }
 
   const P = pool();
-  if (!P.length) { $('view').innerHTML = '<p>Здесь пусто — всё выучено или ничего не найдено.</p>'; return; }
+  if (!P.length) { $('view').innerHTML = emptyHtml(); return; }
   const h = S.hide ? ' hide' : '';
   if (S.mode === 'card') {
     const pk = posKey();
@@ -1808,7 +2040,7 @@ function render() {
     if (pk && POS[pk] !== x.id) { POS[pk] = x.id; try { localStorage.setItem('core-pos', JSON.stringify(POS)); } catch (e) {} }
     $('view').innerHTML = `<div id="card">
       <div class="meta">${esc(x.blk)} · ${S.i + 1} / ${P.length}${known.has(x.id) ? ' · выучено' : ''}</div>
-      <div class="w">${esc(x.w)}</div>
+      <div class="w">${esc(x.w)}</div>${heHtml(x)}
       <div class="tr${h}" data-r>${esc(x.tr)}</div>
       ${x.note ? `<div class="note${h}" data-r><b>Как понимать:</b> ${esc(x.note)}</div>` : ''}
       <div class="en">${esc(x.en)}</div>
@@ -1821,14 +2053,14 @@ function render() {
       <button data-a="know" class="know">${known.has(x.id) ? 'Не знаю' : 'Знаю'}</button>
       <button data-a="next">Дальше →</button>
       <button data-a="shuf">Перемешать</button>
-    </div>${shuffled ? '<button data-a="order" class="linkbtn">Вернуть обычный порядок</button>' : ''}`;
+    </div><div class="clinks">${shuffled ? '<button data-a="order" class="linkbtn">Вернуть обычный порядок</button>' : ''}${x.own ? `<button data-edit="${esc(x.id)}" class="linkbtn">Изменить карточку</button>` : ''}<button data-add class="linkbtn">+ Своя карточка</button></div>`;
     fitCard();
   } else {
     $('view').innerHTML = '<div class="list">' + P.map(x => `<div class="item${known.has(x.id) ? ' k' : ''}">
-      <b>${esc(x.w)}</b><span class="tr${h}" data-r>${esc(x.tr)}</span>${x.note ? `<span class="note${h}" data-r>${esc(x.note)}</span>` : ''}
+      <b>${esc(x.w)}</b>${heHtml(x)}<span class="tr${h}" data-r>${esc(x.tr)}</span>${x.note ? `<span class="note${h}" data-r>${esc(x.note)}</span>` : ''}
       <span>${esc(x.en)}</span><span class="ru${h}" data-r>${esc(x.ru)}</span>
-      <div class="row"><button data-say="${esc(x.id)}">Послушать</button><button data-k="${esc(x.id)}">${known.has(x.id) ? 'Не знаю' : 'Знаю'}</button></div>
-    </div>`).join('') + '</div>';
+      <div class="row"><button data-say="${esc(x.id)}">Послушать</button><button data-k="${esc(x.id)}">${known.has(x.id) ? 'Не знаю' : 'Знаю'}</button>${x.own ? `<button data-edit="${esc(x.id)}">Изменить</button>` : ''}</div>
+    </div>`).join('') + '</div><button data-add class="linkbtn">+ Своя карточка</button>';
   }
 }
 
@@ -1852,6 +2084,12 @@ $('q').addEventListener('input', e => { S.q = e.target.value; S.i = 0; render();
 
 let order = null;
 $('view').addEventListener('click', e => {
+  const ed = e.target.closest('[data-edit]');
+  if (ed) { openOwn(ed.dataset.edit); return; }
+  if (e.target.closest('[data-add]')) { openOwn(null); return; }
+  const la = e.target.closest('[data-la]');
+  if (la) { learnAct(la.dataset.la); return; }
+  if (S.mode === 'learn') { if (e.target.closest('.lcard') && LR && !LR.flip) lFlip(); return; }
   const pa = e.target.closest('[data-p]');
   if (pa) { pAct(pa.dataset.p); return; }
   const r = e.target.closest('[data-r]');
@@ -1894,212 +2132,6 @@ document.addEventListener('keydown', e => {
   if (e.key === ' ') { e.preventDefault(); document.querySelectorAll('#card [data-r]').forEach(n => n.classList.remove('hide')); }
 });
 
-const MUST = [
-{
-"n": "Present Simple",
-"p": 55,
-"use": "Привычки, факты, расписание — то, что бывает вообще, обычно",
-"form": [
-[
-"+",
-"I / you / we / they <code>work</code> · he / she / it <code>works</code>"
-],
-[
-"−",
-"I <code>don't work</code> · he <code>doesn't work</code> (после doesn't — без ‑s)"
-],
-[
-"?",
-"<code>Do</code> you <code>work</code>? · <code>Does</code> she <code>work</code>?"
-]
-],
-"rt": "Окончание ‑s у he / she / it",
-"rules": [
-"обычно <code>+s</code>: work → work<code>s</code>, play → play<code>s</code>",
-"после s, sh, ch, x, o — <code>+es</code>: watch → watch<code>es</code>, go → go<code>es</code>, do → do<code>es</code>",
-"согласная + y — <code>ies</code>: study → stud<code>ies</code>, try → tr<code>ies</code>",
-"have → <code>has</code>",
-"be: I <code>am</code>, he / she / it <code>is</code>, you / we / they <code>are</code>; не — <code>'m not / isn't / aren't</code>; вопрос без do: <code>Are</code> you…?"
-],
-"ex": [
-"I <code>work</code> from home. — Я работаю из дома.",
-"<code>Do you work</code> on Sundays? — Ты работаешь по воскресеньям?",
-"He <code>doesn't work</code> here. — Он здесь не работает."
-],
-"marks": "always, usually, often, sometimes, never, every day, on Mondays"
-},
-{
-"n": "Past Simple",
-"p": 20,
-"use": "Что было в прошлом и закончилось: вчера, год назад, тогда",
-"form": [
-[
-"+",
-"правильные: глагол + <code>-ed</code> — I <code>worked</code>; неправильные: 2-я форма — I <code>went</code>. Для всех лиц одинаково"
-],
-[
-"−",
-"I <code>didn't work</code> · she <code>didn't go</code> (после didn't — начальная форма, без ‑ed)"
-],
-[
-"?",
-"<code>Did</code> you <code>work</code>? · <code>Did</code> she <code>go</code>? (тоже без ‑ed)"
-]
-],
-"rt": "Как пишется ‑ed",
-"rules": [
-"обычно <code>+ed</code>: work → work<code>ed</code>, play → play<code>ed</code>",
-"на ‑e — только <code>+d</code>: like → like<code>d</code>, live → live<code>d</code>",
-"согласная + y — <code>ied</code>: study → stud<code>ied</code>, try → tr<code>ied</code>",
-"короткий глагол «согласная-гласная-согласная» — согласная удваивается: stop → sto<code>pped</code>, plan → pla<code>nned</code>",
-"читается: после t и d — [ид]: want<code>ed</code>; после k, p, s, sh, ch, f — [т]: work<code>ed</code>; в остальных — [д]: play<code>ed</code>",
-"be: I / he / she / it <code>was</code>, you / we / they <code>were</code>; не — <code>wasn't / weren't</code>; вопрос: <code>Were</code> you…?"
-],
-"ex": [
-"I <code>worked</code> yesterday. / I <code>went</code> home.",
-"<code>Did you see</code> him? — Ты его видел?",
-"I <code>didn't go</code>. — Я не пошёл."
-],
-"marks": "yesterday, last week, two days ago, in 2020, when I was a child"
-},
-{
-"n": "Будущее: will и going to",
-"p": 8,
-"use": "will — решаю сейчас, обещаю, предполагаю; going to — уже решил, есть план",
-"form": [
-[
-"+",
-"<code>will</code> + начальная форма: I <code>will call</code> (I'll call) · going to: I <code>am going to buy</code>"
-],
-[
-"−",
-"I <code>won't call</code> (= will not) · I'm <code>not going to</code> buy"
-],
-[
-"?",
-"<code>Will</code> you <code>call</code>? · <code>Are</code> you <code>going to</code> buy…?"
-]
-],
-"rt": "Что важно",
-"rules": [
-"после will глагол без to и без окончаний, для всех лиц одинаково: he <code>will go</code> (не «will goes»)",
-"going to: am / is / are меняются по лицу — I'm / she's / they're <code>going to</code>",
-"договорились о встрече на время — Present Continuous: I'm <code>meeting</code> Tom tomorrow"
-],
-"ex": [
-"I <code>will call</code> you. — Я тебе позвоню.",
-"I'm <code>going to buy</code> a car. — Я собираюсь купить машину.",
-"Договорённость: I'm <code>meeting</code> Tom tomorrow."
-],
-"marks": "tomorrow, tonight, next week, soon, in two days"
-},
-{
-"n": "Present Continuous",
-"p": 7,
-"use": "Происходит прямо сейчас, в процессе",
-"form": [
-[
-"+",
-"<code>am / is / are</code> + глагол <code>-ing</code>: I <code>am working</code>, she <code>is working</code>, they <code>are working</code>"
-],
-[
-"−",
-"I'm <code>not working</code> · he <code>isn't working</code> · we <code>aren't working</code>"
-],
-[
-"?",
-"<code>Are</code> you <code>working</code>? · <code>Is</code> she <code>sleeping</code>?"
-]
-],
-"rt": "Как пишется ‑ing",
-"rules": [
-"обычно <code>+ing</code>: work → work<code>ing</code>, play → play<code>ing</code>",
-"на ‑e — e убирается: make → mak<code>ing</code>, come → com<code>ing</code>",
-"короткий «согласная-гласная-согласная» — удвоение: run → ru<code>nning</code>, sit → si<code>tting</code>",
-"на ‑ie — <code>ying</code>: lie → l<code>ying</code>, die → d<code>ying</code>",
-"глаголы состояния обычно без ‑ing: know, like, want, need, understand — I <code>know</code> (не «I'm knowing»)"
-],
-"ex": [
-"I'm <code>working</code> now. — Я сейчас работаю.",
-"<code>Are you listening</code>? — Ты слушаешь?",
-"She <code>isn't sleeping</code>. — Она не спит."
-],
-"marks": "now, right now, at the moment, today, Look! Listen!"
-},
-{
-"n": "Present Perfect",
-"p": 7,
-"use": "Результат или опыт к сегодняшнему дню: важно, что есть сейчас, а не когда это было",
-"form": [
-[
-"+",
-"<code>have / has</code> + 3-я форма: I <code>have worked</code> (I've), she <code>has seen</code> (she's)"
-],
-[
-"−",
-"I <code>haven't seen</code> · he <code>hasn't done</code>"
-],
-[
-"?",
-"<code>Have</code> you <code>seen</code>…? · <code>Has</code> she <code>finished</code>?"
-]
-],
-"rt": "3-я форма и что важно",
-"rules": [
-"правильные: 3-я форма = <code>-ed</code>, как в Past Simple: work → <code>worked</code>",
-"неправильные: последняя форма в скобках — go (went, <code>gone</code>), see (saw, <code>seen</code>), do (did, <code>done</code>)",
-"has — только для he / she / it, для остальных have",
-"с точным временем в прошлом (yesterday, ago, last year) — не Present Perfect, а Past Simple: I <code>saw</code> him yesterday"
-],
-"ex": [
-"I <code>have been</code> to London. — Я бывал в Лондоне.",
-"I've <code>lost</code> my keys. — Я потерял ключи (и их нет).",
-"<code>Have you ever tried</code> sushi? — Ты когда-нибудь пробовал суши?"
-],
-"marks": "ever, never, already, just, yet, so far, recently, today, this week"
-}
-];
-$('must').innerHTML = MUST.map(t => `<div class="t"><h3>${t.n}</h3>
-  <div class="pct"><div class="track"><i style="width:${t.p / 55 * 100}%"></i></div>~${t.p}% речи</div>
-  <p class="use"><b>Когда:</b> ${t.use}</p>
-  <h4>Как строится</h4><table class="form">${t.form.map(([k, v]) => `<tr><th aria-label="${k === '+' ? 'Утверждение' : k === '?' ? 'Вопрос' : 'Отрицание'}">${k}</th><td>${v}</td></tr>`).join('')}</table>
-  <h4>${t.rt}</h4><ul class="rules">${t.rules.map(r => `<li>${r}</li>`).join('')}</ul>
-  <h4>Примеры</h4><ul>${t.ex.map(e => `<li>${e}</li>`).join('')}</ul>
-  <p class="small"><b>Слова-подсказки:</b> ${t.marks}</p></div>`).join('');
-
-const REC = [
-[
-"Past Continuous",
-"<code>was / were</code> + ‑ing",
-"I <code>was working</code> when you called. — Я работал, когда ты позвонил."
-],
-[
-"Present Perfect Continuous",
-"<code>have / has been</code> + ‑ing",
-"I've <code>been waiting</code> for an hour. — Я жду уже час."
-],
-[
-"Past Perfect",
-"<code>had</code> + 3-я форма",
-"The film <code>had started</code> when we came. — Фильм уже начался, когда мы пришли."
-],
-[
-"Пассив",
-"<code>be</code> (am / is / are / was / were) + 3-я форма",
-"It <code>was made</code> in China. — Это сделано в Китае."
-],
-[
-"Условные: if + would",
-"<code>if</code> + Past Simple, <code>would</code> + глагол",
-"If I <code>had</code> money, I <code>would buy</code> it. — Если бы у меня были деньги, я бы купил."
-],
-[
-"Future Continuous / Perfect",
-"<code>will be</code> + ‑ing · <code>will have</code> + 3-я форма",
-"I'll <code>be working</code> at 5. — В пять я буду работать. Встречаются редко."
-]
-];
-$('rec').innerHTML = REC.map(([n, f, e]) => `<div><b>${n}</b> — ${f}<br>${e}</div>`).join('');
 
 const STEPS = [
   ['80/20', 'Сначала частотное', 'Слова этой страницы встречаются в речи постоянно. Редкие слова учи, только когда они нужны тебе лично.'],
@@ -2119,7 +2151,262 @@ const PLAN = [
 ];
 $('plan').innerHTML = PLAN.map(([n, h, t]) => `<div><div class="big">${n}</div><h3>${h}</h3><p>${t}</p></div>`).join('');
 
-$('cnt').textContent = W.length;
+/* CARDS-PLUS-BEGIN — he / she / it, свои карточки, заучивание */
+// he / she / it — только там, где форма заметно отличается от обычного «+s».
+const HEF = {"be (was / were, been)": ["I <b>am</b> · he / she / it <b>is</b> · you / we / they <b>are</b>", ""], "have (had)": ["he / she / it <b>has</b>", "не haves"], "do (did, done)": ["he / she / it <b>does</b>", "читается «даз»"], "say (said)": ["he / she / it <b>says</b>", "читается «сэз»"], "go (went, gone)": ["he / she / it <b>goes</b>", "после o — +es"], "have to": ["he / she / it <b>has</b> to", "не haves to"], "be going to": ["he / she / it <b>is</b> going to · I <b>am</b> · they <b>are</b>", ""], "be interested in": ["he / she / it <b>is</b> interested in · I <b>am</b> · they <b>are</b>", ""], "be allergic to": ["he / she / it <b>is</b> allergic to · I <b>am</b> · they <b>are</b>", ""], "go out": ["he / she / it <b>goes</b> out", "после o — +es"], "go on": ["he / she / it <b>goes</b> on", "после o — +es"], "try on": ["he / she / it <b>tries</b> on", "согласная + y → ies"], "can": ["he / she / it <b>can</b>", "без -s: she can"], "could": ["he / she / it <b>could</b>", "без -s: she could"], "will": ["he / she / it <b>will</b>", "без -s: she will"], "would": ["he / she / it <b>would</b>", "без -s: she would"], "should": ["he / she / it <b>should</b>", "без -s: she should"], "must": ["he / she / it <b>must</b>", "без -s: she must"], "may": ["he / she / it <b>may</b>", "без -s: she may"], "might": ["he / she / it <b>might</b>", "без -s: she might"], "try": ["he / she / it <b>tries</b>", "согласная + y → ies"], "carry": ["he / she / it <b>carries</b>", "согласная + y → ies"], "fly (flew, flown)": ["he / she / it <b>flies</b>", "согласная + y → ies"], "study": ["he / she / it <b>studies</b>", "согласная + y → ies"], "cry": ["he / she / it <b>cries</b>", "согласная + y → ies"], "worry": ["he / she / it <b>worries</b>", "согласная + y → ies"], "hurry": ["he / she / it <b>hurries</b>", "согласная + y → ies"], "reply": ["he / she / it <b>replies</b>", "согласная + y → ies"], "wish": ["he / she / it <b>wishes</b>", "после sh — +es"], "watch": ["he / she / it <b>watches</b>", "после ch — +es"], "wash": ["he / she / it <b>washes</b>", "после sh — +es"], "fix": ["he / she / it <b>fixes</b>", "после x — +es"], "catch (caught)": ["he / she / it <b>catches</b>", "после ch — +es"], "push": ["he / she / it <b>pushes</b>", "после sh — +es"], "teach (taught)": ["he / she / it <b>teaches</b>", "после ch — +es"], "finish": ["he / she / it <b>finishes</b>", "после sh — +es"], "guess": ["he / she / it <b>guesses</b>", "после s — +es"], "miss": ["he / she / it <b>misses</b>", "после s — +es"], "relax": ["he / she / it <b>relaxes</b>", "после x — +es"], "kiss": ["he / she / it <b>kisses</b>", "после s — +es"], "pass": ["he / she / it <b>passes</b>", "после s — +es"], "reach": ["he / she / it <b>reaches</b>", "после ch — +es"], "touch": ["he / she / it <b>touches</b>", "после ch — +es"]};
+function heHtml(x) {
+  const f = HEF[x.w];
+  return f ? `<div class="he" lang="en">${f[0]}${f[1] ? ` <i lang="ru">· ${esc(f[1])}</i>` : ''}</div>` : '';
+}
+
+function emptyHtml() {
+  if (S.lv === 'Мои' && !OWN.length) return `<div class="ownempty"><p><b>Своих карточек пока нет.</b> Добавь слово или фразу, которые хочешь выучить: перевод, пример и заметку — как в обычных карточках.</p><button data-add class="bigadd">+ Добавить карточку</button></div>`;
+  return '<p>Здесь пусто — всё выучено или ничего не найдено.</p>' + (S.lv === 'Мои' ? '<button data-add class="linkbtn">+ Своя карточка</button>' : '');
+}
+
+/* ---------- своя карточка ---------- */
+const OF = { open: false, id: null, dup: '', del: false, from: null };
+const clean = v => v.replace(/\s+/g, ' ').trim();
+const baseW = v => v.toLowerCase().replace(/\(.*?\)/g, '').replace(/[’‘]/g, "'").replace(/\s+/g, ' ').trim();
+function oMsg(t, ok, focus) {
+  const m = $('oMsg'); m.textContent = t || ''; m.className = 'omsg' + (ok ? ' ok' : '');
+  if (focus) $(focus).focus();
+}
+function openOwn(id) {
+  const o = id ? OWN.find(y => y.id === id) : null;
+  OF.id = o ? o.id : null; OF.dup = ''; OF.del = false;
+  if (!OF.open) OF.from = document.activeElement;
+  $('ownTitle').textContent = o ? 'Изменить карточку' : 'Своя карточка';
+  $('oW').value = o ? o.w : ''; $('oTr').value = o ? o.tr : ''; $('oEn').value = o ? o.en || '' : '';
+  $('oRu').value = o ? o.ru || '' : ''; $('oNote').value = o ? o.note || '' : '';
+  $('oDel').hidden = !o; $('oDel').textContent = 'Удалить';
+  const mt = typeof window.CORE_MT_ON === 'function' && window.CORE_MT_ON();
+  $('oTrMt').hidden = $('oRuMt').hidden = !mt;
+  oMsg('');
+  if (!OF.open) { OF.open = true; history.pushState(Object.assign({}, history.state, { own: 1 }), ''); }
+  $('own').hidden = false; document.documentElement.classList.add('own-open');
+  $('ownForm').scrollTop = 0;
+  $('oW').focus();
+}
+function closeOwn(fromPop) {
+  if (!OF.open) return;
+  OF.open = false; $('own').hidden = true; document.documentElement.classList.remove('own-open');
+  const f = OF.from;
+  const b = f && f !== document.body && f.tagName === 'BUTTON' && document.contains(f) && !f.closest('[hidden]') ? f
+    : (S.full ? $('view').querySelector('[data-add]') || $('fsBack') : $('levels').querySelector('[data-add]') || $('mCard'));
+  b.focus({ preventScroll: true });
+  if (!fromPop && history.state && history.state.own) history.back();
+}
+addEventListener('popstate', () => { if (OF.open && !(history.state && history.state.own)) closeOwn(true); });
+if (history.state && history.state.own) { const st = Object.assign({}, history.state); delete st.own; history.replaceState(Object.keys(st).length ? st : null, ''); }
+
+function saveOwnForm() {
+  const w = clean($('oW').value), tr = clean($('oTr').value), en = clean($('oEn').value), ru = clean($('oRu').value), note = $('oNote').value.trim();
+  if (!w) return oMsg('Впиши слово по-английски.', false, 'oW');
+  if (/[а-яё]/i.test(w) || !/[a-z]/i.test(w)) return oMsg('Слово нужно написать по-английски — похоже, включена русская раскладка.', false, 'oW');
+  if (!tr) return oMsg('Впиши перевод.', false, 'oTr');
+  if (en && /[а-яё]/i.test(en)) return oMsg('Пример нужно написать по-английски.', false, 'oEn');
+  if (ru && !en) return oMsg('Есть перевод примера, но нет самого примера — впиши его по-английски.', false, 'oEn');
+  const twin = W.find(y => y.id !== OF.id && baseW(y.w) === baseW(w));
+  if (twin && OF.dup !== baseW(w)) {
+    OF.dup = baseW(w);
+    return oMsg(twin.own ? `Такая карточка у тебя уже есть: ${twin.w} — ${twin.tr}. Нажми «Сохранить» ещё раз, если нужна вторая.`
+      : `Это слово уже есть в тренажёре (${twin.lv}, «${twin.blk}»): ${twin.w} — ${twin.tr}. Нажми «Сохранить» ещё раз, чтобы добавить свою карточку.`);
+  }
+  const editing = !!OF.id;
+  const o = editing ? OWN.find(y => y.id === OF.id) : { id: 'own:' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), t: Date.now() };
+  if (!o) return closeOwn();
+  Object.assign(o, { w, tr, en, ru, note });
+  if (editing) { const x = W.find(y => y.id === o.id); if (x) Object.assign(x, ownItem(o)); }
+  else { OWN.push(o); const x = ownItem(o); W.push(x); W0.push(x); if (shuffled) saveOrder(); }
+  saveOwn(); render();
+  if (editing) { closeOwn(); return; }
+  OF.dup = '';
+  for (const k of ['oW', 'oTr', 'oEn', 'oRu', 'oNote']) $(k).value = '';
+  oMsg(`✓ «${w}» — в папке «Мои слова». Можно добавить ещё одно слово.`, true, 'oW');
+}
+function delOwn() {
+  if (!OF.id) return;
+  if (!OF.del) { OF.del = true; $('oDel').textContent = 'Точно удалить?'; oMsg('Нажми «Точно удалить?» ещё раз — карточка удалится насовсем.'); return; }
+  const id = OF.id;
+  OWN = OWN.filter(y => y.id !== id);
+  for (const A of [W, W0]) { const i = A.findIndex(y => y.id === id); if (i >= 0) A.splice(i, 1); }
+  known.delete(id); save();
+  delete PS.stats[id]; delete PS.alt[id]; savePrac();
+  delete LS.stats[id]; saveLS();
+  if (PR && PR.items.some(y => y.id === id)) { PR = null; savePR(); }
+  if (LR && LR.items.includes(id)) { LR = null; saveLR(); }
+  if (shuffled) saveOrder();
+  saveOwn(); closeOwn(); render();
+}
+async function ownMt(src, dst, btn) {
+  const t = clean($(src).value).replace(/\(.*?\)/g, '').trim();
+  if (!t) return oMsg(src === 'oW' ? 'Сначала впиши слово по-английски.' : 'Сначала впиши пример по-английски.', false, src);
+  if (/[а-яё]/i.test(t)) return oMsg('Переводится с английского — впиши английский текст.', false, src);
+  const old = btn.textContent; btn.disabled = true; btn.textContent = '…';
+  try {
+    let v = await window.CORE_MT(t);
+    if (src === 'oW' && /^[a-z]/.test(t)) v = v.charAt(0).toLowerCase() + v.slice(1);
+    if (src === 'oW') v = v.replace(/[.!]$/, '');
+    $(dst).value = v; oMsg('Проверь перевод — его можно поправить.', true);
+  } catch (e) { oMsg((window.CORE_MT_ERR && e && window.CORE_MT_ERR[e.code]) || 'Не получилось перевести.'); }
+  btn.disabled = false; btn.textContent = old;
+}
+$('ownForm').addEventListener('submit', e => { e.preventDefault(); saveOwnForm(); });
+$('oDel').onclick = delOwn;
+$('oCancel').onclick = () => closeOwn();
+$('ownX').onclick = () => closeOwn();
+$('oTrMt').onclick = e => ownMt('oW', 'oTr', e.currentTarget);
+$('oRuMt').onclick = e => ownMt('oEn', 'oRu', e.currentTarget);
+$('own').addEventListener('click', e => { if (e.target === $('own')) closeOwn(); });
+$('levels').addEventListener('click', e => { if (e.target.closest('[data-add]')) openOwn(null); });
+// Пока открыта форма, клавиши не листают карточки и не закрывают экран под ней.
+addEventListener('keydown', e => {
+  if (!OF.open) return;
+  e.stopPropagation();
+  if (e.key === 'Escape') { e.preventDefault(); closeOwn(); }
+}, true);
+
+/* ---------- заучивание: видишь слово, вспоминаешь, переворачиваешь ---------- */
+const LS = { dir: 'ru', size: 10, ex: true, voice: false, stats: {} };
+try { Object.assign(LS, JSON.parse(localStorage.getItem('core-learn') || '{}')); } catch (e) {}
+if (![5, 10, 20, 30].includes(LS.size)) LS.size = 10;
+const saveLS = () => { try { localStorage.setItem('core-learn', JSON.stringify(LS)); } catch (e) {} };
+const lKey = () => [S.blk, S.lv, !!S.unk, !!S.notes, LS.size].join('|');
+const byId = id => W.find(x => x.id === id);
+let LR = null, lFocus = false, lBusy = false, lT = 0;
+try {
+  const o = JSON.parse(localStorage.getItem('core-lround') || 'null');
+  const ids = new Set(W.map(x => x.id));
+  if (o && Array.isArray(o.items) && Array.isArray(o.q) && o.items.every(id => ids.has(id)) && o.q.every(id => ids.has(id))) LR = Object.assign({ first: {}, flip: false }, o);
+} catch (e) {}
+const saveLR = () => { try { localStorage.setItem('core-lround', JSON.stringify(LR)); } catch (e) {} };
+
+function newLRound(ids) {
+  if (!ids) {
+    // Сначала забытые, потом новые (по порядку колоды), в конце — те, что уже вспоминал и выученные.
+    const sc = id => { const s = LS.stats[id] || [0, 0]; return s[0] - 2 * s[1] + (known.has(id) ? 3 : 0); };
+    ids = pool().map((x, n) => [x.id, sc(x.id), n]).sort((a, b) => a[1] - b[1] || a[2] - b[2]).slice(0, LS.size).map(a => a[0]);
+  }
+  const q = ids.slice();
+  for (let i = q.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [q[i], q[j]] = [q[j], q[i]]; }
+  LR = { items: ids.slice(), q, first: {}, flip: false, key: lKey() };
+  saveLR();
+}
+
+function renderLearn() {
+  if (!LR || LR.key !== lKey()) newLRound();
+  const total = LR.items.length, done = total - LR.q.length;
+  $('fsSub').textContent = total ? `Раунд: ${done} из ${total}` : '';
+  $('fsBar').style.width = (total ? done / total * 100 : 0) + '%';
+  if (!total) { $('view').innerHTML = emptyHtml(); return; }
+  if (!LR.q.length) {
+    const firstOk = LR.items.filter(id => LR.first[id]).length;
+    const miss = LR.items.filter(id => LR.first[id] === false).map(byId).filter(Boolean);
+    const canMark = LR.items.filter(id => LR.first[id] && !known.has(id)).length;
+    $('view').innerHTML = `<div style="overflow-y:auto;min-height:0;flex:1"><div class="pcard"><div class="meta">Раунд пройден</div>
+      <div class="pru">Вспомнил сразу: ${firstOk} из ${total}</div>
+      <div class="hint">${miss.length ? 'Что не вспомнилось — ниже. Эти слова попадут в начало следующих раундов.' : 'Всё вспомнил с первого раза!'}</div></div>
+      ${miss.length ? '<div class="list">' + miss.map(x => `<div class="item"><b>${esc(x.w)}</b>${heHtml(x)}<span class="tr">${esc(x.tr)}</span>${x.en ? `<span>${esc(x.en)}</span><span class="ru">${esc(x.ru)}</span>` : ''}</div>`).join('') + '</div>' : ''}
+      <div class="cardbtns"><button data-la="next" class="know">Следующий раунд</button>${miss.length ? `<button data-la="redo">Повторить забытые (${miss.length})</button>` : ''}<button data-la="again">Повторить этот раунд</button>${canMark ? `<button data-la="mark">Отметить выученными (${canMark})</button>` : ''}</div></div>`;
+    if (lFocus) { lFocus = false; const b = document.querySelector('#view [data-la=next]'); if (b) b.focus({ preventScroll: true }); }
+    return;
+  }
+  const x = byId(LR.q[0]);
+  if (!x) { LR = null; renderLearn(); return; }
+  const ru = LS.dir === 'ru', fl = LR.flip, again = x.id in LR.first;
+  const meta = `<div class="meta">${done + 1} из ${total}${again ? ' · ещё раз' : ''}${known.has(x.id) ? ' · выучено' : ''}</div>`;
+  let face;
+  if (!fl) {
+    face = ru
+      ? `<div class="lq" lang="ru">${esc(x.tr)}</div>${LS.ex && x.ru ? `<div class="lex" lang="ru">${esc(x.ru)}</div>` : ''}<div class="ltap">Вспомни, как это по-английски, и нажми на карточку</div>`
+      : `<div class="lq" lang="en">${esc(x.w)}</div>${heHtml(x)}${LS.ex && x.en ? `<div class="lex" lang="en">${esc(x.en)}</div>` : ''}<div class="ltap">Вспомни перевод и нажми на карточку</div>`;
+  } else {
+    face = (ru
+      ? `<div class="la" lang="en">${esc(x.w)}</div>${heHtml(x)}<div class="ltr">${esc(x.tr)}</div>`
+      : `<div class="la" lang="ru">${esc(x.tr)}</div><div class="ltr" lang="en">${esc(x.w)}</div>${heHtml(x)}`)
+      + (x.en ? `<div class="lex2"><div lang="en">${esc(x.en)}</div><div class="lru">${esc(x.ru)}</div></div>` : '')
+      + (x.note ? `<div class="note"><b>Как понимать:</b> ${esc(x.note)}</div>` : '');
+  }
+  $('view').innerHTML = `<div class="lcard${fl ? ' back' : ''}">${meta}${face}</div>
+    <div class="cardbtns lbtns">${fl
+      ? `<button data-la="no" class="lno">Не вспомнил</button><button data-la="yes" class="lyes">Вспомнил</button><button data-la="say" class="lsm">Послушать</button>${known.has(x.id) ? '<button class="lsm" disabled>Уже выучено</button>' : '<button data-la="known" class="lsm">Знаю — в выученные</button>'}`
+      : `<button data-la="flip" class="know lflip">${ru ? 'Показать английский' : 'Показать перевод'}</button>`}</div>
+    <div class="clinks">${x.own ? `<button data-edit="${esc(x.id)}" class="linkbtn">Изменить карточку</button>` : ''}<button data-la="restart" class="linkbtn">Начать раунд заново</button></div>`;
+  if (lFocus) { lFocus = false; const b = document.querySelector(fl ? '#view [data-la=yes]' : '#view [data-la=flip]'); if (b) b.focus({ preventScroll: true }); }
+}
+
+function lFlip() {
+  if (!LR || LR.flip || !LR.q.length || lBusy) return;
+  LR.flip = true; lT = Date.now(); saveLR(); lFocus = true;
+  const x = byId(LR.q[0]);
+  if (LS.voice && x) say(x.w.replace(/\(.*\)/, ''));
+  const c = document.querySelector('#view .lcard');
+  if (!c || !c.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) { renderLearn(); return; }
+  lBusy = true;
+  // Карточка «переворачивается»: сжимается до ребра и раскрывается уже другой стороной.
+  const a = c.animate([{ transform: 'scaleX(1)' }, { transform: 'scaleX(0)' }], { duration: 110, easing: 'ease-in', fill: 'forwards' });
+  a.onfinish = () => {
+    lBusy = false; renderLearn();
+    const n = document.querySelector('#view .lcard');
+    if (n) n.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 150, easing: 'ease-out' });
+  };
+}
+
+function learnAct(a) {
+  if (!LR) return;
+  if (a === 'flip') return lFlip();
+  if (lBusy) return;
+  if (a === 'say') { const x = byId(LR.q[0]); if (x) say(x.w.replace(/\(.*\)/, '') + (x.en ? '. ' + x.en : '')); return; }
+  if (a === 'yes' || a === 'no' || a === 'known') {
+    if (!LR.flip || lBusy || !LR.q.length || Date.now() - lT < 300) return;
+    const id = LR.q.shift(), ok = a !== 'no';
+    if (!(id in LR.first)) { LR.first[id] = ok; const st = LS.stats[id] || [0, 0]; st[ok ? 0 : 1]++; LS.stats[id] = st; saveLS(); }
+    if (a === 'known') { known.add(id); save(); }
+    if (!ok) LR.q.splice(Math.min(3, LR.q.length), 0, id);
+    LR.flip = false;
+  }
+  if (a === 'next') newLRound();
+  if (a === 'again' || a === 'restart') newLRound(LR.items);
+  if (a === 'redo') newLRound(LR.items.filter(id => LR.first[id] === false));
+  if (a === 'mark') { for (const id of LR.items) if (LR.first[id]) known.add(id); save(); }
+  saveLR(); lFocus = true; render();
+}
+
+// Настройки заучивания.
+function renderLSheet() {
+  const seg = (k, v, t) => { const on = String(LS[k]) === String(v); return `<button data-ls="${k}:${v}" class="${on ? 'on' : ''}" aria-pressed="${on}">${on ? '✓ ' : ''}${t}</button>`; };
+  $('lSheet').innerHTML = `<h4>Что показывать сначала</h4><div class="lseg">${seg('dir', 'ru', 'Русское слово → вспоминаю английское')}${seg('dir', 'en', 'Английское слово → вспоминаю перевод')}</div>
+    <h4>Слов в раунде</h4><div class="lseg">${[5, 10, 20, 30].map(n => seg('size', n, n)).join('')}</div>
+    <h4>Подсказка на лицевой стороне</h4><div class="lseg">${seg('ex', true, 'Слово и пример')}${seg('ex', false, 'Только слово')}</div>
+    <h4>Озвучка</h4><div class="lseg">${seg('voice', true, 'Читать английское слово вслух')}${seg('voice', false, 'Без звука')}</div>
+    <button data-ls="close" class="lsdone">Готово</button>`;
+}
+function lSheet(open) {
+  $('lSheet').hidden = !open; $('lSet').setAttribute('aria-expanded', String(open));
+  if (open) { renderLSheet(); const b = $('lSheet').querySelector('.on'); if (b) b.focus({ preventScroll: true }); }
+}
+$('lSet').onclick = () => lSheet($('lSheet').hidden);
+$('lSheet').addEventListener('click', e => {
+  const b = e.target.closest('[data-ls]'); if (!b) return;
+  if (b.dataset.ls === 'close') { lSheet(false); lFocus = true; render(); return; }
+  const [k, v] = b.dataset.ls.split(':');
+  LS[k] = k === 'size' ? +v : k === 'dir' ? v : v === 'true';
+  if (k === 'dir' && LR) { LR.flip = false; saveLR(); }
+  saveLS(); renderLSheet(); render();
+  const nb = $('lSheet').querySelector(`[data-ls="${k}:${v}"]`); if (nb) nb.focus({ preventScroll: true });
+});
+$('mLearn').onclick = () => openFs('learn');
+// Стрелки: ← не вспомнил, → вспомнил. Пробел переворачивает карточку.
+document.addEventListener('keydown', e => {
+  if (!S.full || S.mode !== 'learn' || !LR || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || !$('lSheet').hidden) return;
+  if (!LR.flip && e.key === ' ' && !(e.target.closest && e.target.closest('button'))) { e.preventDefault(); lFlip(); }
+  if (LR.flip && e.key === 'ArrowRight') learnAct('yes');
+  if (LR.flip && e.key === 'ArrowLeft') learnAct('no');
+});
+/* CARDS-PLUS-END */
+
+$('cnt').textContent = W.filter(x => !x.own).length;
 render();
 }
 </script>
@@ -2332,6 +2619,7 @@ async function viaMyMemory(text) {
   remember(k, v); return v;
 }
 const MM_ERR = { quota: 'Лимит переводов на сегодня закончился — попробуй завтра.', net: 'Нет связи — проверь интернет.', bad: 'Не получилось перевести.' };
+window.CORE_MT = viaMyMemory; window.CORE_MT_ERR = MM_ERR; window.CORE_MT_ON = () => !inClaude();
 
 /* ---------- окно перевода ---------- */
 let T = null, seq = 0;
@@ -2428,7 +2716,7 @@ document.addEventListener('keydown', e => {
 /* ---------- запуск: открываем то, что было открыто ---------- */
 renderStrip();
 const st0 = store.get('rd-state', null), hs = history.state || {};
-if (st0 && st0.lib && !hs.fs) {
+if (st0 && st0.lib && !hs.fs && !hs.tn) {
   // После перезагрузки записи истории уже есть; после нового запуска — создаём их.
   if (!hs.lib) history.pushState({ lib: 1 }, '');
   R.lib = true;
@@ -2437,6 +2725,409 @@ if (st0 && st0.lib && !hs.fs) {
   if (rd) { R.rd = true; loadBook(st0.book); } else show();
 }
 /* READER-END */
+}
+</script>
+<script>
+{
+/* TENSES-BEGIN — вкладка «Времена»: теория и практика */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b class="tk">$1</b>');
+const plain = s => String(s).replace(/\*\*/g, '');
+const store = {
+  get(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+const TD = {"tenses": [{"id": "ps", "g": "present", "asp": "simple", "name": "Present Simple", "ru": "обычно, всегда, факты", "lv": "A1", "f": 5, "pct": "≈55% всех глагольных форм в разговоре", "idea": "То, что бывает **вообще**: привычки, факты, расписания, постоянные состояния. Не «прямо сейчас», а «обычно».", "form": [["+", "I / you / we / they **work** · he / she / it **works**"], ["−", "I / you / we / they **don't work** · he / she / it **doesn't work**"], ["?", "**Do** I / you / we / they **work**? · **Does** he / she / it **work**?"]], "notes": ["Краткие ответы: Yes, I **do**. / No, I **don't**. · Yes, she **does**. / No, she **doesn't**.", "Вопрос со словом: вопросительное слово → do / does → кто → глагол: **Where do** you **live**? **What does** she **do**?", "Вопрос к подлежащему («кто?», «что?») — без do: **Who lives** here? **What happens** next?", "У be свои формы: I **am**, he / she / it **is**, you / we / they **are**; вопрос и отрицание без do: **Are** you tired? She **isn't** here.", "Модальные (can, must, should, may) — без do и без -s: She **can swim**. **Can** you **help**? I **can't** come."], "uses": [{"h": "Привычки и то, что повторяется", "p": "Как часто? — каждый день, по понедельникам, иногда, никогда.", "ex": [["I **drink** coffee every morning.", "Я пью кофе каждое утро."], ["She **goes** to the gym twice a week.", "Она ходит в спортзал два раза в неделю."]]}, {"h": "Факты и то, что верно всегда", "p": "Законы природы, общеизвестное, постоянные обстоятельства: где живёшь, где работаешь.", "ex": [["Water **boils** at 100 degrees.", "Вода кипит при 100 градусах."], ["My brother **lives** in Kazan.", "Мой брат живёт в Казани."]]}, {"h": "Расписание — даже про будущее", "p": "Поезда, самолёты, уроки, сеансы в кино: то, что идёт по расписанию.", "ex": [["The train **leaves** at 7:30 tomorrow.", "Поезд отправляется завтра в 7:30."], ["The film **starts** at eight.", "Фильм начинается в восемь."]]}, {"h": "После when, if, before, after, until, as soon as — вместо будущего", "p": "В части с этими словами будущее выражается настоящим временем. В другой части остаётся will.", "ex": [["I'll call you when I **get** home.", "Я позвоню, когда приду домой."], ["If it **rains**, we'll stay at home.", "Если пойдёт дождь, мы останемся дома."]]}, {"h": "Чувства, мнения, состояния — даже про «сейчас»", "p": "like, love, want, need, know, understand, believe, think (= считать).", "ex": [["I **don't understand** you.", "Я тебя не понимаю."], ["She **wants** a new phone.", "Она хочет новый телефон."]]}, {"h": "Инструкции, пересказ фильма или истории", "p": "Объясняешь дорогу, рецепт, пересказываешь сюжет.", "ex": [["You **turn** left and **go** straight on.", "Поворачиваешь налево и идёшь прямо."], ["In the film, a boy **finds** a dragon.", "В фильме мальчик находит дракона."]]}], "marks": ["always", "usually", "often", "sometimes", "rarely", "never", "every day", "on Mondays", "once a week", "twice a year"], "order": "Наречия частоты (always, usually, often, sometimes, never) стоят **перед** обычным глаголом, но **после** am / is / are: I **usually get** up at 7. · She **is always** late. Выражения every day, on Mondays, once a week — в конце: I call her **every day**.", "spell": {"title": "Окончание -s у he / she / it", "rules": ["обычно **+s**: work → work**s**, play → play**s**", "после s, ss, sh, ch, x, o — **+es**: watch → watch**es**, wash → wash**es**, go → go**es**, do → do**es**", "согласная + y → **ies**: study → stud**ies**, try → tr**ies**; гласная + y — просто +s: play → play**s**, buy → buy**s**", "have → **has**", "читается: [с] после глухих — work**s**, stop**s**; [з] после звонких и гласных — play**s**, live**s**; [из] после шипящих — watch**es**, wash**es**"]}, "nuances": [{"h": "-s — только у одного лица", "p": "He / she / it и всё, что ими можно заменить: my mother, the dog, everybody, nobody, Tom. **Everybody knows**. **My brother works**. Во множественном — без -s: **My parents work**."}, {"h": "После does и doesn't — без -s", "p": "-s «переезжает» в does: She **works**. → **Does** she **work**? → She **doesn't work**. Двойное -s (does she works) — частая ошибка."}, {"h": "Present Simple или Present Continuous?", "p": "Simple — обычно, вообще, постоянно. Continuous — сейчас или временно. I **work** in a bank (это моя работа). I'm **working** from home this week (временно). Русское «я работаю» подходит к обоим — смотри, о чём речь."}, {"h": "Глаголы состояния", "p": "know, want, need, like, love, hate, prefer, understand, believe, remember, forget, mean, own, belong, seem, cost — это состояния, а не действия, и в -ing их обычно не ставят: I **know** (не I'm knowing). Некоторые меняют смысл: I **think** it's good (считаю) / I'm **thinking** about it (размышляю); I **have** a car (у меня есть) / I'm **having** lunch (обедаю)."}, {"h": "do — и помощник, и обычный глагол", "p": "В вопросе может быть два do: **What do** you **do**? — Чем ты занимаешься? She **doesn't do** her homework. — Она не делает домашку."}, {"h": "Как сказать «я не люблю» и «я люблю не…»", "p": "Отрицание всегда через don't / doesn't перед глаголом: I **don't like** fish. Нельзя «I not like» и «I like not»."}], "mistakes": [{"w": "He work in a bank.", "r": "He **works** in a bank.", "y": "he / she / it — с -s"}, {"w": "Does she works here?", "r": "Does she **work** here?", "y": "после does — без -s"}, {"w": "Where you live?", "r": "Where **do** you live?", "y": "в вопросе нужен do / does"}, {"w": "I am agree.", "r": "I **agree**.", "y": "agree — глагол, am не нужен"}, {"w": "I don't can swim.", "r": "I **can't** swim.", "y": "модальные — без do"}, {"w": "Who does live here?", "r": "Who **lives** here?", "y": "вопрос к подлежащему — без do"}, {"w": "I'm knowing the answer.", "r": "I **know** the answer.", "y": "know — глагол состояния, без -ing"}], "compare": [["pc", "Simple — обычно; Continuous — прямо сейчас или временно"], ["fs", "после when / if — Present Simple, а не will"], ["pas", "то же самое, но в прошлом: do → did"]], "pr": [{"k": "g", "s": "She ___ (work) in a hospital.", "a": ["works"], "y": "she — с -s", "ru": "Она работает в больнице."}, {"k": "g", "s": "My parents ___ (live) in Kazan.", "a": ["live"], "y": "parents = they, без -s", "ru": "Мои родители живут в Казани."}, {"k": "g", "s": "He ___ (watch) TV every evening.", "a": ["watches"], "y": "после ch — -es", "ru": "Он смотрит телевизор каждый вечер."}, {"k": "g", "s": "My sister ___ (study) law.", "a": ["studies"], "y": "согласная + y → ies", "ru": "Моя сестра изучает право."}, {"k": "g", "s": "___ (you / like) jazz?", "a": ["Do you like"], "y": "вопрос с you — do + глагол", "ru": "Тебе нравится джаз?"}, {"k": "g", "s": "She ___ (not / eat) meat.", "a": ["doesn't eat"], "y": "she → doesn't, глагол без -s", "ru": "Она не ест мясо."}, {"k": "g", "s": "The train ___ (leave) at 6:15 tomorrow.", "a": ["leaves"], "y": "расписание — Present Simple, даже про завтра", "ru": "Поезд отправляется завтра в 6:15."}, {"k": "g", "s": "I'll call you when I ___ (get) home.", "a": ["get"], "y": "после when — Present Simple вместо will", "ru": "Я позвоню, когда приду домой."}, {"k": "c", "s": "I ___ coffee every morning.", "o": ["drink", "am drinking", "drinks"], "y": "привычка → Simple; с I — без -s", "ru": "Я пью кофе каждое утро."}, {"k": "c", "s": "___ she speak English?", "o": ["Does", "Do", "Is"], "y": "she + обычный глагол → does", "ru": "Она говорит по-английски?"}, {"k": "c", "s": "I ___ what you mean.", "o": ["understand", "am understanding", "understands"], "y": "understand — глагол состояния", "ru": "Я понимаю, что ты имеешь в виду."}, {"k": "c", "s": "Who ___ in this flat?", "o": ["lives", "does live", "live"], "y": "вопрос к подлежащему — без do, глагол с -s", "ru": "Кто живёт в этой квартире?"}, {"k": "c", "s": "She ___ late.", "o": ["is always", "always is", "always"], "y": "always — после is", "ru": "Она всегда опаздывает."}, {"k": "t", "ru": "Я не работаю по субботам.", "a": ["I don't work on Saturdays.", "I don't work on Saturday."], "y": ""}, {"k": "t", "ru": "Где ты живёшь?", "a": ["Where do you live?"], "y": ""}, {"k": "t", "ru": "Он не любит кофе.", "a": ["He doesn't like coffee.", "He doesn't love coffee."], "y": ""}, {"k": "t", "ru": "Магазин открывается в девять.", "a": ["The shop opens at nine.", "The store opens at nine.", "The shop opens at nine o'clock."], "y": ""}]}, {"id": "pc", "g": "present", "asp": "cont", "name": "Present Continuous", "ru": "прямо сейчас, временно", "lv": "A1", "f": 4, "pct": "≈7% глагольных форм", "idea": "Действие **идёт сейчас** или в этот период и ещё не закончилось: процесс. Формула: am / is / are + глагол с -ing.", "form": [["+", "I **am working** (I'm) · he / she / it **is working** (she's) · you / we / they **are working** (they're)"], ["−", "I'm **not working** · she **isn't working** · they **aren't working**"], ["?", "**Am** I **working**? · **Is** she **working**? · **Are** they **working**?"]], "notes": ["Краткие ответы: Yes, I **am**. / No, I'm **not**. · Yes, she **is**. / No, she **isn't**.", "Вопрос со словом: **What are** you **doing**? **Why is** he **crying**?", "Без am / is / are нельзя: «I working» — ошибка. И без -ing нельзя: «I am work» — тоже."], "uses": [{"h": "Прямо сейчас, в момент речи", "p": "", "ex": [["I'm **cooking** dinner.", "Я готовлю ужин (сейчас)."], ["Look! It's **snowing**.", "Смотри! Идёт снег."]]}, {"h": "Временно, в этот период", "p": "Не обязательно в эту секунду — сейчас в жизни, на этой неделе, в этом году.", "ex": [["I'm **reading** a great book this week.", "На этой неделе я читаю отличную книгу."], ["She's **living** with her parents until she finds a flat.", "Она живёт у родителей, пока не найдёт квартиру."]]}, {"h": "Договорённости на будущее", "p": "Уже договорились, есть время и место. Обычно со словом про время.", "ex": [["I'm **meeting** Anna tomorrow at six.", "Завтра в шесть я встречаюсь с Анной."], ["We're **flying** to Sochi on Friday.", "В пятницу мы летим в Сочи."]]}, {"h": "Изменения, тенденции", "p": "Что меняется постепенно: растёт, становится, улучшается.", "ex": [["Prices **are going** up.", "Цены растут."], ["Your English **is getting** better.", "Твой английский становится лучше."]]}, {"h": "Раздражающая привычка: always + -ing", "p": "Не нейтральная привычка, а жалоба «вечно ты…».", "ex": [["He's **always losing** his keys!", "Он вечно теряет ключи!"], ["You're **always interrupting** me!", "Ты вечно меня перебиваешь!"]]}], "marks": ["now", "right now", "at the moment", "today", "this week", "these days", "currently", "Look!", "Listen!"], "order": "now и at the moment — в конце или в начале: I'm busy **at the moment**. **Right now** she's sleeping.", "spell": {"title": "Как пишется -ing", "rules": ["обычно **+ing**: work → work**ing**, read → read**ing**", "немая -e уходит: make → mak**ing**, write → writ**ing**; но see → see**ing**, be → be**ing**", "-ie → **ying**: lie → l**ying**, die → d**ying**, tie → t**ying**", "короткий глагол «согласная–гласная–согласная» с ударением на конце — последняя согласная удваивается: run → ru**nn**ing, sit → si**tt**ing, swim → swi**mm**ing, begin → begi**nn**ing; но open → open**ing** (ударение не на конце)", "w, x, y не удваиваются: fix → fix**ing**, play → play**ing**, show → show**ing**", "в британском -l удваивается: travel → trave**ll**ing (в американском traveling)"]}, "nuances": [{"h": "Глаголы состояния — без -ing", "p": "know, want, need, like, love, hate, prefer, understand, believe, remember, forget, mean, own, belong, seem, cost — это состояния, а не действия, и в -ing их обычно не ставят: I **want** a coffee (не I'm wanting). Если глагол обозначает действие, -ing возможен: I'm **thinking** (думаю, размышляю) / I **think** so (считаю); She's **having** a shower / She **has** a sister; I'm **seeing** the doctor today (встречаюсь) / I **see** it (вижу)."}, {"h": "Сейчас или вообще?", "p": "I **play** tennis — вообще, это хобби. I'm **playing** tennis — в эту минуту. Русское «я играю» бывает обоими."}, {"h": "Три способа сказать о будущем", "p": "Договорились, есть время — Continuous: I'm **meeting** him at 5. Решил заранее, но без договорённости — going to: I'm **going to** call him. Решаю прямо сейчас — will: I'll **call** him."}, {"h": "feel и hurt — можно и так, и так", "p": "I **feel** fine = I'm **feeling** fine. My back **hurts** = My back **is hurting**."}, {"h": "always + Continuous — это жалоба", "p": "You're **always** interrupting me! — раздражение. Обычная привычка — Simple: I **always get** up at 7."}], "mistakes": [{"w": "I working now.", "r": "I**'m** working now.", "y": "без am / is / are нельзя"}, {"w": "She is work at the moment.", "r": "She is **working** at the moment.", "y": "после is — глагол с -ing"}, {"w": "I'm wanting a tea.", "r": "I **want** a tea.", "y": "want — глагол состояния"}, {"w": "What you are doing?", "r": "What **are you** doing?", "y": "в вопросе am / is / are — перед подлежащим"}, {"w": "Look! It snows.", "r": "Look! It**'s snowing**.", "y": "прямо сейчас — Continuous"}, {"w": "He's writeing a letter.", "r": "He's **writing** a letter.", "y": "немая -e уходит перед -ing"}], "compare": [["ps", "Simple — обычно; Continuous — сейчас"], ["gt", "going to — намерение, Continuous — договорённость"], ["pac", "то же самое в прошлом: was / were + -ing"]], "pr": [{"k": "g", "s": "Listen! The baby ___ (cry).", "a": ["is crying"], "y": "Listen! — прямо сейчас", "ru": "Слушай! Ребёнок плачет."}, {"k": "g", "s": "We ___ (wait) for the bus at the moment.", "a": ["are waiting"], "y": "at the moment — Continuous; we → are", "ru": "Сейчас мы ждём автобус."}, {"k": "g", "s": "I ___ (not / sleep), I'm just resting.", "a": ["am not sleeping"], "y": "I → am not + -ing", "ru": "Я не сплю, я просто отдыхаю."}, {"k": "g", "s": "___ (you / listen) to me?", "a": ["Are you listening"], "y": "вопрос: are перед подлежащим", "ru": "Ты меня слушаешь?"}, {"k": "g", "s": "She ___ (write) a new book this year.", "a": ["is writing"], "y": "временно, в этот период", "ru": "В этом году она пишет новую книгу."}, {"k": "g", "s": "Look! They ___ (run) to the station.", "a": ["are running"], "y": "run → running (удвоение)", "ru": "Смотри! Они бегут на станцию."}, {"k": "g", "s": "I ___ (meet) Tom at 7 tonight — we've booked a table.", "a": ["am meeting"], "y": "договорённость на будущее", "ru": "Сегодня в 7 я встречаюсь с Томом — мы забронировали столик."}, {"k": "c", "s": "Be quiet! The children ___.", "o": ["are sleeping", "sleep", "sleeping"], "y": "прямо сейчас; без are нельзя", "ru": "Тише! Дети спят."}, {"k": "c", "s": "I ___ tennis every Sunday.", "o": ["play", "am playing", "playing"], "y": "every Sunday — привычка, Simple", "ru": "Я играю в теннис каждое воскресенье."}, {"k": "c", "s": "She ___ a new car. She bought it last month.", "o": ["has", "is having", "have"], "y": "have = владеть — без -ing", "ru": "У неё новая машина. Она купила её в прошлом месяце."}, {"k": "c", "s": "Why ___ you laughing?", "o": ["are", "do", "is"], "y": "Continuous: are + -ing", "ru": "Почему ты смеёшься?"}, {"k": "c", "s": "I ___ you're right.", "o": ["think", "am thinking", "thinking"], "y": "think = считать — Simple", "ru": "Думаю, ты прав."}, {"k": "t", "ru": "Что ты делаешь?", "a": ["What are you doing?"], "y": ""}, {"k": "t", "ru": "Сейчас идёт дождь.", "a": ["It's raining now.", "It's raining.", "It's raining right now.", "Now it's raining."], "y": ""}, {"k": "t", "ru": "Я не смотрю телевизор, я читаю.", "a": ["I'm not watching TV, I'm reading.", "I'm not watching the TV, I'm reading."], "y": ""}, {"k": "t", "ru": "Завтра мы летим в Париж.", "a": ["We're flying to Paris tomorrow.", "Tomorrow we're flying to Paris.", "We're going to fly to Paris tomorrow.", "Tomorrow we're going to fly to Paris."], "y": ""}]}, {"id": "pp", "g": "present", "asp": "perf", "name": "Present Perfect", "ru": "уже, результат, опыт", "lv": "A2", "f": 4, "pct": "≈7% глагольных форм", "idea": "Мост из прошлого в настоящее: что-то произошло (когда — неважно или не сказано), и это **важно сейчас** — результат, опыт или ситуация, которая длится до сих пор.", "form": [["+", "I / you / we / they **have worked** (I've) · he / she / it **has worked** (she's)"], ["−", "I **haven't seen** · she **hasn't seen**"], ["?", "**Have** you **seen**…? · **Has** she **finished**?"]], "notes": ["Краткие ответы: Yes, I **have**. / No, I **haven't**. · Yes, she **has**. / No, she **hasn't**.", "3-я форма: у правильных глаголов = **-ed** (worked, played), у неправильных — третья колонка: go → **gone**, see → **seen**, do → **done**, write → **written**. Список — в разделе «Неправильные глаголы».", "**she's** перед 3-й формой = she **has**: She's **gone** = She has gone. Перед -ing — she **is**: She's going."], "uses": [{"h": "Результат сейчас", "p": "Важно не когда, а что теперь.", "ex": [["I've **lost** my keys.", "Я потерял ключи (и сейчас их нет)."], ["She's **cut** her hair.", "Она подстриглась (видно новую стрижку)."]]}, {"h": "Опыт за всю жизнь: ever, never, before", "p": "Было ли такое хоть раз — без указания когда.", "ex": [["**Have** you **ever been** to Italy?", "Ты когда-нибудь был в Италии?"], ["I've **never tried** sushi.", "Я никогда не пробовал суши."]]}, {"h": "Только что, уже, ещё не: just, already, yet", "p": "", "ex": [["I've **just eaten**.", "Я только что поел."], ["**Have** you **finished** yet?", "Ты уже закончил?"], ["He **hasn't called** yet.", "Он ещё не позвонил."]]}, {"h": "Длится до сих пор: for, since", "p": "Началось в прошлом и продолжается. По-русски здесь настоящее время!", "ex": [["I've **known** her for ten years.", "Я знаю её десять лет."], ["We've **lived** here since 2019.", "Мы живём здесь с 2019 года."]]}, {"h": "Незаконченный период: today, this week, this year", "p": "День, неделя, год ещё не кончились.", "ex": [["I've **drunk** three coffees today.", "Сегодня я выпил три кофе."], ["It's **been** a hard week.", "Неделя выдалась тяжёлая."]]}, {"h": "Новости", "p": "Сообщаем новость — Present Perfect, подробности — уже Past Simple.", "ex": [["The president **has arrived** in Paris. He **landed** at noon.", "Президент прибыл в Париж. Он приземлился в полдень."]]}], "marks": ["ever", "never", "just", "already", "yet", "before", "so far", "recently", "lately", "for", "since", "today", "this week", "how long"], "order": "just, already, never, ever — между have и 3-й формой: I've **just** seen him. yet — в конце, в вопросах и отрицаниях: Have you done it **yet**? I haven't done it **yet**. for — сколько времени (for two years), since — с какого момента (since Monday, since 2015, since I was a child).", "spell": null, "nuances": [{"h": "Главное правило: без точного времени в прошлом", "p": "Как только есть yesterday, last week, in 2010, ago, when I was a child — только Past Simple: I've **seen** this film. Но: I **saw** it **yesterday**. Вопрос «когда?» — тоже Past Simple: **When did** you **buy** it?"}, {"h": "По-русски — прошедшее, а иногда настоящее", "p": "«Я потерял ключи» → I've **lost** my keys. «Я знаю его пять лет» → I've **known** him for five years (не I know him for five years)."}, {"h": "been или gone", "p": "He's **been** to Paris — был и вернулся (опыт). He's **gone** to Paris — уехал и сейчас там."}, {"h": "for или since", "p": "for + отрезок: for three days, for a long time, for ages. since + точка отсчёта: since Monday, since 9 o'clock, since 2019, since I moved here."}, {"h": "Закончилось — Past Simple", "p": "Shakespeare **wrote** many plays (не has written — его время прошло). I've **worked** here for 5 years (работаю и сейчас) / I **worked** there for 5 years (больше не работаю)."}, {"h": "Американский вариант", "p": "Американцы часто говорят Past Simple с just, already, yet: Did you eat yet? I just saw him. В британском и в учебниках — Present Perfect. Понятны оба варианта."}], "mistakes": [{"w": "I have seen him yesterday.", "r": "I **saw** him yesterday.", "y": "есть точное время — Past Simple"}, {"w": "I know her for 10 years.", "r": "I've **known** her for 10 years.", "y": "длится до сих пор — Present Perfect"}, {"w": "She has went home.", "r": "She has **gone** home.", "y": "после have / has — 3-я форма"}, {"w": "Did you ever been to London?", "r": "**Have** you ever **been** to London?", "y": "опыт — Present Perfect"}, {"w": "I live here since 2020.", "r": "I've **lived** here since 2020.", "y": "since — Present Perfect"}, {"w": "When have you arrived?", "r": "When **did** you **arrive**?", "y": "вопрос «когда» — Past Simple"}], "compare": [["pas", "Past Simple — когда именно; Present Perfect — что сейчас"], ["ppc", "Perfect Continuous — сколько времени длится процесс"], ["pap", "то же самое относительно прошлого: had + 3-я форма"]], "pr": [{"k": "g", "s": "I ___ (lose) my phone. Can you call it?", "a": ["have lost"], "y": "результат сейчас: телефона нет", "ru": "Я потерял телефон. Можешь на него позвонить?"}, {"k": "g", "s": "She ___ (never / be) to Japan.", "a": ["has never been"], "y": "опыт; never — между has и been", "ru": "Она никогда не была в Японии."}, {"k": "g", "s": "___ (you / finish) your homework yet?", "a": ["Have you finished"], "y": "yet в вопросе — Present Perfect", "ru": "Ты уже сделал домашнее задание?"}, {"k": "g", "s": "We ___ (know) each other for twenty years.", "a": ["have known"], "y": "длится до сих пор — for", "ru": "Мы знаем друг друга двадцать лет."}, {"k": "g", "s": "He ___ (not / call) me yet.", "a": ["hasn't called"], "y": "ещё не — haven't / hasn't + yet", "ru": "Он ещё не позвонил мне."}, {"k": "g", "s": "They ___ (just / arrive).", "a": ["have just arrived"], "y": "just — между have и 3-й формой", "ru": "Они только что приехали."}, {"k": "g", "s": "I ___ (write) three emails today.", "a": ["have written"], "y": "today ещё не кончился; write → written", "ru": "Сегодня я написал три письма."}, {"k": "c", "s": "I ___ this film last week.", "o": ["saw", "have seen", "have saw"], "y": "last week — точное время → Past Simple", "ru": "Я смотрел этот фильм на прошлой неделе."}, {"k": "c", "s": "I ___ this film three times.", "o": ["have seen", "saw", "have saw"], "y": "опыт без указания времени", "ru": "Я смотрел этот фильм три раза."}, {"k": "c", "s": "She lives in Rome. She ___ there since 2018.", "o": ["has lived", "lived", "lives"], "y": "since + до сих пор → Present Perfect", "ru": "Она живёт в Риме. Живёт там с 2018 года."}, {"k": "c", "s": "I've worked here ___ five years.", "o": ["for", "since", "during"], "y": "for + отрезок времени", "ru": "Я работаю здесь пять лет."}, {"k": "c", "s": "He's ___ to the shop. He'll be back in ten minutes.", "o": ["gone", "been", "went"], "y": "ушёл и ещё не вернулся — gone", "ru": "Он ушёл в магазин. Вернётся через десять минут."}, {"k": "c", "s": "When ___ you buy this jacket?", "o": ["did", "have", "has"], "y": "вопрос «когда» — Past Simple", "ru": "Когда ты купил эту куртку?"}, {"k": "t", "ru": "Я никогда не был в Лондоне.", "a": ["I've never been to London."], "y": ""}, {"k": "t", "ru": "Ты уже поел?", "a": ["Have you eaten yet?", "Have you already eaten?", "Did you eat yet?", "Did you already eat?", "Have you had lunch yet?", "Have you had dinner yet?"], "y": ""}, {"k": "t", "ru": "Я знаю его пять лет.", "a": ["I've known him for five years."], "y": ""}, {"k": "t", "ru": "Она потеряла ключи.", "a": ["She's lost her keys.", "She has lost her keys.", "She lost her keys."], "y": "в британском — Present Perfect: ключей нет сейчас"}]}, {"id": "ppc", "g": "present", "asp": "pcont", "name": "Present Perfect Continuous", "ru": "сколько уже длится", "lv": "B1", "f": 2, "pct": "", "idea": "Процесс начался в прошлом и **идёт до сих пор** (или только что закончился, и видны следы). Главное — длительность: «сколько уже».", "form": [["+", "I / you / we / they **have been working** (I've been) · he / she / it **has been working** (she's been)"], ["−", "I **haven't been working** · she **hasn't been working**"], ["?", "**Have** you **been waiting** long? · **Has** she **been crying**?"]], "notes": ["Краткие ответы: Yes, I **have**. / No, she **hasn't**.", "Главный вопрос этого времени: **How long have** you **been learning** English? — Сколько ты уже учишь английский?"], "uses": [{"h": "Сколько уже длится (и продолжается)", "p": "По-русски — настоящее время с «уже».", "ex": [["I've **been waiting** for an hour.", "Я жду уже час."], ["She's **been learning** English since September.", "Она учит английский с сентября."]]}, {"h": "Только что закончилось — видны последствия", "p": "Объясняем, почему всё так выглядит.", "ex": [["Your eyes are red. Have you **been crying**?", "У тебя красные глаза. Ты плакал?"], ["I'm tired. I've **been running**.", "Я устал: я бегал."]]}, {"h": "Повторяется в последнее время", "p": "", "ex": [["I've **been sleeping** badly lately.", "В последнее время я плохо сплю."], ["He's **been calling** me every day this week.", "Всю неделю он звонит мне каждый день."]]}], "marks": ["for", "since", "how long", "all day", "all morning", "lately", "recently"], "order": "for и since — как в Present Perfect: for an hour (сколько), since 9 o'clock (с какого момента).", "spell": {"title": "Как пишется -ing", "rules": ["обычно **+ing**: work → work**ing**, read → read**ing**", "немая -e уходит: make → mak**ing**, write → writ**ing**; но see → see**ing**, be → be**ing**", "-ie → **ying**: lie → l**ying**, die → d**ying**, tie → t**ying**", "короткий глагол «согласная–гласная–согласная» с ударением на конце — последняя согласная удваивается: run → ru**nn**ing, sit → si**tt**ing, swim → swi**mm**ing, begin → begi**nn**ing; но open → open**ing** (ударение не на конце)", "w, x, y не удваиваются: fix → fix**ing**, play → play**ing**, show → show**ing**", "в британском -l удваивается: travel → trave**ll**ing (в американском traveling)"]}, "nuances": [{"h": "По-русски — настоящее время", "p": "«Я жду час» → I've **been waiting** for an hour, а не I wait / I'm waiting for an hour. Как только есть «уже столько-то времени» — это время."}, {"h": "Процесс или результат", "p": "I've **been painting** the room — занимался этим, может, не закончил, руки в краске. I've **painted** the room — готово. Сколько штук или раз — Present Perfect: I've **written** three emails. Сколько времени — Continuous: I've **been writing** emails all morning."}, {"h": "Глаголы состояния — без Continuous", "p": "know, have (= владеть), be, like, believe: I've **known** him for years (не have been knowing). I've **had** this car since 2015."}, {"h": "live, work, study — можно оба", "p": "I've **lived** / I've **been living** here for 5 years — почти одно и то же. Continuous чуть больше подчёркивает, что это временно."}], "mistakes": [{"w": "I wait for you for an hour.", "r": "I've **been waiting** for you for an hour.", "y": "сколько уже длится — Perfect Continuous"}, {"w": "I'm learning English for two years.", "r": "I've **been learning** English for two years.", "y": "«уже столько-то» — не Present Continuous"}, {"w": "I've been knowing him since school.", "r": "I've **known** him since school.", "y": "know — глагол состояния"}, {"w": "How long are you waiting?", "r": "How long **have you been** waiting?", "y": "how long — Perfect Continuous"}, {"w": "I've been writing three letters.", "r": "I've **written** three letters.", "y": "количество — Present Perfect"}], "compare": [["pp", "Present Perfect — результат и количество; Continuous — длительность"], ["pc", "Present Continuous — просто сейчас, без «сколько уже»"], ["papc", "то же самое в прошлом: had been + -ing"]], "pr": [{"k": "g", "s": "I ___ (wait) here for forty minutes!", "a": ["have been waiting"], "y": "сколько уже длится", "ru": "Я жду здесь уже сорок минут!"}, {"k": "g", "s": "How long ___ (you / study) Spanish?", "a": ["have you been studying"], "y": "how long — Perfect Continuous", "ru": "Сколько ты уже учишь испанский?"}, {"k": "g", "s": "She's tired because she ___ (work) all day.", "a": ["has been working"], "y": "причина видимого результата", "ru": "Она устала, потому что весь день работала."}, {"k": "g", "s": "It ___ (rain) since morning.", "a": ["has been raining"], "y": "since — с какого момента", "ru": "Дождь идёт с утра."}, {"k": "g", "s": "They ___ (not / sleep) well lately.", "a": ["haven't been sleeping"], "y": "lately — в последнее время", "ru": "В последнее время они плохо спят."}, {"k": "c", "s": "I ___ him since we were children.", "o": ["have known", "have been knowing", "know"], "y": "know — без Continuous", "ru": "Я знаю его с детства."}, {"k": "c", "s": "I've been reading this book ___ two weeks.", "o": ["for", "since", "from"], "y": "for + отрезок", "ru": "Я читаю эту книгу уже две недели."}, {"k": "c", "s": "She's ___ three cups of coffee this morning.", "o": ["drunk", "been drinking", "drinking"], "y": "сколько штук — Present Perfect", "ru": "Этим утром она выпила три чашки кофе."}, {"k": "c", "s": "You look tired. ___ all night?", "o": ["Have you been working", "Do you work", "Have you working"], "y": "видны последствия процесса", "ru": "Ты выглядишь уставшим. Ты работал всю ночь?"}, {"k": "t", "ru": "Я учу английский два года.", "a": ["I've been learning English for two years.", "I've been studying English for two years.", "I've learned English for two years."], "y": ""}, {"k": "t", "ru": "Сколько ты здесь ждёшь?", "a": ["How long have you been waiting here?", "How long have you been waiting?"], "y": ""}, {"k": "t", "ru": "Весь день идёт снег.", "a": ["It's been snowing all day.", "It has been snowing all day long."], "y": ""}]}, {"id": "pas", "g": "past", "asp": "simple", "name": "Past Simple", "ru": "было и закончилось", "lv": "A1", "f": 5, "pct": "≈20% глагольных форм", "idea": "Действие **произошло и закончилось** в прошлом. Обычно ясно когда: вчера, в 2010-м, час назад, тогда.", "form": [["+", "правильные: глагол + **-ed** — I **worked**; неправильные — 2-я форма: I **went**, she **saw**. Для всех лиц одинаково"], ["−", "I / she / they **didn't work** · **didn't go** — после didn't начальная форма"], ["?", "**Did** you **work**? · **Did** she **go**? — тоже начальная форма"]], "notes": ["Краткие ответы: Yes, I **did**. / No, I **didn't**.", "Вопрос со словом: **Where did** you **go**? **What did** she **say**? Вопрос к подлежащему — без did: **Who called**? **What happened**?", "be: I / he / she / it **was**, you / we / they **were**; **wasn't / weren't**; вопрос без did: **Were** you at home?", "could — прошедшее от can: I **could** swim when I was five. I **couldn't** sleep."], "uses": [{"h": "Закончилось в прошлом, известно когда", "p": "", "ex": [["I **saw** Tom yesterday.", "Я видел Тома вчера."], ["We **moved** to Moscow in 2015.", "Мы переехали в Москву в 2015 году."]]}, {"h": "Цепочка событий, рассказ", "p": "Одно за другим — это главное время для историй.", "ex": [["He **came** home, **had** dinner and **went** to bed.", "Он пришёл домой, поужинал и лёг спать."]]}, {"h": "Привычки и состояния в прошлом", "p": "Что было раньше, а теперь закончилось.", "ex": [["When I was a child, I **played** football every day.", "В детстве я каждый день играл в футбол."], ["She **lived** in Paris for five years.", "Она прожила в Париже пять лет (больше там не живёт)."]]}, {"h": "Вопрос «когда?»", "p": "", "ex": [["When **did** you **buy** this car?", "Когда ты купил эту машину?"]]}, {"h": "Вежливость", "p": "Прошедшее время смягчает просьбу.", "ex": [["I **wanted** to ask you something.", "Я хотел кое-что у тебя спросить."], ["**Did** you **want** a coffee?", "Вы хотели кофе?"]]}], "marks": ["yesterday", "last night", "last week", "two days ago", "in 2010", "on Monday", "when I was…", "then", "after that"], "order": "ago — после отрезка времени: three days **ago**, a long time **ago**. last — без the: **last** week (на прошлой неделе).", "spell": {"title": "Как пишется и читается -ed", "rules": ["обычно **+ed**: work → work**ed**, play → play**ed**", "на -e — только **+d**: like → like**d**, live → live**d**", "согласная + y → **ied**: study → stud**ied**, try → tr**ied**; гласная + y — +ed: play → play**ed**, stay → stay**ed**", "короткий «согласная–гласная–согласная» с ударением на конце — удвоение: stop → sto**pp**ed, plan → pla**nn**ed, prefer → prefe**rr**ed; но open → open**ed**, visit → visit**ed**", "travel → trave**ll**ed (брит.) / traveled (амер.)", "читается: после t и d — [ид]: want**ed**, need**ed**; после глухих k, p, s, sh, ch, f — [т]: work**ed**, stop**ped**; в остальных — [д]: play**ed**, live**d**"]}, "nuances": [{"h": "Неправильные глаголы", "p": "Около 150 глаголов образуют прошедшее по-своему: go → **went**, see → **saw**, buy → **bought**, take → **took**. Это как раз самые частые глаголы — их стоит выучить в первую очередь. Таблица — в разделе «Неправильные глаголы»."}, {"h": "did забирает прошедшее время", "p": "В вопросе и отрицании прошедшее показывает did, а глагол остаётся в начальной форме: I **went** → I **didn't go** (не didn't went) → **Did** you **go**?"}, {"h": "Past Simple или Present Perfect", "p": "Есть «когда» (yesterday, ago, in 2015) или период закончился — Past Simple. Нет времени, важен результат сейчас — Present Perfect. I **lost** my keys yesterday. / I've **lost** my keys (их до сих пор нет)."}, {"h": "used to — «раньше, а теперь нет»", "p": "I **used to** smoke. — Раньше я курил (теперь нет). **Did** you **use to** play football? I **didn't use to** like fish. В рассказе о повторяющемся можно и would: Every summer we **would** go to the sea."}, {"h": "Прошедшее после if и wish — это «если бы»", "p": "If I **knew** her number, I'd call her. — Если бы я знал её номер (но не знаю). I wish I **had** a car. — Жаль, что у меня нет машины. В «если бы» можно were для всех лиц: If I **were** you… — На твоём месте…"}], "mistakes": [{"w": "I didn't went there.", "r": "I didn't **go** there.", "y": "после didn't — начальная форма"}, {"w": "Did you saw him?", "r": "Did you **see** him?", "y": "после did — начальная форма"}, {"w": "I have seen him two days ago.", "r": "I **saw** him two days ago.", "y": "ago — Past Simple"}, {"w": "Where you went yesterday?", "r": "Where **did you go** yesterday?", "y": "в вопросе нужен did"}, {"w": "I was go to the cinema.", "r": "I **went** to the cinema.", "y": "was не нужен с обычным глаголом"}, {"w": "Who did call you?", "r": "Who **called** you?", "y": "вопрос к подлежащему — без did"}, {"w": "I buyed a new phone.", "r": "I **bought** a new phone.", "y": "buy — неправильный глагол"}], "compare": [["pp", "Present Perfect — без точного времени, важен результат сейчас"], ["pac", "Past Continuous — процесс в момент прошлого"], ["pap", "Past Perfect — раньше другого события в прошлом"]], "pr": [{"k": "g", "s": "We ___ (visit) my grandmother last weekend.", "a": ["visited"], "y": "last weekend — Past Simple, правильный глагол", "ru": "В прошлые выходные мы навещали бабушку."}, {"k": "g", "s": "She ___ (buy) a new dress yesterday.", "a": ["bought"], "y": "buy — bought", "ru": "Вчера она купила новое платье."}, {"k": "g", "s": "I ___ (not / see) him at the party.", "a": ["didn't see"], "y": "отрицание: didn't + начальная форма", "ru": "Я не видел его на вечеринке."}, {"k": "g", "s": "___ (you / call) your mum yesterday?", "a": ["Did you call"], "y": "вопрос: did + начальная форма", "ru": "Ты звонил вчера маме?"}, {"k": "g", "s": "He ___ (stop) the car.", "a": ["stopped"], "y": "stop → stopped (удвоение)", "ru": "Он остановил машину."}, {"k": "g", "s": "They ___ (study) all night before the exam.", "a": ["studied"], "y": "согласная + y → ied", "ru": "Перед экзаменом они занимались всю ночь."}, {"k": "g", "s": "I ___ (be) very tired last night.", "a": ["was"], "y": "I → was", "ru": "Вчера вечером я очень устал."}, {"k": "g", "s": "Where ___ (they / go) last summer?", "a": ["did they go"], "y": "вопрос со словом: where + did", "ru": "Куда они ездили прошлым летом?"}, {"k": "c", "s": "I ___ to London in 2019.", "o": ["went", "have gone", "go"], "y": "in 2019 — точное время", "ru": "Я ездил в Лондон в 2019 году."}, {"k": "c", "s": "She didn't ___ the answer.", "o": ["know", "knew", "knows"], "y": "после didn't — начальная форма", "ru": "Она не знала ответа."}, {"k": "c", "s": "Who ___ the window?", "o": ["broke", "did break", "did broke"], "y": "вопрос к подлежащему — без did", "ru": "Кто разбил окно?"}, {"k": "c", "s": "We ___ at home yesterday evening.", "o": ["were", "was", "did"], "y": "we → were", "ru": "Вчера вечером мы были дома."}, {"k": "c", "s": "I ___ live in a village, but now I live in a city.", "o": ["used to", "use to", "was used to"], "y": "раньше, а теперь нет — used to", "ru": "Раньше я жил в деревне, а теперь живу в городе."}, {"k": "t", "ru": "Вчера я ходил в кино.", "a": ["I went to the cinema yesterday.", "Yesterday I went to the cinema.", "I went to the movies yesterday.", "Yesterday I went to the movies."], "y": ""}, {"k": "t", "ru": "Что ты сказал?", "a": ["What did you say?"], "y": ""}, {"k": "t", "ru": "Она не пришла вчера на работу.", "a": ["She didn't come to work yesterday.", "Yesterday she didn't come to work.", "She didn't go to work yesterday.", "Yesterday she didn't go to work."], "y": ""}, {"k": "t", "ru": "Когда ты купил эту машину?", "a": ["When did you buy this car?"], "y": ""}]}, {"id": "pac", "g": "past", "asp": "cont", "name": "Past Continuous", "ru": "процесс в момент прошлого", "lv": "A2", "f": 3, "pct": "", "idea": "Действие было **в процессе** в какой-то момент прошлого: «в 8 вечера я ужинал», «когда ты позвонил, я спал».", "form": [["+", "I / he / she / it **was working** · you / we / they **were working**"], ["−", "I **wasn't working** · they **weren't working**"], ["?", "**Was** she **working**? · **Were** you **sleeping**?"]], "notes": ["Краткие ответы: Yes, I **was**. / No, they **weren't**.", "Вопрос со словом: **What were** you **doing** at 8 o'clock? — Что ты делал в 8 часов?"], "uses": [{"h": "В процессе в определённый момент прошлого", "p": "", "ex": [["At 9 pm yesterday I **was watching** a film.", "Вчера в 9 вечера я смотрел фильм."], ["This time last year we **were living** in Spain.", "Год назад в это время мы жили в Испании."]]}, {"h": "Длинное действие, которое прервали", "p": "Длинное — Past Continuous, короткое (прервало) — Past Simple. Часто с when.", "ex": [["I **was having** a shower when the phone **rang**.", "Я был в душе, когда зазвонил телефон."], ["While we **were walking**, it **started** to rain.", "Пока мы гуляли, начался дождь."]]}, {"h": "Два процесса одновременно", "p": "Обычно с while.", "ex": [["While I **was cooking**, my husband **was cleaning**.", "Пока я готовила, муж убирался."]]}, {"h": "Фон, обстановка в рассказе", "p": "Начало истории: что происходило вокруг.", "ex": [["The sun **was shining** and the birds **were singing**.", "Светило солнце, пели птицы."]]}, {"h": "Планы, которые были (и могли не сбыться)", "p": "", "ex": [["I **was going** to call you, but I forgot.", "Я собирался тебе позвонить, но забыл."]]}], "marks": ["at 5 o'clock yesterday", "at that moment", "all evening", "while", "when", "this time last week"], "order": "while обычно с процессом: **while** I was sleeping. when — с коротким событием: **when** the phone rang.", "spell": {"title": "Как пишется -ing", "rules": ["обычно **+ing**: work → work**ing**, read → read**ing**", "немая -e уходит: make → mak**ing**, write → writ**ing**; но see → see**ing**, be → be**ing**", "-ie → **ying**: lie → l**ying**, die → d**ying**, tie → t**ying**", "короткий глагол «согласная–гласная–согласная» с ударением на конце — последняя согласная удваивается: run → ru**nn**ing, sit → si**tt**ing, swim → swi**mm**ing, begin → begi**nn**ing; но open → open**ing** (ударение не на конце)", "w, x, y не удваиваются: fix → fix**ing**, play → play**ing**, show → show**ing**", "в британском -l удваивается: travel → trave**ll**ing (в американском traveling)"]}, "nuances": [{"h": "when или while", "p": "while + процесс (Continuous): **While** I was sleeping… when + короткое событие (Simple): …**when** the phone rang. Но when можно и с процессом: When I was walking home, I met Tom."}, {"h": "Past Simple или Continuous — смысл меняется", "p": "When she came, I **cooked** dinner — сначала она пришла, потом я стал готовить. When she came, I **was cooking** dinner — я уже готовил, когда она пришла."}, {"h": "Цепочка — Simple, фон — Continuous", "p": "I **got** up, **had** breakfast and **left** — события одно за другим. I **was having** breakfast when he called — процесс и событие."}, {"h": "Глаголы состояния — в Simple", "p": "I **knew** the answer (не was knowing). She **wanted** to leave."}, {"h": "Очень вежливая просьба", "p": "I **was wondering** if you could help me. — Не могли бы вы мне помочь?"}], "mistakes": [{"w": "When you called, I slept.", "r": "When you called, I **was sleeping**.", "y": "процесс, который прервали — Continuous"}, {"w": "I was knowing the answer.", "r": "I **knew** the answer.", "y": "know — без -ing"}, {"w": "While I cooked, the phone was ringing.", "r": "While I **was cooking**, the phone **rang**.", "y": "длинное — Continuous, короткое — Simple"}, {"w": "They was playing football.", "r": "They **were** playing football.", "y": "they / we / you — were"}], "compare": [["pas", "Past Simple — событие; Continuous — процесс в тот момент"], ["pc", "то же самое в настоящем: am / is / are + -ing"], ["fc", "то же самое в будущем: will be + -ing"]], "pr": [{"k": "g", "s": "At 8 o'clock yesterday I ___ (have) dinner.", "a": ["was having"], "y": "в процессе в момент прошлого", "ru": "Вчера в 8 часов я ужинал."}, {"k": "g", "s": "When I arrived, they ___ (watch) TV.", "a": ["were watching"], "y": "уже шёл процесс; they → were", "ru": "Когда я пришёл, они смотрели телевизор."}, {"k": "g", "s": "While she ___ (cook), the lights went out.", "a": ["was cooking"], "y": "while + процесс", "ru": "Пока она готовила, погас свет."}, {"k": "g", "s": "I ___ (walk) home when I saw the accident.", "a": ["was walking"], "y": "длинное действие, которое прервали", "ru": "Я шёл домой, когда увидел аварию."}, {"k": "g", "s": "What ___ (you / do) at midnight?", "a": ["were you doing"], "y": "процесс в момент прошлого", "ru": "Что ты делал в полночь?"}, {"k": "g", "s": "We ___ (not / listen) to the teacher.", "a": ["weren't listening"], "y": "we → weren't + -ing", "ru": "Мы не слушали учителя."}, {"k": "c", "s": "I was reading when the phone ___.", "o": ["rang", "was ringing", "rings"], "y": "короткое событие — Past Simple", "ru": "Я читал, когда зазвонил телефон."}, {"k": "c", "s": "While I ___ TV, I fell asleep.", "o": ["was watching", "watched", "am watching"], "y": "while + процесс", "ru": "Пока я смотрел телевизор, я уснул."}, {"k": "c", "s": "She ___ the answer, so she said it.", "o": ["knew", "was knowing", "is knowing"], "y": "know — без Continuous", "ru": "Она знала ответ и сказала его."}, {"k": "c", "s": "This time yesterday we ___ to Moscow.", "o": ["were flying", "flew", "fly"], "y": "в процессе в момент прошлого", "ru": "Вчера в это время мы летели в Москву."}, {"k": "t", "ru": "Когда ты позвонил, я спал.", "a": ["When you called, I was sleeping.", "I was sleeping when you called.", "When you called, I was asleep.", "I was asleep when you called.", "When you phoned, I was sleeping."], "y": ""}, {"k": "t", "ru": "Что ты делал вчера в шесть?", "a": ["What were you doing at six yesterday?", "What were you doing yesterday at six?", "What were you doing at six o'clock yesterday?", "What were you doing yesterday at six o'clock?"], "y": ""}, {"k": "t", "ru": "Пока мы гуляли, пошёл дождь.", "a": ["While we were walking, it started to rain.", "While we were walking, it started raining.", "It started to rain while we were walking.", "It started raining while we were walking.", "While we were walking, it began to rain.", "While we were walking, it began raining."], "y": ""}]}, {"id": "pap", "g": "past", "asp": "perf", "name": "Past Perfect", "ru": "раньше другого в прошлом", "lv": "B1", "f": 2, "pct": "", "idea": "Действие произошло **раньше другого** действия в прошлом — «прошлое в прошлом»: когда мы пришли, фильм уже начался.", "form": [["+", "**had** + 3-я форма для всех лиц: I **had finished** (I'd finished), she **had left**"], ["−", "I **hadn't seen** · they **hadn't arrived**"], ["?", "**Had** you **met** him before? · **Had** she **left**?"]], "notes": ["Краткие ответы: Yes, I **had**. / No, I **hadn't**.", "**'d** = had, если дальше 3-я форма (I'd **seen**); = would, если дальше начальная форма (I'd **go**)."], "uses": [{"h": "Раньше другого момента в прошлом", "p": "", "ex": [["When we arrived, the film **had** already **started**.", "Когда мы пришли, фильм уже начался."], ["She was sad because she **had lost** her bag.", "Она грустила, потому что потеряла сумку."]]}, {"h": "Опыт до какого-то момента в прошлом", "p": "", "ex": [["I **had never seen** the sea before I was twenty.", "До двадцати лет я ни разу не видел моря."]]}, {"h": "Пересказ чужих слов", "p": "Он сказал: «Я закончил» → Он сказал, что закончил.", "ex": [["He said he **had finished** the work.", "Он сказал, что закончил работу."]]}, {"h": "Нереальное прошлое: if, wish", "p": "Жалеем о том, что было или не было.", "ex": [["If I **had known**, I would have helped.", "Если бы я знал, я бы помог."], ["I wish I **hadn't said** that.", "Жаль, что я это сказал."]]}], "marks": ["already", "just", "never", "before", "by the time", "by 5 o'clock", "after", "when", "until"], "order": "already, just, never — между had и 3-й формой: The film **had already** started.", "spell": null, "nuances": [{"h": "Нужен второй момент в прошлом", "p": "Past Perfect не значит «очень давно». Он нужен, только если есть другой момент в прошлом, раньше которого это случилось. Если его нет — Past Simple: I **lived** in Rome in 1990."}, {"h": "when меняет смысл", "p": "When I arrived, she **left** — она ушла после моего прихода. When I arrived, she **had left** — она ушла ещё до него. С after и before порядок и так ясен, можно Past Simple: After he **left** (had left), I went to bed."}, {"h": "Пересказ: время сдвигается назад", "p": "«I've lost my key» → He said he **had lost** his key. «I saw her» → He said he **had seen** her (в разговоре часто и saw)."}, {"h": "Past Perfect Continuous", "p": "Сколько длилось до момента в прошлом: I **had been waiting** for an hour when he came. — Я прождал час, прежде чем он пришёл."}], "mistakes": [{"w": "When I came, they already left.", "r": "When I came, they **had** already **left**.", "y": "ушли раньше моего прихода"}, {"w": "I had went there before.", "r": "I had **gone** there before.", "y": "после had — 3-я форма"}, {"w": "If I knew, I would have helped.", "r": "If I **had known**, I would have helped.", "y": "нереальное прошлое — had + 3-я форма"}, {"w": "I had lived in Rome in 1990.", "r": "I **lived** in Rome in 1990.", "y": "нет второго момента — Past Simple"}], "compare": [["pas", "Past Simple — просто в прошлом; Past Perfect — раньше другого"], ["pp", "то же самое относительно «сейчас»: have + 3-я форма"], ["papc", "Past Perfect Continuous — сколько длилось до момента"]], "pr": [{"k": "g", "s": "When we got to the station, the train ___ (already / leave).", "a": ["had already left"], "y": "ушёл раньше, чем мы пришли", "ru": "Когда мы добрались до станции, поезд уже ушёл."}, {"k": "g", "s": "I didn't recognize him because he ___ (change) a lot.", "a": ["had changed"], "y": "изменился ещё до встречи", "ru": "Я не узнал его, потому что он сильно изменился."}, {"k": "g", "s": "She ___ (never / fly) before that trip.", "a": ["had never flown"], "y": "опыт до момента в прошлом; fly → flown", "ru": "До той поездки она никогда не летала."}, {"k": "g", "s": "By the time I woke up, everyone ___ (go) out.", "a": ["had gone"], "y": "by the time — раньше моего пробуждения", "ru": "Когда я проснулся, все уже ушли."}, {"k": "g", "s": "He told me he ___ (lose) his job.", "a": ["had lost"], "y": "пересказ: время сдвигается назад", "ru": "Он сказал мне, что потерял работу."}, {"k": "c", "s": "When I arrived at the party, Anna ___ home. I didn't see her.", "o": ["had gone", "went", "has gone"], "y": "ушла до моего прихода", "ru": "Когда я пришёл на вечеринку, Анна уже ушла домой. Я её не видел."}, {"k": "c", "s": "I ___ that film before, so I didn't want to see it again.", "o": ["had seen", "have seen", "was seeing"], "y": "раньше другого момента в прошлом", "ru": "Я уже смотрел этот фильм, поэтому не хотел смотреть его снова."}, {"k": "c", "s": "If you ___ me, I would have come.", "o": ["had told", "told", "have told"], "y": "нереальное прошлое", "ru": "Если бы ты мне сказал, я бы пришёл."}, {"k": "c", "s": "They were hungry because they ___ all day.", "o": ["hadn't eaten", "haven't eaten", "didn't ate"], "y": "не ели до того момента", "ru": "Они были голодны, потому что весь день не ели."}, {"k": "t", "ru": "Когда я пришёл, они уже ушли.", "a": ["When I came, they had already left.", "When I arrived, they had already left.", "They had already left when I came.", "They had already left when I arrived.", "When I got there, they had already left.", "When I came, they had already gone.", "When I arrived, they had already gone."], "y": ""}, {"k": "t", "ru": "Он сказал, что потерял ключи.", "a": ["He said he had lost his keys.", "He said that he had lost his keys.", "He said he lost his keys.", "He said that he lost his keys."], "y": ""}, {"k": "t", "ru": "Жаль, что я не пошёл с тобой.", "a": ["I wish I had gone with you.", "I wish I had come with you.", "It's a pity I didn't go with you."], "y": ""}]}, {"id": "papc", "g": "past", "asp": "pcont", "name": "Past Perfect Continuous", "ru": "сколько длилось до момента в прошлом", "lv": "B2", "f": 1, "pct": "", "idea": "**Сколько времени** длился процесс до определённого момента в прошлом: «я ждал уже час, когда он пришёл».", "form": [["+", "**had been** + -ing для всех лиц: I **had been working** (I'd been working)"], ["−", "I **hadn't been sleeping** well"], ["?", "**Had** you **been waiting** long?"]], "notes": ["Это Present Perfect Continuous, «сдвинутый» в прошлое: I've been waiting → I'd been waiting."], "uses": [{"h": "Длилось до момента в прошлом", "p": "", "ex": [["I **had been waiting** for an hour when the bus came.", "Я ждал уже час, когда пришёл автобус."], ["They **had been living** in Kyiv for ten years before they moved.", "До переезда они десять лет жили в Киеве."]]}, {"h": "Причина видимого результата в прошлом", "p": "", "ex": [["The ground was wet. It **had been raining**.", "Земля была мокрая: шёл дождь."], ["She was tired because she **had been working** all day.", "Она устала, потому что весь день работала."]]}], "marks": ["for", "since", "how long", "all day", "before", "when", "by the time"], "order": "", "spell": {"title": "Как пишется -ing", "rules": ["обычно **+ing**: work → work**ing**, read → read**ing**", "немая -e уходит: make → mak**ing**, write → writ**ing**; но see → see**ing**, be → be**ing**", "-ie → **ying**: lie → l**ying**, die → d**ying**, tie → t**ying**", "короткий глагол «согласная–гласная–согласная» с ударением на конце — последняя согласная удваивается: run → ru**nn**ing, sit → si**tt**ing, swim → swi**mm**ing, begin → begi**nn**ing; но open → open**ing** (ударение не на конце)", "w, x, y не удваиваются: fix → fix**ing**, play → play**ing**, show → show**ing**", "в британском -l удваивается: travel → trave**ll**ing (в американском traveling)"]}, "nuances": [{"h": "Сейчас → в прошлом", "p": "Сейчас: I've **been waiting** for an hour. Рассказ о прошлом: I'd **been waiting** for an hour when he finally came."}, {"h": "Количество — Past Perfect", "p": "She **had written** three letters — сколько штук. She **had been writing** letters all morning — сколько времени."}, {"h": "Глаголы состояния — без Continuous", "p": "I **had known** him for years (не had been knowing)."}], "mistakes": [{"w": "I waited for an hour when he came.", "r": "I **had been waiting** for an hour when he came.", "y": "длилось до момента в прошлом"}, {"w": "She had been knowing him for years.", "r": "She **had known** him for years.", "y": "know — без Continuous"}], "compare": [["ppc", "то же самое относительно «сейчас»"], ["pap", "Past Perfect — результат и количество"], ["pac", "Past Continuous — процесс в момент, без «сколько уже»"]], "pr": [{"k": "g", "s": "We ___ (walk) for three hours before we found a café.", "a": ["had been walking"], "y": "длилось до момента в прошлом", "ru": "Мы шли уже три часа, прежде чем нашли кафе."}, {"k": "g", "s": "His eyes were red. He ___ (cry).", "a": ["had been crying"], "y": "причина видимого результата", "ru": "У него были красные глаза. Он плакал."}, {"k": "g", "s": "How long ___ (you / wait) before the doctor came?", "a": ["had you been waiting"], "y": "how long до момента в прошлом", "ru": "Сколько ты прождал, прежде чем пришёл врач?"}, {"k": "g", "s": "I ___ (not / sleep) well, so I felt terrible.", "a": ["hadn't been sleeping"], "y": "отрицание: hadn't been + -ing", "ru": "Я плохо спал, поэтому чувствовал себя ужасно."}, {"k": "c", "s": "She was out of breath because she ___.", "o": ["had been running", "has been running", "had been run"], "y": "причина в прошлом — had been + -ing", "ru": "Она запыхалась, потому что бежала."}, {"k": "c", "s": "They ___ each other for years before they got married.", "o": ["had known", "had been knowing", "have known"], "y": "know — без Continuous", "ru": "Они много лет знали друг друга, прежде чем пожениться."}, {"k": "c", "s": "By the time he arrived, I ___ for two hours.", "o": ["had been waiting", "have been waiting", "am waiting"], "y": "длительность до момента в прошлом", "ru": "К тому времени, как он пришёл, я ждал уже два часа."}, {"k": "t", "ru": "Я ждал уже полчаса, когда она позвонила.", "a": ["I had been waiting for half an hour when she called.", "I had been waiting for thirty minutes when she called.", "I had been waiting half an hour when she called.", "I had been waiting for half an hour when she phoned."], "y": ""}, {"k": "t", "ru": "Земля была мокрой: шёл дождь.", "a": ["The ground was wet: it had been raining.", "The ground was wet because it had been raining."], "y": ""}]}, {"id": "fs", "g": "future", "asp": "simple", "name": "Future Simple (will)", "ru": "решение сейчас, прогноз, обещание", "lv": "A2", "f": 4, "pct": "≈8% вместе с going to", "idea": "Будущее, которое мы **предполагаем, обещаем или решаем прямо сейчас**. will + начальная форма глагола.", "form": [["+", "**will** + начальная форма для всех лиц: I **will help** (I'll help), she **will come** (she'll)"], ["−", "**won't** (= will not): I **won't tell** anyone"], ["?", "**Will** you **help** me? · **Will** it **rain** tomorrow?"]], "notes": ["Краткие ответы: Yes, I **will**. / No, I **won't**.", "После will глагол всегда без to и без -s: she **will go** (не will goes, не will to go).", "**shall** — в вопросах-предложениях с I и we: **Shall** I open the window? — Открыть окно? **Shall** we go? — Пойдём?"], "uses": [{"h": "Решение прямо сейчас", "p": "Решаешь в момент разговора.", "ex": [["— It's cold. — I'll **close** the window.", "— Холодно. — Сейчас закрою окно."], ["I'll **have** the soup, please.", "Мне, пожалуйста, суп."]]}, {"h": "Прогноз, мнение о будущем", "p": "Часто с I think, I'm sure, probably.", "ex": [["I think it **will rain** tomorrow.", "Думаю, завтра будет дождь."], ["You'll **love** this film.", "Тебе понравится этот фильм."]]}, {"h": "Обещание, предложение помощи, угроза", "p": "", "ex": [["I **won't tell** anyone, I promise.", "Я никому не скажу, обещаю."], ["I'll **help** you with the bags.", "Я помогу тебе с сумками."]]}, {"h": "Факты о будущем", "p": "", "ex": [["I'll **be** 30 next year.", "В следующем году мне будет 30."], ["The shop **will be** closed on Monday.", "В понедельник магазин будет закрыт."]]}, {"h": "Просьба", "p": "", "ex": [["**Will** you **open** the door, please?", "Откроешь дверь, пожалуйста?"]]}, {"h": "Условие: if + Present Simple, will", "p": "Реальное условие в будущем.", "ex": [["If you **study**, you **will pass**.", "Если будешь заниматься, сдашь."]]}], "marks": ["tomorrow", "next week", "next year", "soon", "in two days", "tonight", "I think", "probably", "I'm sure", "I hope"], "order": "probably и definitely — после will, но перед won't: He'll **probably** come. He **probably** won't come.", "spell": null, "nuances": [{"h": "После when, if, before, until — не will", "p": "I'll call you when I **arrive** (не when I will arrive). If it **rains**, we'll stay home. Это одна из самых частых ошибок."}, {"h": "will или going to", "p": "will — решил прямо сейчас или просто думаешь, что так будет. going to — решение принято заранее или есть видимые признаки: I'm **going to** buy a car (уже решил). Look at the clouds — it's **going to** rain."}, {"h": "will или Present Continuous", "p": "Договорились на конкретное время — Continuous: I'm **meeting** him at 5. «I will meet him at 5» звучит как решение, принятое прямо сейчас."}, {"h": "won't — «не хочет, не получается»", "p": "The car **won't start**. — Машина не заводится. He **won't listen** to me. — Он не хочет меня слушать."}, {"h": "«Думаю, не…»", "p": "По-английски отрицание обычно ставят в think: I **don't think** he'll come. — Думаю, он не придёт. I think he won't come — тоже правильно, но звучит реже."}], "mistakes": [{"w": "I will to call you.", "r": "I will **call** you.", "y": "после will — без to"}, {"w": "She will comes.", "r": "She will **come**.", "y": "после will — без -s"}, {"w": "When I will arrive, I'll call you.", "r": "When I **arrive**, I'll call you.", "y": "после when — Present Simple"}, {"w": "If it will rain, we stay home.", "r": "If it **rains**, we **will** stay home.", "y": "will — в другой части, не после if"}], "compare": [["gt", "going to — решение принято заранее"], ["pc", "Present Continuous — договорённость на время"], ["ps", "после when / if — Present Simple"]], "pr": [{"k": "g", "s": "I'm sure you ___ (like) this place.", "a": ["will like"], "y": "прогноз: I'm sure + will", "ru": "Уверен, тебе понравится это место."}, {"k": "g", "s": "— I'm thirsty. — I ___ (get) you some water.", "a": ["will get"], "y": "решение прямо сейчас", "ru": "— Я хочу пить. — Сейчас принесу тебе воды."}, {"k": "g", "s": "Don't worry, I ___ (not / tell) anyone.", "a": ["won't tell"], "y": "обещание: won't + глагол", "ru": "Не волнуйся, я никому не скажу."}, {"k": "g", "s": "If you hurry, you ___ (catch) the bus.", "a": ["will catch"], "y": "if + Present, will — в другой части", "ru": "Если поторопишься, успеешь на автобус."}, {"k": "g", "s": "Call me when you ___ (get) there.", "a": ["get"], "y": "после when — Present Simple", "ru": "Позвони мне, когда доберёшься."}, {"k": "g", "s": "___ (you / help) me with this box?", "a": ["Will you help"], "y": "просьба: Will you…?", "ru": "Поможешь мне с этой коробкой?"}, {"k": "c", "s": "I'll phone you as soon as I ___ home.", "o": ["get", "will get", "got"], "y": "после as soon as — Present Simple", "ru": "Я позвоню тебе, как только приду домой."}, {"k": "c", "s": "— The phone is ringing. — OK, I ___ it.", "o": ["will answer", "am going to answer", "answer"], "y": "решение в момент речи — will", "ru": "— Телефон звонит. — Хорошо, я отвечу."}, {"k": "c", "s": "___ I open the window?", "o": ["Shall", "Will", "Do"], "y": "предложение с I — shall", "ru": "Открыть окно?"}, {"k": "c", "s": "She ___ 18 next month.", "o": ["will be", "will", "is going"], "y": "факт о будущем: will be", "ru": "В следующем месяце ей будет 18."}, {"k": "t", "ru": "Я позвоню тебе завтра.", "a": ["I'll call you tomorrow.", "I'll phone you tomorrow.", "Tomorrow I'll call you.", "Tomorrow I'll phone you."], "y": ""}, {"k": "t", "ru": "Думаю, он не придёт.", "a": ["I don't think he'll come.", "I think he won't come.", "I don't think he's coming."], "y": ""}, {"k": "t", "ru": "Если будет дождь, мы останемся дома.", "a": ["If it rains, we'll stay at home.", "If it rains, we'll stay home.", "We'll stay at home if it rains.", "We'll stay home if it rains.", "If it rains, we'll stay inside."], "y": ""}]}, {"id": "gt", "g": "future", "asp": "going", "name": "be going to", "ru": "собираюсь, планы", "lv": "A2", "f": 4, "pct": "≈8% вместе с will", "idea": "**Планы и намерения**, которые уже есть («собираюсь»), и прогноз по тому, что **видно сейчас** («сейчас упадёт»).", "form": [["+", "**am / is / are going to** + начальная форма: I'm **going to buy** · she's **going to move** · they're **going to stay**"], ["−", "I'm **not going to** · she **isn't going to** · we **aren't going to**"], ["?", "**Are** you **going to** call him? · **Is** it **going to** rain?"]], "notes": ["Краткие ответы: Yes, I **am**. / No, she **isn't**.", "В быстрой речи going to звучит как **gonna**: I'm gonna call him. Писать так — только в переписке с друзьями.", "В прошлом — «собирался»: I **was going to** call you, but I forgot."], "uses": [{"h": "Решение уже принято, намерение", "p": "Решил до разговора.", "ex": [["I'm **going to learn** Spanish next year.", "В следующем году я собираюсь учить испанский."], ["We're **going to paint** the kitchen.", "Мы собираемся покрасить кухню."]]}, {"h": "Прогноз по признакам: «вот-вот»", "p": "Видишь, что сейчас произойдёт.", "ex": [["Look at those clouds! It's **going to rain**.", "Посмотри на тучи! Сейчас пойдёт дождь."], ["Be careful! You're **going to fall**!", "Осторожно, упадёшь!"]]}, {"h": "«Собирался» — в прошлом", "p": "Был план, но не сбылся.", "ex": [["I **was going to** call you, but I forgot.", "Я собирался тебе позвонить, но забыл."]]}], "marks": ["tomorrow", "next week", "this summer", "soon", "one day", "Look!"], "order": "", "spell": null, "nuances": [{"h": "going to или will", "p": "Решил до разговора — going to: I've bought paint. I'm **going to** paint the room. Решаешь в момент речи — will: — The room looks old. — OK, I'll **paint** it."}, {"h": "going to или Present Continuous", "p": "Для планов почти взаимозаменяемы. Continuous — когда уже всё договорено (билеты, встреча): I'm **flying** to Rome on Friday. going to — шире: намерение может быть и без договорённости."}, {"h": "going to go → просто going", "p": "I'm **going to go** to the gym = I'm **going** to the gym. Второе звучит естественнее."}, {"h": "Не путай с «идти куда-то»", "p": "I'm **going to** the shop — я иду в магазин (to + место). I'm **going to** shop — я собираюсь сходить за покупками (to + глагол)."}], "mistakes": [{"w": "I going to buy a car.", "r": "I'm **going to** buy a car.", "y": "нужен am / is / are"}, {"w": "She is going to buys it.", "r": "She is going to **buy** it.", "y": "после to — начальная форма"}, {"w": "Are you going call him?", "r": "Are you going **to** call him?", "y": "не теряй to"}, {"w": "Look! The glass will fall!", "r": "Look! The glass **is going to** fall!", "y": "видно по признакам — going to"}], "compare": [["fs", "will — решение прямо сейчас или просто прогноз"], ["pc", "Present Continuous — договорённость на конкретное время"]], "pr": [{"k": "g", "s": "We ___ (visit) my aunt this weekend. We decided yesterday.", "a": ["are going to visit"], "y": "решение принято заранее", "ru": "В эти выходные мы собираемся навестить тётю. Решили вчера."}, {"k": "g", "s": "Look at the sky! It ___ (snow).", "a": ["is going to snow"], "y": "прогноз по признакам", "ru": "Посмотри на небо! Сейчас пойдёт снег."}, {"k": "g", "s": "I ___ (not / eat) sweets anymore.", "a": ["am not going to eat"], "y": "намерение: am not going to", "ru": "Я больше не собираюсь есть сладкое."}, {"k": "g", "s": "What ___ (you / do) after the course?", "a": ["are you going to do"], "y": "вопрос о планах", "ru": "Что ты собираешься делать после курса?"}, {"k": "g", "s": "She ___ (have) a baby in May.", "a": ["is going to have"], "y": "видно, что будет", "ru": "В мае у неё будет ребёнок."}, {"k": "c", "s": "— Why are you buying flour? — I ___ a cake.", "o": ["am going to bake", "will bake", "bake"], "y": "решение принято заранее — going to", "ru": "— Зачем ты покупаешь муку? — Собираюсь испечь торт."}, {"k": "c", "s": "— We don't have any milk. — Really? I ___ some.", "o": ["will buy", "am going to buy", "buy"], "y": "решение в момент речи — will", "ru": "— У нас нет молока. — Правда? Я куплю."}, {"k": "c", "s": "Watch out! You ___ the cup!", "o": ["are going to drop", "will drop", "drop"], "y": "видно, что вот-вот случится", "ru": "Осторожно! Ты сейчас уронишь чашку!"}, {"k": "c", "s": "I ___ to call you, but my phone died.", "o": ["was going", "am going", "will"], "y": "собирался в прошлом", "ru": "Я собирался тебе позвонить, но телефон сел."}, {"k": "t", "ru": "Я собираюсь купить новый телефон.", "a": ["I'm going to buy a new phone."], "y": ""}, {"k": "t", "ru": "Что ты собираешься делать завтра?", "a": ["What are you going to do tomorrow?"], "y": ""}, {"k": "t", "ru": "Сейчас пойдёт дождь.", "a": ["It's going to rain.", "It's going to rain now.", "It's going to rain soon.", "It's about to rain."], "y": ""}]}, {"id": "fc", "g": "future", "asp": "cont", "name": "Future Continuous", "ru": "процесс в момент будущего", "lv": "B1", "f": 1, "pct": "", "idea": "Действие будет **в процессе** в определённый момент будущего: «завтра в 10 я буду лететь в самолёте».", "form": [["+", "**will be** + -ing для всех лиц: I **will be working** (I'll be working)"], ["−", "I **won't be working**"], ["?", "**Will** you **be using** the car tonight?"]], "notes": ["Краткие ответы: Yes, I **will**. / No, I **won't**."], "uses": [{"h": "В процессе в момент будущего", "p": "", "ex": [["This time tomorrow I'll **be lying** on the beach.", "Завтра в это время я буду лежать на пляже."], ["At 8 tonight we'll **be having** dinner.", "Сегодня в 8 мы будем ужинать."]]}, {"h": "Само собой, по плану", "p": "То, что и так произойдёт.", "ex": [["I'll **be seeing** Anna tomorrow, so I can give her the book.", "Я завтра всё равно увижусь с Анной — могу передать ей книгу."]]}, {"h": "Вежливый вопрос о планах", "p": "Спрашиваешь мягко, не давя.", "ex": [["**Will** you **be using** the car tonight?", "Ты будешь брать машину вечером?"]]}], "marks": ["this time tomorrow", "at 5 o'clock tomorrow", "tonight at 9", "all day tomorrow", "when you arrive"], "order": "", "spell": {"title": "Как пишется -ing", "rules": ["обычно **+ing**: work → work**ing**, read → read**ing**", "немая -e уходит: make → mak**ing**, write → writ**ing**; но see → see**ing**, be → be**ing**", "-ie → **ying**: lie → l**ying**, die → d**ying**, tie → t**ying**", "короткий глагол «согласная–гласная–согласная» с ударением на конце — последняя согласная удваивается: run → ru**nn**ing, sit → si**tt**ing, swim → swi**mm**ing, begin → begi**nn**ing; но open → open**ing** (ударение не на конце)", "w, x, y не удваиваются: fix → fix**ing**, play → play**ing**, show → show**ing**", "в британском -l удваивается: travel → trave**ll**ing (в американском traveling)"]}, "nuances": [{"h": "will или will be -ing", "p": "At 7 I'll **have** dinner — в 7 начну ужинать. At 7 I'll **be having** dinner — в 7 я уже буду ужинать (в процессе)."}, {"h": "Вежливость", "p": "Will you **come**? — может звучать как просьба или приглашение. **Will** you **be coming**? — просто спрашиваешь о планах, мягче."}, {"h": "Глаголы состояния — без Continuous", "p": "I'll **know** the results tomorrow (не will be knowing)."}], "mistakes": [{"w": "This time tomorrow I will fly to Rome.", "r": "This time tomorrow I will **be flying** to Rome.", "y": "в процессе в момент будущего"}, {"w": "I will being working.", "r": "I will **be** working.", "y": "после will — be"}], "compare": [["fs", "will — просто факт; will be -ing — процесс в момент"], ["pac", "то же самое в прошлом: was / were + -ing"]], "pr": [{"k": "g", "s": "Don't call me at 9 — I ___ (drive) home.", "a": ["will be driving"], "y": "в процессе в момент будущего", "ru": "Не звони мне в 9 — я буду ехать домой."}, {"k": "g", "s": "This time next week we ___ (lie) on the beach.", "a": ["will be lying"], "y": "lie → lying", "ru": "Через неделю в это время мы будем лежать на пляже."}, {"k": "g", "s": "___ (you / use) your laptop this evening?", "a": ["Will you be using"], "y": "вежливый вопрос о планах", "ru": "Ты будешь пользоваться ноутбуком вечером?"}, {"k": "g", "s": "I ___ (not / work) tomorrow, so we can meet.", "a": ["won't be working"], "y": "won't be + -ing", "ru": "Завтра я не буду работать, так что можем встретиться."}, {"k": "c", "s": "At 10 tomorrow I ___ an exam, so I can't answer the phone.", "o": ["will be taking", "will take", "take"], "y": "в процессе в 10 часов", "ru": "Завтра в 10 я буду сдавать экзамен, поэтому не смогу ответить."}, {"k": "c", "s": "I'll ___ the results tomorrow.", "o": ["know", "be knowing", "knowing"], "y": "know — без Continuous", "ru": "Завтра я узнаю результаты."}, {"k": "t", "ru": "Завтра в это время я буду лететь в Москву.", "a": ["This time tomorrow I'll be flying to Moscow.", "I'll be flying to Moscow this time tomorrow.", "Tomorrow at this time I'll be flying to Moscow.", "At this time tomorrow I'll be flying to Moscow."], "y": ""}, {"k": "t", "ru": "Ты будешь пользоваться машиной вечером?", "a": ["Will you be using the car this evening?", "Will you be using the car tonight?", "Are you going to use the car this evening?", "Are you going to use the car tonight?"], "y": ""}]}, {"id": "fp", "g": "future", "asp": "perf", "name": "Future Perfect", "ru": "будет сделано к моменту", "lv": "B2", "f": 1, "pct": "", "idea": "Действие будет **завершено к определённому моменту** в будущем: «к пятнице я закончу».", "form": [["+", "**will have** + 3-я форма: I **will have finished** (I'll have finished)"], ["−", "I **won't have finished**"], ["?", "**Will** you **have finished** by Friday?"]], "notes": ["Ключевое слово — **by** («к, не позже»): by Monday, by 5 pm, by the end of the month."], "uses": [{"h": "Закончится к моменту в будущем", "p": "", "ex": [["I'll **have finished** the report by Friday.", "Я закончу отчёт к пятнице."], ["By the time you get home, I'll **have cooked** dinner.", "К твоему приходу я уже приготовлю ужин."]]}, {"h": "Подсчёт к моменту в будущем", "p": "", "ex": [["Next month I'll **have worked** here for ten years.", "В следующем месяце будет десять лет, как я здесь работаю."]]}, {"h": "Предположение о том, что уже случилось", "p": "", "ex": [["Don't call now — he'll **have gone** to bed.", "Не звони сейчас — он, наверное, уже лёг спать."]]}], "marks": ["by Friday", "by then", "by the time", "by the end of the year", "before", "in two years"], "order": "", "spell": null, "nuances": [{"h": "by the time + Present Simple", "p": "By the time you **arrive** (не will arrive), we'll **have eaten**."}, {"h": "Можно ли проще?", "p": "В разговоре часто говорят просто will: I'll **finish** it by Friday. Future Perfect подчёркивает, что к этому моменту всё уже будет готово."}, {"h": "Future Perfect Continuous", "p": "Сколько будет длиться процесс к моменту в будущем: By June I'll **have been working** here for 5 years. Встречается очень редко."}], "mistakes": [{"w": "By the time you will come, I'll have left.", "r": "By the time you **come**, I'll have left.", "y": "после by the time — Present Simple"}, {"w": "I will have finish it.", "r": "I will have **finished** it.", "y": "после have — 3-я форма"}], "compare": [["fs", "will — просто в будущем; will have — уже готово к моменту"], ["pap", "то же самое в прошлом: had + 3-я форма"]], "pr": [{"k": "g", "s": "By next summer I ___ (save) enough money for a car.", "a": ["will have saved"], "y": "к моменту в будущем", "ru": "К следующему лету я накоплю достаточно денег на машину."}, {"k": "g", "s": "The film ___ (start) by the time we get there.", "a": ["will have started"], "y": "к тому времени уже начнётся", "ru": "Фильм уже начнётся, когда мы доберёмся."}, {"k": "g", "s": "In June we ___ (be) married for 20 years.", "a": ["will have been"], "y": "подсчёт к моменту", "ru": "В июне будет 20 лет, как мы женаты."}, {"k": "g", "s": "I ___ (not / finish) this book by Monday.", "a": ["won't have finished"], "y": "won't have + 3-я форма", "ru": "К понедельнику я не дочитаю эту книгу."}, {"k": "c", "s": "By the time you ___, I'll have cleaned the flat.", "o": ["come", "will come", "came"], "y": "после by the time — Present Simple", "ru": "К твоему приходу я уберу квартиру."}, {"k": "c", "s": "By the end of the year she ___ three books.", "o": ["will have written", "will write", "has written"], "y": "к моменту в будущем — will have", "ru": "К концу года она напишет три книги."}, {"k": "t", "ru": "Я закончу к пятнице.", "a": ["I'll have finished by Friday.", "I'll finish by Friday.", "I'll have finished it by Friday.", "I'll finish it by Friday."], "y": ""}, {"k": "t", "ru": "К тому времени, как ты придёшь, я уже уйду.", "a": ["By the time you come, I'll have left.", "By the time you arrive, I'll have left.", "By the time you get here, I'll have left.", "By the time you come, I'll have already left.", "By the time you arrive, I'll have already left.", "I'll have left by the time you come.", "I'll have left by the time you arrive."], "y": ""}]}, {"id": "fpc", "g": "future", "asp": "pcont", "name": "Future Perfect Continuous", "ru": "сколько будет длиться к моменту", "lv": "C1", "f": 1, "pct": "", "idea": "**Сколько времени** будет длиться процесс к моменту в будущем: «в мае будет пять лет, как я здесь работаю».", "form": [["+", "**will have been** + -ing: I **will have been working**"], ["−", "I **won't have been working**"], ["?", "**Will** you **have been working** here for a year by then?"]], "notes": ["Самое редкое время английского. Узнавать полезно, активно использовать — не обязательно."], "uses": [{"h": "Длительность к моменту в будущем", "p": "", "ex": [["In May I'll **have been working** here for five years.", "В мае будет пять лет, как я тут работаю."], ["When we land, we'll **have been flying** for twelve hours.", "Когда мы приземлимся, мы проведём в полёте двенадцать часов."]]}, {"h": "Причина будущего состояния", "p": "", "ex": [["He'll be tired — he'll **have been driving** all day.", "Он будет уставшим: он целый день будет за рулём."]]}], "marks": ["for + отрезок", "by", "by the time", "in June", "next year"], "order": "", "spell": {"title": "Как пишется -ing", "rules": ["обычно **+ing**: work → work**ing**, read → read**ing**", "немая -e уходит: make → mak**ing**, write → writ**ing**; но see → see**ing**, be → be**ing**", "-ie → **ying**: lie → l**ying**, die → d**ying**, tie → t**ying**", "короткий глагол «согласная–гласная–согласная» с ударением на конце — последняя согласная удваивается: run → ru**nn**ing, sit → si**tt**ing, swim → swi**mm**ing, begin → begi**nn**ing; но open → open**ing** (ударение не на конце)", "w, x, y не удваиваются: fix → fix**ing**, play → play**ing**, show → show**ing**", "в британском -l удваивается: travel → trave**ll**ing (в американском traveling)"]}, "nuances": [{"h": "Как сказать проще", "p": "В разговоре чаще: In May it'll be five years since I started working here. — В мае будет пять лет, как я начал здесь работать."}, {"h": "Глаголы состояния — Future Perfect", "p": "By then I'll **have known** him for ten years (не have been knowing)."}], "mistakes": [{"w": "Next year I will work here for 10 years.", "r": "Next year I'**ll have been working** here for 10 years.", "y": "длительность к моменту в будущем"}], "compare": [["fp", "Future Perfect — результат к моменту"], ["ppc", "то же самое относительно «сейчас»"]], "pr": [{"k": "g", "s": "By December she ___ (teach) for thirty years.", "a": ["will have been teaching"], "y": "длительность к моменту в будущем", "ru": "В декабре будет тридцать лет, как она преподаёт."}, {"k": "g", "s": "When he finishes, he ___ (work) for 14 hours.", "a": ["will have been working"], "y": "сколько будет длиться к моменту", "ru": "Когда он закончит, он проработает 14 часов."}, {"k": "c", "s": "By next month I ___ English for a year.", "o": ["will have been learning", "will be learning", "have been learning"], "y": "длительность к моменту в будущем", "ru": "В следующем месяце будет год, как я учу английский."}, {"k": "c", "s": "In 2030 we ___ each other for twenty years.", "o": ["will have known", "will have been knowing", "will know"], "y": "know — без Continuous", "ru": "В 2030 году будет двадцать лет, как мы знаем друг друга."}, {"k": "t", "ru": "В следующем месяце будет год, как я учу английский.", "a": ["Next month I'll have been learning English for a year.", "Next month I'll have been studying English for a year.", "By next month I'll have been learning English for a year.", "Next month it'll be a year since I started learning English.", "Next month it'll be a year since I started studying English."], "y": ""}]}], "mix": [{"k": "c", "s": "I ___ in this company since 2018.", "o": ["have worked", "work", "worked"], "y": "since + до сих пор → Present Perfect", "ru": "Я работаю в этой компании с 2018 года.", "tl": "pp"}, {"k": "c", "s": "Look! The bus ___.", "o": ["is coming", "comes", "came"], "y": "прямо сейчас → Present Continuous", "ru": "Смотри! Автобус идёт.", "tl": "pc"}, {"k": "c", "s": "When the guests arrived, we ___ dinner, so we invited them to the table.", "o": ["were having", "have had", "are having"], "y": "уже шёл процесс → Past Continuous", "ru": "Когда пришли гости, мы ужинали, поэтому пригласили их к столу.", "tl": "pac"}, {"k": "c", "s": "She ___ to Paris three times, and she wants to go again.", "o": ["has been", "was", "is"], "y": "опыт без времени → Present Perfect", "ru": "Она была в Париже три раза и хочет ещё.", "tl": "pp"}, {"k": "c", "s": "As soon as I ___, I'll text you.", "o": ["land", "will land", "landed"], "y": "после as soon as — Present Simple", "ru": "Как только приземлюсь, напишу тебе.", "tl": "ps"}, {"k": "c", "s": "He ___ smoke, but he gave up last year.", "o": ["used to", "uses to", "was used"], "y": "раньше, а теперь нет → used to", "ru": "Раньше он курил, но в прошлом году бросил.", "tl": "pas"}, {"k": "c", "s": "When I got home, my sister ___ all the cake.", "o": ["had eaten", "has eaten", "eats"], "y": "раньше моего прихода → Past Perfect", "ru": "Когда я пришёл домой, сестра уже съела весь торт.", "tl": "pap"}, {"k": "c", "s": "Every morning she ___ to work by bike.", "o": ["goes", "is going", "go"], "y": "привычка → Present Simple", "ru": "Каждое утро она ездит на работу на велосипеде.", "tl": "ps"}, {"k": "c", "s": "Why ___ at me like that right now?", "o": ["are you looking", "do you look", "you look"], "y": "прямо сейчас → Present Continuous", "ru": "Почему ты сейчас так на меня смотришь?", "tl": "pc"}, {"k": "c", "s": "I ___ her for ages. How is she?", "o": ["haven't seen", "didn't see", "don't see"], "y": "до сих пор не видел → Present Perfect", "ru": "Я сто лет её не видел. Как она?", "tl": "pp"}, {"k": "c", "s": "It ___ for three hours. The streets are flooded.", "o": ["has been raining", "rains", "is raining"], "y": "сколько уже длится → Present Perfect Continuous", "ru": "Дождь идёт уже три часа. Улицы затопило.", "tl": "ppc"}, {"k": "c", "s": "By the end of the year, I ___ this course.", "o": ["will have finished", "finish", "have finished"], "y": "к моменту в будущем → Future Perfect", "ru": "К концу года я закончу этот курс.", "tl": "fp"}, {"k": "c", "s": "— Can you help me? — Sure, I ___ you in a minute.", "o": ["will help", "help", "am helping"], "y": "решение прямо сейчас → will", "ru": "— Можешь мне помочь? — Конечно, через минуту помогу.", "tl": "fs"}, {"k": "c", "s": "My grandfather ___ in 1998.", "o": ["died", "has died", "had died"], "y": "in 1998 — точное время → Past Simple", "ru": "Мой дедушка умер в 1998 году.", "tl": "pas"}, {"k": "c", "s": "I can't come on Saturday — I ___ my parents. We've already bought the tickets.", "o": ["am visiting", "visit", "visited"], "y": "договорённость → Present Continuous", "ru": "В субботу не смогу — еду к родителям. Мы уже купили билеты.", "tl": "pc"}, {"k": "c", "s": "If I ___ rich, I would travel the world.", "o": ["were", "am", "will be"], "y": "«если бы» → прошедшая форма", "ru": "Если бы я был богат, я бы путешествовал по миру.", "tl": "pas"}, {"k": "c", "s": "I ___ to the gym twice a week.", "o": ["go", "am going", "have gone"], "y": "как часто → Present Simple", "ru": "Я хожу в спортзал два раза в неделю.", "tl": "ps"}, {"k": "c", "s": "Look at those clouds! It ___.", "o": ["is going to rain", "will rain", "rains"], "y": "видно по признакам → going to", "ru": "Посмотри на эти тучи! Сейчас пойдёт дождь.", "tl": "gt"}, {"k": "c", "s": "At this time tomorrow I ___ on the beach.", "o": ["will be lying", "lie", "will lie"], "y": "в процессе в момент будущего → Future Continuous", "ru": "Завтра в это время я буду лежать на пляже.", "tl": "fc"}, {"k": "c", "s": "I ___ what to do. Can you help?", "o": ["don't know", "am not knowing", "haven't known"], "y": "know — глагол состояния → Present Simple", "ru": "Я не знаю, что делать. Поможешь?", "tl": "ps"}, {"k": "c", "s": "She ___ a letter when the lights went out.", "o": ["was writing", "wrote", "has written"], "y": "процесс, который прервали → Past Continuous", "ru": "Она писала письмо, когда погас свет.", "tl": "pac"}, {"k": "c", "s": "— Where's Tom? — He ___ to the bank. He'll be back soon.", "o": ["has gone", "has been", "went to"], "y": "ушёл и ещё не вернулся → has gone", "ru": "— Где Том? — Ушёл в банк. Скоро вернётся.", "tl": "pp"}], "irr": [["arise", "arose", "arisen", "возникать"], ["be", "was / were", "been", "быть"], ["bear", "bore", "born", "выносить; рождать"], ["beat", "beat", "beaten", "бить, побеждать"], ["become", "became", "become", "становиться"], ["begin", "began", "begun", "начинать"], ["bend", "bent", "bent", "сгибать"], ["bet", "bet", "bet", "спорить на что-то"], ["bite", "bit", "bitten", "кусать"], ["blow", "blew", "blown", "дуть"], ["break", "broke", "broken", "ломать"], ["bring", "brought", "brought", "приносить"], ["build", "built", "built", "строить"], ["burn", "burnt / burned", "burnt / burned", "гореть, жечь"], ["buy", "bought", "bought", "покупать"], ["catch", "caught", "caught", "ловить"], ["choose", "chose", "chosen", "выбирать"], ["come", "came", "come", "приходить"], ["cost", "cost", "cost", "стоить"], ["cut", "cut", "cut", "резать"], ["deal", "dealt", "dealt", "иметь дело"], ["dig", "dug", "dug", "копать"], ["do", "did", "done", "делать"], ["draw", "drew", "drawn", "рисовать"], ["dream", "dreamt / dreamed", "dreamt / dreamed", "мечтать, видеть сон"], ["drink", "drank", "drunk", "пить"], ["drive", "drove", "driven", "водить машину"], ["eat", "ate", "eaten", "есть"], ["fall", "fell", "fallen", "падать"], ["feed", "fed", "fed", "кормить"], ["feel", "felt", "felt", "чувствовать"], ["fight", "fought", "fought", "драться, бороться"], ["find", "found", "found", "находить"], ["fly", "flew", "flown", "летать"], ["forbid", "forbade", "forbidden", "запрещать"], ["forget", "forgot", "forgotten", "забывать"], ["forgive", "forgave", "forgiven", "прощать"], ["freeze", "froze", "frozen", "замерзать"], ["get", "got", "got / gotten", "получать; становиться"], ["give", "gave", "given", "давать"], ["go", "went", "gone", "идти, ехать"], ["grow", "grew", "grown", "расти, выращивать"], ["hang", "hung", "hung", "вешать, висеть"], ["have", "had", "had", "иметь"], ["hear", "heard", "heard", "слышать"], ["hide", "hid", "hidden", "прятать"], ["hit", "hit", "hit", "ударять"], ["hold", "held", "held", "держать"], ["hurt", "hurt", "hurt", "ранить; болеть"], ["keep", "kept", "kept", "хранить; продолжать"], ["know", "knew", "known", "знать"], ["lay", "laid", "laid", "класть"], ["lead", "led", "led", "вести"], ["learn", "learnt / learned", "learnt / learned", "учить, узнавать"], ["leave", "left", "left", "уходить; оставлять"], ["lend", "lent", "lent", "давать взаймы"], ["let", "let", "let", "позволять"], ["lie", "lay", "lain", "лежать"], ["light", "lit", "lit", "зажигать"], ["lose", "lost", "lost", "терять; проигрывать"], ["make", "made", "made", "делать, создавать"], ["mean", "meant", "meant", "значить; иметь в виду"], ["meet", "met", "met", "встречать"], ["pay", "paid", "paid", "платить"], ["put", "put", "put", "класть"], ["quit", "quit", "quit", "бросать (занятие)"], ["read", "read", "read", "читать (2-я и 3-я читаются [ред])"], ["ride", "rode", "ridden", "ехать (верхом, на велосипеде)"], ["ring", "rang", "rung", "звонить"], ["rise", "rose", "risen", "подниматься"], ["run", "ran", "run", "бежать"], ["say", "said", "said", "сказать"], ["see", "saw", "seen", "видеть"], ["sell", "sold", "sold", "продавать"], ["send", "sent", "sent", "отправлять"], ["set", "set", "set", "ставить, устанавливать"], ["shake", "shook", "shaken", "трясти"], ["shine", "shone", "shone", "светить"], ["shoot", "shot", "shot", "стрелять; снимать (видео)"], ["show", "showed", "shown", "показывать"], ["shut", "shut", "shut", "закрывать"], ["sing", "sang", "sung", "петь"], ["sink", "sank", "sunk", "тонуть"], ["sit", "sat", "sat", "сидеть"], ["sleep", "slept", "slept", "спать"], ["speak", "spoke", "spoken", "говорить"], ["spend", "spent", "spent", "тратить; проводить (время)"], ["stand", "stood", "stood", "стоять"], ["steal", "stole", "stolen", "красть"], ["stick", "stuck", "stuck", "приклеивать"], ["swim", "swam", "swum", "плавать"], ["take", "took", "taken", "брать"], ["teach", "taught", "taught", "учить (кого-то)"], ["tear", "tore", "torn", "рвать"], ["tell", "told", "told", "рассказывать, говорить"], ["think", "thought", "thought", "думать"], ["throw", "threw", "thrown", "бросать"], ["understand", "understood", "understood", "понимать"], ["wake", "woke", "woken", "просыпаться, будить"], ["wear", "wore", "worn", "носить (одежду)"], ["win", "won", "won", "побеждать, выигрывать"], ["write", "wrote", "written", "писать"]], "intro": {"how": [["Simple", "простой факт", "Бывает, было, будет. Вспомогательные: **do / does**, **did**, **will**.", "I **work**. I **worked**. I **will work**."], ["Continuous", "процесс в какой-то момент", "**be** + глагол с **-ing**.", "I'm **working**. I **was working**. I'll **be working**."], ["Perfect", "результат к какому-то моменту", "**have** + 3-я форма.", "I've **worked**. I **had worked**. I'll **have worked**."], ["Perfect Continuous", "процесс, который длился до момента", "**have been** + -ing.", "I've **been working**. I **had been working**."]], "aux": [["Present Simple", "do / does", "I **don't** work · She **doesn't** work", "**Do** you work? · **Does** she work?"], ["Past Simple", "did", "I **didn't** work", "**Did** you work?"], ["Continuous", "am / is / are · was / were", "I'm **not** working · They **weren't** working", "**Are** you working? · **Was** she working?"], ["Perfect", "have / has · had", "I **haven't** worked · He **hadn't** worked", "**Have** you worked? · **Had** he worked?"], ["Будущее", "will", "I **won't** work", "**Will** you work?"], ["Модальные", "can, must, should…", "I **can't** swim", "**Can** you swim?"]], "forms": "У каждого глагола три формы: **1-я** — начальная (work, go), **2-я** — для Past Simple (worked, went), **3-я** — для Perfect и пассива (worked, gone). У правильных глаголов 2-я и 3-я = глагол + **-ed**. Неправильные надо выучить — таблица в конце этой страницы."}};
+const CK = window.CORE_CK;
+const say = t => { try { window.CORE_SAY && window.CORE_SAY(plain(t)); } catch (e) {} };
+const T = {}; TD.tenses.forEach(t => { T[t.id] = t; });
+const GROUPS = [['present', 'Настоящее'], ['past', 'Прошедшее'], ['future', 'Будущее']];
+const MAIN = new Set(['ps', 'pas', 'pc', 'fs', 'gt', 'pp']);
+const FREQ = ['', 'очень редко', 'редко', 'иногда', 'часто', 'очень часто'];
+const SAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+const plural = (n, one, few, many) => n % 10 === 1 && n % 100 !== 11 ? one : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? few : many;
+const zad = n => n + ' ' + plural(n, 'задание', 'задания', 'заданий');
+const glag = n => n + ' ' + plural(n, 'глагол', 'глагола', 'глаголов');
+const dots = f => '<span class="dots" aria-hidden="true">' + [1, 2, 3, 4, 5].map(i => `<i${i <= f ? ' class="on"' : ''}></i>`).join('') + '</span>';
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+/* ---------- задания ---------- */
+const ITEMS = {};
+TD.tenses.forEach(t => t.pr.forEach((it, i) => { ITEMS[t.id + '.' + i] = Object.assign({ tid: t.id }, it); }));
+TD.mix.forEach((it, i) => { ITEMS['mix.' + i] = Object.assign({ tid: it.tl, mix: 1 }, it); });
+TD.irr.forEach((v, i) => {
+  const p = v[1].split(' / '), q = v[2].split(' / '), a = [];
+  p.forEach(x => q.forEach(y => a.push(x + ' ' + y)));
+  if (p.length > 1 || q.length > 1) a.push(p.join(' ') + ' ' + q.join(' '));
+  ITEMS['irr.' + i] = { k: 'i', tid: 'irr', v, a, ru: v[3] };
+});
+const nItems = tid => Object.keys(ITEMS).filter(id => id.startsWith(tid + '.')).length;
+const nameOf = tid => tid === 'mix' ? 'смешанная' : tid === 'irr' ? 'неправильные глаголы' : T[tid].name;
+
+/* ---------- сохранённое ---------- */
+const N = { open: false, t: null, pr: false };
+const RES = store.get('tn-res', {});       // лучший и последний результат раунда
+const IST = store.get('tn-ist', {});       // по заданиям: [верно, ошибок] с первой попытки
+const ALT = store.get('tn-alt', {});       // свои варианты, отмеченные «Я ответил правильно»
+let RN = store.get('tn-round', null);      // текущий раунд
+if (RN && !(Array.isArray(RN.items) && RN.items.every(id => ITEMS[id]) && Array.isArray(RN.q))) RN = null;
+const saveRN = () => store.set('tn-round', RN);
+const SCR = {};
+const vkey = () => N.pr ? 'pr:' + N.t : N.t ? 't:' + N.t : 'idx';
+let focusAns = false;
+
+function resTxt(tid) {
+  if (RN && RN.tid === tid && RN.q.length && RN.q.length < RN.items.length) return `идёт раунд: ${RN.items.length - RN.q.length} из ${RN.items.length}`;
+  const r = RES[tid];
+  return r ? `практика: лучший результат <b>${r.best[0]} из ${r.best[1]}</b>` : 'практика не начата';
+}
+
+/* ---------- главная страница ---------- */
+function renderMain() {
+  $('tnStrip').innerHTML = TD.tenses.map(t => `<button class="tnchip${MAIN.has(t.id) ? ' main' : ''}" data-tn="${t.id}">${esc(t.name)}${RES[t.id] ? '<span class="ok" aria-label="практика пройдена">✓</span>' : ''}</button>`).join('') +
+    `<button class="tnchip" data-tn="irr">Неправильные глаголы</button>`;
+  const done = TD.tenses.filter(t => RES[t.id]).length;
+  $('tnOpenSub').textContent = done ? `Практика пройдена: ${done} из ${TD.tenses.length}` : '13 времён, неправильные глаголы';
+}
+
+/* ---------- список времён ---------- */
+function card(t) {
+  return `<button class="tncard${MAIN.has(t.id) ? ' main' : ''}" data-go="${t.id}">
+<span class="tnc-top"><span class="tnlv">${t.lv}</span>${MAIN.has(t.id) ? '<span class="tnstar">главное</span>' : ''}</span>
+<b>${esc(t.name)}</b><span class="tnc-ru">${esc(t.ru)}</span>
+<span class="tnfq">${dots(t.f)}${FREQ[t.f]}</span>
+<span class="tnc-p">${resTxt(t.id)}</span></button>`;
+}
+function renderIdx() {
+  const I = TD.intro;
+  $('tnView').innerHTML = `<div class="tnin">
+<p class="tnlead">Открой время — там формулы, все случаи употребления с примерами, слова-подсказки, нюансы и типичные ошибки. В конце — практика с проверкой. Начни с шести <b class="tk">главных</b>: на них приходится подавляющее большинство глагольных форм в живой речи.</p>
+<div class="tnacts">
+<button class="start" data-go="mix"><span class="sn">Смешанная практика</span><span class="ss">${RES.mix ? `Лучший результат: ${RES.mix.best[0]} из ${RES.mix.best[1]}` : '15 заданий: какое время подходит'}</span></button>
+<button class="start" data-go="irr"><span class="sn">Неправильные глаголы</span><span class="ss">${glag(TD.irr.length)}: таблица и практика</span></button>
+</div>
+${GROUPS.map(([g, nm]) => `<section class="tngrp" aria-label="${nm}"><h3>${nm}</h3><div class="tncards">${TD.tenses.filter(t => t.g === g).map(card).join('')}</div></section>`).join('')}
+<section class="tnblock"><h3>Как устроены времена</h3>
+<p>У каждого времени две части: <b>когда</b> — Present (настоящее), Past (прошедшее), Future (будущее) — и <b>как</b>, один из четырёх видов. Зная эти детали, любое время можно собрать: Past + Continuous = was / were + -ing.</p>
+<div class="tnhow">${I.how.map(([n, w, f, e]) => `<div><b>${n}</b><em>${w}</em><p>${md(f)}</p><p lang="en">${md(e)}</p></div>`).join('')}</div></section>
+<section class="tnblock"><h3>Вопрос и отрицание в любом времени</h3>
+<p>Правило одно. Отрицание: <b class="tk">not</b> сразу после первого вспомогательного глагола. Вопрос: первый вспомогательный глагол встаёт <b class="tk">перед</b> подлежащим. Если вспомогательного нет (Present и Past Simple), появляются do / does / did.</p>
+<table class="tnaux"><thead><tr><th>Время</th><th>Вспомогательный</th><th>Отрицание</th><th>Вопрос</th></tr></thead><tbody>
+${I.aux.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td lang="en">${md(r[2])}</td><td lang="en">${md(r[3])}</td></tr>`).join('')}</tbody></table></section>
+<section class="tnblock"><h3>Три формы глагола</h3><p>${md(I.forms)}</p></section>
+</div>`;
+}
+
+/* ---------- страница времени ---------- */
+function renderTense(t) {
+  const n = nItems(t.id);
+  const sec = [['tnsForm', 'Как строится'], ['tnsUse', 'Когда'], ['tnsMarks', 'Подсказки']];
+  if (t.spell) sec.push(['tnsSpell', 'Правописание']);
+  sec.push(['tnsNu', 'Нюансы'], ['tnsErr', 'Ошибки'], ['tnsCmp', 'Не путай']);
+  const ex = e => `<li><button class="tnsay" data-say="${esc(plain(e[0]))}" aria-label="Послушать">${SAY}</button><span><span class="en" lang="en">${md(e[0])}</span><span class="ru">${md(e[1])}</span></span></li>`;
+  $('tnView').innerHTML = `<div class="tnin">
+<div class="tnhero">
+<div class="tnc-top"><span class="tnlv">${t.lv}</span>${MAIN.has(t.id) ? '<span class="tnstar">главное</span>' : ''}<span class="tnfq">${dots(t.f)}${FREQ[t.f]}${t.pct ? ' · ' + esc(t.pct) : ''}</span></div>
+<p class="tnidea">${md(t.idea)}</p>
+<button class="tnpr" data-a="pr">Практика · ${zad(n)}<span>${resTxt(t.id)}</span></button>
+</div>
+<nav class="tnjump" aria-label="Разделы">${sec.map(([id, l]) => `<button data-jump="${id}">${l}</button>`).join('')}<button class="go" data-a="pr">Практика</button></nav>
+<section class="tnsec" id="tnsForm"><h3>Как строится</h3>
+<table class="form tnform">${t.form.map(([k, v]) => `<tr><th aria-label="${k === '+' ? 'Утверждение' : k === '?' ? 'Вопрос' : 'Отрицание'}">${k}</th><td lang="en">${md(v)}</td></tr>`).join('')}</table>
+${t.notes.length ? `<ul class="tnnotes">${t.notes.map(x => `<li>${md(x)}</li>`).join('')}</ul>` : ''}</section>
+<section class="tnsec" id="tnsUse"><h3>Когда используется</h3><ol class="tnuses">${t.uses.map(u => `<li><h4>${md(u.h)}</h4>${u.p ? `<p>${md(u.p)}</p>` : ''}<ul class="tnex">${u.ex.map(ex).join('')}</ul></li>`).join('')}</ol></section>
+<section class="tnsec" id="tnsMarks"><h3>Слова-подсказки</h3><div class="tnchips">${t.marks.map(m => `<span lang="en">${esc(m)}</span>`).join('')}</div>${t.order ? `<p>${md(t.order)}</p>` : ''}</section>
+${t.spell ? `<section class="tnsec" id="tnsSpell"><h3>${esc(t.spell.title)}</h3><ul class="tnspell">${t.spell.rules.map(r => `<li>${md(r)}</li>`).join('')}</ul></section>` : ''}
+<section class="tnsec" id="tnsNu"><h3>Нюансы</h3><div class="tnnu">${t.nuances.map(x => `<div><h4>${md(x.h)}</h4><p>${md(x.p)}</p></div>`).join('')}</div></section>
+<section class="tnsec" id="tnsErr"><h3>Типичные ошибки</h3><div class="tnerr">${t.mistakes.map(m => `<div><div class="tnw" lang="en"><i aria-label="Неверно">✗</i><s>${esc(m.w)}</s></div><div class="tnr" lang="en"><i aria-label="Верно">✓</i>${md(m.r)}</div><div class="tny">${md(m.y)}</div></div>`).join('')}</div></section>
+<section class="tnsec" id="tnsCmp"><h3>Не путай</h3><div class="tncmp">${t.compare.map(([id, x]) => `<button data-go="${id}"><b>${esc(T[id].name)}</b><span>${md(x)}</span></button>`).join('')}</div></section>
+<div class="tnend"><button class="tnpr" data-a="pr">Перейти к практике · ${zad(n)}<span>${resTxt(t.id)}</span></button></div>
+</div>`;
+}
+
+/* ---------- неправильные глаголы ---------- */
+function renderIrr() {
+  $('tnView').innerHTML = `<div class="tnin">
+<p class="tnlead">Самые нужные неправильные глаголы. <b>2-я форма</b> — для Past Simple (I <b class="tk">went</b>), <b>3-я</b> — для Perfect и пассива (I've <b class="tk">gone</b>). Где два варианта (learnt / learned), правильны оба: первый чаще в британском, второй — в американском.</p>
+<button class="tnpr" data-a="pr">Практика · 15 глаголов<span>${resTxt('irr')}</span></button>
+<input id="tnQ" type="search" placeholder="Найти глагол или перевод" aria-label="Поиск по глаголам" autocomplete="off">
+<table class="tnirr"><thead><tr><th>1-я форма</th><th>2-я</th><th>3-я</th><th><span class="sr" style="position:absolute;left:-9999px">Послушать</span></th></tr></thead><tbody>
+${TD.irr.map(v => `<tr data-s="${esc((v.slice(0, 3).join(' ') + ' ' + v[3]).toLowerCase())}"><td><b lang="en">${esc(v[0])}</b><span class="ru">${esc(v[3])}</span></td><td lang="en">${esc(v[1])}</td><td lang="en">${esc(v[2])}</td><td><button class="tnsay" data-say="${esc(v.slice(0, 3).join(', ').replace(/ \/ /g, ', '))}" aria-label="Послушать ${esc(v[0])}">${SAY}</button></td></tr>`).join('')}
+</tbody></table></div>`;
+}
+
+/* ---------- практика ---------- */
+const score = id => { const x = IST[id] || [0, 0]; return x[0] - 2 * x[1]; };
+const prio = ids => ids.map(id => [id, score(id), Math.random()]).sort((a, b) => a[1] - b[1] || a[2] - b[2]).map(a => a[0]);
+function pickIds(tid) {
+  if (tid === 'mix') {
+    // Половина — задания «какое время подходит», остальное — из практик отдельных времён.
+    const a = prio(Object.keys(ITEMS).filter(id => id.startsWith('mix.'))).slice(0, 7);
+    const b = prio(Object.keys(ITEMS).filter(id => !id.startsWith('mix.') && !id.startsWith('irr.') && ITEMS[id].k !== 't')).slice(0, 15 - a.length);
+    return a.concat(b);
+  }
+  if (tid === 'irr') return prio(Object.keys(ITEMS).filter(id => id.startsWith('irr.'))).slice(0, 15);
+  return Object.keys(ITEMS).filter(id => id.startsWith(tid + '.'));
+}
+function newRound(tid, ids) {
+  ids = shuffle((ids || pickIds(tid)).slice());
+  const ord = {};
+  ids.forEach(id => { const it = ITEMS[id]; if (it.k === 'c') ord[id] = shuffle(it.o.map((_, i) => i)); });
+  RN = { tid, items: ids, q: ids.slice(), first: {}, ans: '', res: null, hint: 0, ord, fin: false };
+  saveRN();
+}
+function prepRound(tid, fresh) {
+  if (fresh || !RN || RN.tid !== tid) newRound(tid);
+}
+const gapHtml = (s, fill) => {
+  const m = s.match(/___(?: \(([^)]*)\))?/);
+  if (!m) return esc(s);
+  const mid = fill != null ? `<b class="tk">${fill}</b>` : `<span class="gap" aria-label="пропуск">&nbsp;</span>${m[1] ? ` <span class="vh">(${esc(m[1])})</span>` : ''}`;
+  return esc(s.slice(0, m.index)) + mid + esc(s.slice(m.index + m[0].length));
+};
+const fullEn = (it, ans) => it.k === 'g' || it.k === 'c' ? plain(it.s).replace(/___(?: \([^)]*\))?/, ans) : ans;
+function correctOf(it) {
+  if (it.k === 'c') return it.o[0];
+  return it.a[0];
+}
+function checkTyped(it, ans) {
+  let best = null;
+  for (const ref of it.a) {
+    const r = CK.check(ans, ref, ALT[RN.q[0]]);
+    r.ref = ref;
+    if (r.ok) return r;
+    if (!best || r.errs < best.errs) best = r;
+  }
+  return best;
+}
+function firstTry(id, ok) {
+  if (id in RN.first) return false;
+  RN.first[id] = ok;
+  const x = IST[id] || [0, 0]; x[ok ? 0 : 1]++; IST[id] = x; store.set('tn-ist', IST);
+  return true;
+}
+function prAct(a, arg) {
+  const id = RN.q[0], it = ITEMS[id];
+  if (a === 'pick' && it && it.k === 'c' && !RN.res) {
+    const ok = arg === 0;
+    RN.res = { ok, pick: arg, t: Date.now() };
+    RN.res.firstTry = firstTry(id, ok);
+    focusAns = true;
+  } else if ((a === 'check' || a === 'skip') && it && it.k !== 'c' && !RN.res) {
+    const ans = (RN.ans || '').trim();
+    if (a === 'check' && !ans) { focusAns = true; return renderPr(); }
+    RN.warn = a === 'check' && /[а-яё]/i.test(ans);
+    if (RN.warn) { focusAns = true; return renderPr(); }
+    const r = a === 'skip' ? { ok: false, skip: true, ref: it.a[0] } : checkTyped(it, ans);
+    r.ans = ans; r.t = Date.now();
+    r.firstTry = firstTry(id, r.ok);
+    RN.res = r; focusAns = true;
+  } else if (a === 'hint') {
+    RN.hint = 1; focusAns = true;
+  } else if ((a === 'next' || a === 'over') && RN.res) {
+    if (Date.now() - (RN.res.t || 0) < 300) return;
+    if (a === 'over' && !RN.res.ok && !RN.res.skip) {
+      if (RN.res.firstTry) { RN.first[id] = true; const x = IST[id]; x[1]--; x[0]++; store.set('tn-ist', IST); }
+      const al = ALT[id] || [];
+      if (RN.res.key && !al.includes(RN.res.key)) al.push(RN.res.key);
+      ALT[id] = al; store.set('tn-alt', ALT);
+      RN.res.ok = true;
+    }
+    RN.q.shift();
+    if (!RN.res.ok) RN.q.push(id);
+    RN.res = null; RN.ans = ''; RN.hint = 0; RN.warn = false; focusAns = true;
+    if (!RN.q.length && !RN.fin) {
+      RN.fin = true;
+      const ok = RN.items.filter(x => RN.first[x]).length, n = RN.items.length, old = RES[RN.tid];
+      RES[RN.tid] = { last: [ok, n], best: old && old.best[0] / old.best[1] >= ok / n ? old.best : [ok, n] };
+      store.set('tn-res', RES);
+    }
+    $('tnView').scrollTop = 0;
+  } else if (a === 'new') {
+    newRound(RN.tid); $('tnView').scrollTop = 0; focusAns = true;
+  } else if (a === 'redo') {
+    newRound(RN.tid, RN.items.filter(x => RN.first[x] === false)); $('tnView').scrollTop = 0; focusAns = true;
+  } else if (a === 'say' && it) {
+    say(it.k === 'i' ? it.v.slice(0, 3).join(', ') : fullEn(it, RN.res && RN.res.ok && RN.res.ref ? RN.res.ref : correctOf(it)));
+    return;
+  } else return;
+  saveRN(); renderPr();
+  if (RN.res) { const r = document.querySelector('#tnView .res'); if (r) r.scrollIntoView({ block: 'nearest' }); }
+}
+function renderPr() {
+  const total = RN.items.length, done = total - RN.q.length, mix = RN.tid === 'mix';
+  $('tnSub').textContent = `Раунд: ${done} из ${total}`;
+  $('tnBar').style.width = (total ? done / total * 100 : 0) + '%';
+  let h = '';
+  if (!RN.q.length) {
+    const ok = RN.items.filter(x => RN.first[x]).length, miss = RN.items.filter(x => RN.first[x] === false);
+    const line = id => {
+      const it = ITEMS[id];
+      if (it.k === 'i') return `<div class="item"><span lang="en"><b>${esc(it.v[0])}</b> — ${esc(it.v[1])} — ${esc(it.v[2])}</span><span class="ru">${esc(it.ru)}</span></div>`;
+      const en = it.k === 't' ? esc(it.a[0]) : gapHtml(it.s, esc(correctOf(it)));
+      return `<div class="item"><span lang="en">${en}</span><span class="ru">${esc(it.ru)}</span>${it.y ? `<span class="tny">${md(it.y)}</span>` : ''}</div>`;
+    };
+    h = `<div class="pcard"><div class="meta">Раунд пройден</div><div class="pru">С первого раза: ${ok} из ${total}</div>
+<div class="hint">${miss.length ? 'Где были ошибки — ниже. Эти задания чаще попадут в следующие раунды.' : 'Без единой ошибки!'}</div></div>
+${miss.length ? `<div class="tnmiss">${miss.map(line).join('')}</div>` : ''}
+<div class="cardbtns"><button data-a="new" class="know">${mix || RN.tid === 'irr' ? 'Новый раунд' : 'Ещё раз'}</button>${miss.length ? `<button data-a="redo">Повторить ошибки (${miss.length})</button>` : ''}<button data-a="back">${mix ? 'К списку времён' : RN.tid === 'irr' ? 'К таблице' : 'К правилу'}</button></div>`;
+    $('tnView').innerHTML = '<div class="tnin">' + h + '</div>';
+    if (focusAns) { focusAns = false; const b = document.querySelector('#tnView [data-a=new]'); if (b) b.focus({ preventScroll: true }); }
+    return;
+  }
+  const id = RN.q[0], it = ITEMS[id], r = RN.res, again = id in RN.first && !r;
+  const meta = it.k === 'c' ? 'Выбери правильный вариант' : it.k === 'g' ? 'Поставь глагол в нужную форму' : it.k === 't' ? 'Переведи на английский' : 'Напиши 2-ю и 3-ю форму';
+  h = `<div class="pcard"><div class="meta">${meta}${again ? ' · ещё раз' : ''}</div>`;
+  if (it.k === 'c' || it.k === 'g') h += `<div class="pru" lang="en">${gapHtml(it.s)}</div>`;
+  else if (it.k === 't') h += `<div class="pru" lang="ru">${esc(it.ru)}</div>`;
+  else h += `<div class="pru"><span lang="en">${esc(it.v[0])}</span> — ? — ?</div><div class="hint">${esc(it.ru)}</div>`;
+  if (RN.hint && !r) {
+    if (it.k === 'g') h += `<div class="hint">${esc(it.ru)}</div>`;
+    if (it.k !== 'c') h += `<div class="mask" aria-label="Первые буквы">${esc(CK.mask(it.a[0]))}</div>`;
+  }
+  h += '</div>';
+  if (it.k === 'c') {
+    const ord = (RN.ord && RN.ord[id]) || it.o.map((_, i) => i);
+    h += `<div class="opts" role="group" aria-label="Варианты">${ord.map(i => `<button class="opt${r ? (i === 0 ? ' ok' : i === r.pick ? ' bad' : '') : ''}" data-o="${i}" lang="en"${r ? ' disabled' : ''}>${esc(it.o[i])}</button>`).join('')}</div>`;
+  } else if (!r) {
+    const ta = it.k === 't';
+    h += `${RN.warn ? '<p class="small" role="alert" style="color:var(--red);margin:12px 0 0">Похоже, включена русская раскладка — переключи на английскую.</p>' : ''}
+<${ta ? 'textarea rows="2"' : 'input type="text"'} id="tnAns" placeholder="${it.k === 'i' ? 'Например: went gone' : ta ? 'Напиши перевод и нажми Enter' : 'Впиши ответ'}" aria-label="Ответ" autocomplete="off" autocorrect="off" autocapitalize="${ta ? 'sentences' : 'off'}" spellcheck="false" enterkeyhint="done" lang="en">${ta ? '</textarea>' : ''}
+<div class="cardbtns"><button data-a="check" class="know">Проверить</button>${RN.hint ? '' : '<button data-a="hint">Подсказка</button>'}<button data-a="skip">Не знаю</button></div>`;
+  }
+  if (r) {
+    const verdict = r.ok ? '✓ Верно!' : r.skip ? 'Вот правильный ответ' : it.k !== 'c' && r.errs === 1 ? '✗ Почти! Одна ошибка' : '✗ Неверно';
+    let right;
+    if (it.k === 'i') right = `<span lang="en"><b>${esc(it.v[0])}</b> — ${esc(it.v[1])} — ${esc(it.v[2])}</span>`;
+    else if (it.k === 'c') right = `<span lang="en">${gapHtml(it.s, esc(it.o[0]))}</span>`;
+    else {
+      const ref = r.ok ? r.ref : it.a[0];
+      const inner = !r.ok && !r.skip && r.R && r.ref === it.a[0] ? CK.mark(ref, r.R, r.badR, 'm') : esc(ref);
+      right = it.k === 'g' ? `<span lang="en">${gapHtml(it.s, inner)}</span>` : `<span lang="en">${inner}</span>`;
+    }
+    const others = it.k === 't' && !r.ok ? it.a.slice(1, 3) : [];
+    h += `<div class="res${r.ok ? '' : ' bad'}" role="status">
+<div class="verdict">${verdict}</div>
+${!r.ok && !r.skip && it.k !== 'c' ? `<div class="line"><span class="lbl">Твой ответ</span><span lang="en">${CK.mark(r.ans, r.U, r.badU, 'x')}</span></div>` : ''}
+<div class="line"><span class="lbl">Правильно</span>${right}<button class="say" data-a="say">Послушать</button></div>
+${others.length ? `<div class="small">Можно и так: <span lang="en">${others.map(esc).join(' · ')}</span></div>` : ''}
+${(it.k === 'g' || it.k === 'c') && it.ru ? `<div class="small">${esc(it.ru)}</div>` : ''}
+${r.ok && r.fixes && r.fixes.length ? `<div class="small">Засчитано, но не забудь апостроф: ${r.fixes.map(esc).join(', ')}</div>` : ''}
+${r.alt ? '<div class="small">Засчитано: этот вариант ты раньше отметил как правильный.</div>' : ''}
+${it.y ? `<div class="note"><b>Почему:</b> ${md(it.y)}</div>` : ''}
+${mix && T[it.tid] ? `<button class="linkbtn" data-go="${it.tid}">Правило: ${esc(T[it.tid].name)} →</button>` : ''}
+${!r.ok ? `<div class="small">Это задание вернётся в конце раунда.${!r.skip && it.k !== 'c' ? ' Если ответил верно, но по-другому, — жми «Я ответил правильно».' : ''}</div>` : ''}
+</div>
+<div class="cardbtns"><button data-a="next" class="know">Дальше →</button>${!r.ok && !r.skip && it.k !== 'c' ? '<button data-a="over">Я ответил правильно</button>' : ''}</div>`;
+  }
+  $('tnView').innerHTML = '<div class="tnin">' + h + '</div>';
+  const inp = $('tnAns');
+  if (inp) inp.value = RN.ans || '';
+  if (focusAns) {
+    focusAns = false;
+    const el = inp || document.querySelector('#tnView [data-a=next]') || document.querySelector('#tnView .opt');
+    if (el) el.focus({ preventScroll: true });
+  }
+}
+
+/* ---------- экраны и кнопка «Назад» ---------- */
+function paint() {
+  $('tn').hidden = !N.open;
+  document.documentElement.classList.toggle('tn-open', N.open);
+  store.set('tn-state', { open: N.open, t: N.t, pr: N.pr });
+  if (!N.open) { renderMain(); return; }
+  $('tnTrack').hidden = !N.pr;
+  if (N.pr) {
+    $('tnTitle').textContent = N.t === 'mix' ? 'Смешанная практика' : 'Практика · ' + (N.t === 'irr' ? 'неправильные глаголы' : T[N.t].name);
+    renderPr();
+  } else if (N.t === 'irr') {
+    $('tnTitle').textContent = 'Неправильные глаголы'; $('tnSub').textContent = `${glag(TD.irr.length)}: три формы и перевод`;
+    renderIrr();
+  } else if (N.t && T[N.t]) {
+    const t = T[N.t];
+    $('tnTitle').textContent = t.name; $('tnSub').textContent = `${t.lv} · ${t.ru}`;
+    renderTense(t);
+  } else {
+    $('tnTitle').textContent = 'Времена'; $('tnSub').textContent = '13 времён · теория и практика';
+    renderIdx();
+  }
+  $('tnView').scrollTop = N.pr ? 0 : SCR[vkey()] || 0;
+}
+const valid = t => !t || t === 'irr' || t === 'mix' || !!T[t];
+function go(t, pr, fresh) {
+  if (!valid(t)) return;
+  if (N.open) SCR[vkey()] = $('tnView').scrollTop;
+  const st = { tn: 1 }; if (t) st.t = t; if (pr) st.pr = 1;
+  history.pushState(st, '');
+  N.open = true; N.t = t || null; N.pr = !!pr;
+  if (N.pr) { prepRound(t, fresh); focusAns = true; }
+  SCR[vkey()] = 0;
+  paint();
+  if (!N.pr) $('tnBack').focus({ preventScroll: true });
+}
+// С главной: сначала список времён, потом нужная страница — «назад» ведёт по шагам.
+function openFromMain(t, pr) {
+  history.pushState({ tn: 1 }, ''); N.open = true; N.t = null; N.pr = false; SCR.idx = 0;
+  if (t) go(t, pr, pr); else { paint(); $('tnBack').focus({ preventScroll: true }); }
+}
+addEventListener('popstate', () => {
+  const st = history.state || {};
+  if (N.open) SCR[vkey()] = $('tnView').scrollTop;
+  N.open = !!st.tn && valid(st.t); N.t = N.open ? st.t || null : null; N.pr = N.open && !!st.pr;
+  if (N.pr) prepRound(N.t, false);
+  paint();
+  if (!N.open) { const b = $('openTn'); if (b && document.activeElement === document.body) b.focus({ preventScroll: true }); }
+});
+$('tnBack').onclick = () => history.back();
+$('openTn').onclick = () => openFromMain(null);
+$('tnMix').onclick = () => openFromMain('mix', true);
+$('tnStrip').addEventListener('click', e => { const b = e.target.closest('[data-tn]'); if (b) openFromMain(b.dataset.tn); });
+$('tnView').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.say) { say(b.dataset.say); return; }
+  if (b.dataset.jump) { const el = $(b.dataset.jump); if (el) el.scrollIntoView({ block: 'start' }); return; }
+  if (b.dataset.go) { const g = b.dataset.go; go(g, g === 'mix', g === 'mix'); return; }
+  if (b.dataset.o != null && N.pr) { prAct('pick', +b.dataset.o); return; }
+  const a = b.dataset.a; if (!a) return;
+  if (a === 'pr') { go(N.t, true, !(RN && RN.tid === N.t && RN.q.length)); return; }
+  if (a === 'back') { history.back(); return; }
+  if (N.pr) prAct(a);
+});
+$('tnView').addEventListener('input', e => {
+  if (e.target.id === 'tnAns' && RN) { RN.ans = e.target.value; saveRN(); }
+  if (e.target.id === 'tnQ') {
+    const q = e.target.value.trim().toLowerCase();
+    document.querySelectorAll('#tnView .tnirr tbody tr').forEach(tr => { tr.hidden = !!q && !tr.dataset.s.includes(q); });
+  }
+});
+$('tnView').addEventListener('keydown', e => {
+  if (e.target.id === 'tnAns' && e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); prAct('check'); }
+});
+document.addEventListener('keydown', e => {
+  if (!N.open) return;
+  if (e.key === 'Escape') { history.back(); return; }
+  if (N.pr && RN && RN.res && e.key === 'Enter' && e.target.tagName !== 'BUTTON' && e.target.tagName !== 'TEXTAREA') { e.preventDefault(); prAct('next'); }
+});
+
+/* ---------- запуск: открываем то, что было открыто ---------- */
+const s0 = store.get('tn-state', null), h0 = history.state || {};
+const busy = h0.fs || h0.lib || document.documentElement.classList.contains('lib-open') || document.documentElement.classList.contains('fs-open');
+if (h0.tn && valid(h0.t)) {
+  N.open = true; N.t = h0.t || null; N.pr = !!h0.pr;
+  if (N.pr) prepRound(N.t, false);
+  paint();
+} else if (s0 && s0.open && !busy && valid(s0.t)) {
+  // Новый запуск приложения: восстанавливаем записи истории, чтобы «назад» работал по шагам.
+  history.pushState({ tn: 1 }, '');
+  if (s0.t && s0.t !== 'mix') history.pushState({ tn: 1, t: s0.t }, '');
+  if (s0.t && s0.pr) history.pushState({ tn: 1, t: s0.t, pr: 1 }, '');
+  const st = history.state;
+  N.open = true; N.t = st.t || null; N.pr = !!st.pr;
+  if (N.pr) prepRound(N.t, false);
+  paint();
+} else renderMain();
+/* TENSES-END */
 }
 </script>
 <script>
