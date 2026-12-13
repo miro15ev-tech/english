@@ -1,8 +1,9 @@
 // Работа без интернета: всё приложение лежит в кэше телефона.
 // Версия меняется при каждой сборке — тогда телефон сам скачает обновление.
-const CACHE = 'english-core-384bf12ea2';
+const CACHE = 'english-core-f1f4c7a9c0';
 const FONTS = 'fonts-v1';
 const BOOKS = 'books-e9c71696a7';
+const AUDIO = 'audio-15943faff0';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', e => {
@@ -11,7 +12,7 @@ self.addEventListener('install', e => {
 
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys()
-    .then(keys => Promise.all(keys.filter(k => (k.startsWith('english-core-') && k !== CACHE) || (k.startsWith('books-') && k !== BOOKS)).map(k => caches.delete(k))))
+    .then(keys => Promise.all(keys.filter(k => (k.startsWith('english-core-') && k !== CACHE) || (k.startsWith('books-') && k !== BOOKS) || (k.startsWith('audio-') && k !== AUDIO)).map(k => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
 
@@ -22,6 +23,12 @@ self.addEventListener('fetch', e => {
   if (url.origin === location.origin && url.pathname.includes('/books/')) {
     // Книга скачивается один раз и потом читается без интернета.
     e.respondWith(caches.open(BOOKS).then(c => c.match(req).then(hit => hit || fetch(req).then(r => {
+      if (r.ok) c.put(req, r.clone());
+      return r;
+    }))));
+  } else if (url.origin === location.origin && url.pathname.includes('/audio/')) {
+    // Записи голоса: первый раз из сети, потом с телефона — работают и без интернета.
+    e.respondWith(caches.open(AUDIO).then(c => c.match(req, { ignoreSearch: true }).then(hit => hit || fetch(req).then(r => {
       if (r.ok) c.put(req, r.clone());
       return r;
     }))));

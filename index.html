@@ -435,6 +435,21 @@ html.own-open,html.own-open body{overflow:hidden}
 .replist{display:grid;gap:4px}
 .replist div{padding:8px 12px;border-radius:10px;background:var(--card);font-size:16px;line-height:1.35}
 .replist span{opacity:.75}
+
+/* Окно «Озвучка» */
+#voice{position:fixed;inset:0;z-index:140;background:rgba(8,12,30,.55);display:flex;align-items:center;justify-content:center;padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom))}
+#voice[hidden]{display:none}
+#vBody{display:flex;flex-direction:column;gap:10px}
+#voice h4{font:700 16px/1.2 Rubik,sans-serif;margin:6px 0 0}
+#voice .lseg{margin-bottom:0}
+#voice .small{margin:0}
+#voice select{width:100%;min-height:46px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:inherit;padding:8px 12px;font:inherit;font-size:16px}
+#voice .cardbtns{margin-top:4px}
+#voice .cardbtns button{flex:1 1 auto;min-height:48px}
+.vopen{display:block}
+.sayb.playing{background:#fff;color:var(--blue);border-color:#fff}
+.lcard.back .sayb.playing,.item .sayb.playing{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sayl.playing,#vTest.playing{border-color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok)}
 header{padding-top:calc(28px + env(safe-area-inset-top))}
 body{padding-bottom:env(safe-area-inset-bottom)}
 .wrap{padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
@@ -463,6 +478,7 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 <button id="notesOnly">С пояснениями</button>
 </div>
 <div class="prog"><span id="pt"></span><div class="track"><i id="pb"></i></div></div>
+<button type="button" class="linkbtn vopen" id="voiceOpen">Голос и скорость озвучки</button>
 <p class="small">Отметки «Знаю», свои карточки и результаты хранятся только на этом устройстве.</p>
 </div></section>
 
@@ -538,6 +554,12 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 </form>
 </div>
 
+<!-- Озвучка: чей голос и скорость. -->
+<div id="voice" hidden role="dialog" aria-modal="true" aria-labelledby="vH">
+<div class="ownin">
+<div class="ownh"><h3 id="vH">Озвучка</h3><button type="button" class="fsback" id="vX" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div>
+<div id="vBody"></div>
+</div></div>
 <section id="tenses"><div class="wrap">
 <h2>Времена</h2>
 <p class="lead">Все 13 времён английского на отдельной вкладке: как строится, когда используется, слова-подсказки, нюансы и типичные ошибки. После каждого времени — практика с автоматической проверкой.</p>
@@ -1839,10 +1861,166 @@ const inLv = x => S.lv === 'Все' || x.lv === S.lv;
 const inBlk = x => S.blk === 'Все' || x.blk === S.blk;
 if (S.lv !== 'Все' && S.lv !== 'Мои' && !LEVELS.includes(S.lv)) S.lv = 'Все';
 
+/* VOICE-BEGIN — озвучка: записи естественного голоса, если есть; иначе лучший голос устройства */
+const VS = { src: 'rec', voice: '', speed: 1 };
+try { Object.assign(VS, JSON.parse(localStorage.getItem('core-voice') || '{}')); } catch (e) {}
+const saveVS = () => { try { localStorage.setItem('core-voice', JSON.stringify(VS)); } catch (e) {} };
+const VSPEEDS = [['Медленно', .7], ['Чуть медленнее', .85], ['Обычно', 1]];
+const VTEST = "Hi! This is how I sound. Let's learn some English together.";
+const SILENT = 'data:audio/wav;base64,UklGRsQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YaAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA';
+const akey = t => String(t).replace(/—/g, '').replace(/\s+/g, ' ').trim();
+// «go (went, gone)» → «go. went. gone.» — формы с паузами.
+const wordSay = w => String(w).replace(/[…?!]/g, ' ').split(/\s*[()\/,]\s*/).map(t => t.trim()).filter(Boolean).join('. ') + '.';
+let AIX = null, AIXP = null, aTok = 0, aUnlocked = false;
+const APK = new Map(), APB = new Map(), AURL = new Map();
+const AEL = new Audio();
+AEL.preload = 'auto';
+function loadAix() {
+  if (!AIXP) AIXP = fetch('audio/index.json').then(r => r.ok ? r.json() : null)
+    .then(j => { AIX = j && j.t && j.files ? j : null; return AIX; }).catch(() => null);
+  return AIXP;
+}
+function loadPack(n) {
+  if (!APK.has(n)) APK.set(n, fetch('audio/' + AIX.files[n]).then(r => { if (!r.ok) throw new Error('audio'); return r.arrayBuffer(); })
+    .then(b => { APB.set(n, b); return b; }).catch(e => { APK.delete(n); throw e; }));
+  return APK.get(n);
+}
+function recUrl(k) {
+  const e = AIX.t[k], b = APB.get(e[0]);
+  if (!b) return null;
+  let u = AURL.get(k);
+  if (!u) { u = URL.createObjectURL(new Blob([b.slice(e[1], e[1] + e[2])], { type: 'audio/mp4' })); AURL.set(k, u); }
+  return u;
+}
+// Кнопка-динамик подсвечена, пока звучит (и пока скачивается запись).
+let vBtn = null, vCur = null;
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('.sayb, .sayl, #vTest'); if (b) vBtn = b; }, true);
+function vMark(b) { if (vCur && vCur !== b) vCur.classList.remove('playing'); vCur = b || null; if (b) b.classList.add('playing'); }
+function vDone(tok) { if (tok === aTok && vCur) { vCur.classList.remove('playing'); vCur = null; } }
+AEL.addEventListener('ended', () => vDone(aTok));
+function playUrl(u, t, tok) {
+  aUnlocked = true;
+  AEL.onerror = () => { if (tok === aTok) speak(t); };
+  AEL.src = u;
+  AEL.defaultPlaybackRate = VS.speed; AEL.playbackRate = VS.speed;
+  try { AEL.preservesPitch = true; AEL.webkitPreservesPitch = true; } catch (e) {}
+  const pr = AEL.play();
+  if (pr) pr.catch(err => { if (tok === aTok && (!err || err.name !== 'AbortError')) speak(t); });
+}
+function stopVoice() { aTok++; if (vCur) { vCur.classList.remove('playing'); vCur = null; } try { speechSynthesis.cancel(); } catch (e) {} try { AEL.pause(); } catch (e) {} }
 function say(t) {
-  try { const u = new SpeechSynthesisUtterance(t.replace(/[—]/g, '')); u.lang = 'en-US'; u.rate = .9; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {}
+  const k = akey(t), e = VS.src === 'rec' && AIX && AIX.t[k], btn = vBtn;
+  vBtn = null;
+  stopVoice();
+  const tok = aTok;
+  vMark(btn);
+  if (!e) { speak(t); return; }
+  const u = recUrl(k);
+  if (u) { playUrl(u, t, tok); return; }
+  // Пачка ещё не скачана: на iPhone звук разрешается только прямо в нажатии — запускаем тишину сразу.
+  if (!aUnlocked) { aUnlocked = true; AEL.src = SILENT; const pr = AEL.play(); if (pr) pr.catch(() => {}); }
+  loadPack(e[0]).then(() => { if (tok === aTok) playUrl(recUrl(k), t, tok); }).catch(() => { if (tok === aTok) speak(t); });
 }
 window.CORE_SAY = say;
+
+// Голос устройства: сам выбирает лучший установленный английский (Premium / Enhanced / Natural).
+// Названия голосов бывают переведены («Саманта», «Альберт»), поэтому сверяем и имя, и внутренний адрес голоса.
+const NOVELTY = new Set(['albert', 'bad news', 'bahh', 'bells', 'boing', 'bubbles', 'cellos', 'good news', 'jester', 'organ', 'pipe organ', 'superstar', 'trinoids', 'whisper', 'wobble', 'zarvox', 'junior', 'ralph', 'fred', 'kathy', 'grandma', 'grandpa', 'eddy', 'flo', 'reed', 'rocko', 'sandy', 'shelley', 'deranged', 'hysterical',
+  'альберт', 'бах', 'виолончель', 'воббл', 'джуниор', 'зарвокс', 'колокольчик', 'кэти', 'орган', 'плохие новости', 'прыг-скок', 'пузырьки', 'ральф', 'суперзвезда', 'триноид', 'фред', 'хорошие новости', 'шепот', 'шёпот', 'шутник']);
+const GOODV = new Set(['samantha', 'ava', 'allison', 'susan', 'zoe', 'evan', 'nathan', 'tom', 'karen', 'daniel', 'serena', 'moira', 'tessa', 'joelle', 'noelle', 'nicky', 'aaron', 'jenny', 'aria', 'guy',
+  'саманта', 'ава', 'эллисон', 'сьюзан', 'зоя', 'зои', 'эван', 'натан', 'том', 'карен', 'дэниэл', 'серена', 'мойра', 'тесса', 'ники', 'аарон']);
+const vBase = v => [v.name.split(' (')[0].trim().toLowerCase(), String(v.voiceURI || '').split('.').pop().split(' (')[0].trim().toLowerCase()];
+const vNovel = v => /eloquence/i.test(v.voiceURI || '') || vBase(v).some(n => NOVELTY.has(n));
+function vScore(v) {
+  const n = v.name + ' ' + v.voiceURI;
+  let sc = 0;
+  if (/premium|высок/i.test(n)) sc += 100; else if (/enhanced|улучш/i.test(n)) sc += 80;
+  if (/natural|neural/i.test(n)) sc += 70;
+  if (/google/i.test(n)) sc += 40;
+  if (vBase(v).some(x => GOODV.has(x))) sc += 20;
+  if (/^en[-_]US/i.test(v.lang)) sc += 8; else if (/^en[-_]GB/i.test(v.lang)) sc += 5;
+  if (v.localService) sc += 2;
+  return sc;
+}
+let VOICES = [];
+function loadVoices() {
+  const was = VOICES.map(v => v.voiceURI).join('|');
+  try { VOICES = speechSynthesis.getVoices().filter(v => /^en([-_]|$)/i.test(v.lang) && !vNovel(v)).sort((a, b) => vScore(b) - vScore(a)); } catch (e) { VOICES = []; }
+  if (!$('voice').hidden && VOICES.map(v => v.voiceURI).join('|') !== was) renderVoice();
+}
+try { loadVoices(); if (speechSynthesis.addEventListener) speechSynthesis.addEventListener('voiceschanged', loadVoices); else speechSynthesis.onvoiceschanged = loadVoices; } catch (e) {}
+const pickVoice = () => (VS.voice && VOICES.find(v => v.voiceURI === VS.voice)) || VOICES[0] || null;
+function speak(t) {
+  try {
+    const u = new SpeechSynthesisUtterance(String(t).replace(/—/g, ''));
+    const v = pickVoice();
+    if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'en-US';
+    u.rate = .9 * VS.speed;
+    const tok = aTok;
+    u.onend = u.onerror = () => vDone(tok);
+    speechSynthesis.cancel(); speechSynthesis.speak(u);
+  } catch (e) {}
+}
+// Заранее скачиваем пачку с записями карточки на экране — тогда звук включается сразу.
+function prefetchView() {
+  if (VS.src !== 'rec') return;
+  if (!AIX) { loadAix().then(a => { if (a) prefetchView(); }); return; }
+  const want = new Set();
+  [...document.querySelectorAll('#view [data-sw], #view [data-se]')].slice(0, 6).forEach(b => {
+    const x = W.find(y => y.id === (b.dataset.sw || b.dataset.se));
+    const e = x && AIX.t[akey(b.dataset.sw ? wordSay(x.w) : x.en)];
+    if (e) want.add(e[0]);
+  });
+  want.forEach(n => loadPack(n).catch(() => {}));
+}
+setTimeout(() => loadAix().then(a => { if (a) prefetchView(); }), 0);
+
+const APPLE = /iP(hone|ad|od)|Macintosh/.test(navigator.userAgent);
+let VF = null;
+function renderVoice() {
+  const best = VOICES[0], fa = document.activeElement;
+  // После перерисовки фокус возвращается на ту же кнопку.
+  const fk = fa && fa.closest && fa.closest('#vBody') ? (fa.dataset.vk ? `[data-vk="${fa.dataset.vk}"][data-vv="${fa.dataset.vv}"]` : fa.id ? '#' + fa.id : '') : '';
+  const seg = (k, opts) => `<div class="lseg" role="group">${opts.map(([l, v]) => { const on = VS[k] === v; return `<button type="button" data-vk="${k}" data-vv="${v}"${on ? ' class="on"' : ''} aria-pressed="${on}">${on ? '✓ ' : ''}${l}</button>`; }).join('')}</div>`;
+  $('vBody').innerHTML = `<h4>Чей голос</h4>${seg('src', [['Живой голос', 'rec'], ['Голос телефона', 'tts']])}
+    <p class="small">${AIX ? 'Живой голос — записи с естественной интонацией для всех слов и примеров тренажёра. Свои карточки, книги и «Времена» озвучивает голос телефона.' : 'Записи живого голоса пока не загрузились — нужен интернет. Сейчас звучит голос телефона.'}</p>
+    <h4>Скорость</h4>${seg('speed', VSPEEDS)}
+    <h4><label for="vSel">Голос телефона</label></h4>
+    <select id="vSel"><option value="">Автоматически — ${best ? esc(best.name) : 'стандартный'}</option>${VOICES.map(v => `<option value="${esc(v.voiceURI)}"${VS.voice === v.voiceURI ? ' selected' : ''}>${esc(v.name)} · ${esc(v.lang)}</option>`).join('')}</select>
+    <p class="small">${APPLE ? 'Голоса получше можно бесплатно скачать на iPhone: Настройки → Универсальный доступ → Устный контент → Голоса → Английский. Самые живые — Ava и Zoe в высоком качестве. После скачивания закрой и снова открой приложение.' : 'Если голос звучит плохо, в настройках устройства можно скачать другой английский голос.'}</p>
+    <div class="cardbtns"><button type="button" id="vTest">▶ Послушать</button><button type="button" id="vDone" class="lsdone">Готово</button></div>`;
+  if (fk) { const nb = $('vBody').querySelector(fk); if (nb) nb.focus({ preventScroll: true }); }
+}
+function openVoice(from) {
+  VF = from || document.activeElement;
+  VOICES = []; loadVoices(); renderVoice();
+  $('voice').hidden = false; document.documentElement.classList.add('own-open');
+  const b = $('vBody').querySelector('.lseg .on'); if (b) b.focus({ preventScroll: true });
+  if (!AIX) loadAix().then(() => { if (!$('voice').hidden) renderVoice(); });
+}
+function closeVoice() {
+  $('voice').hidden = true;
+  if ($('own').hidden) document.documentElement.classList.remove('own-open');
+  const f = VF; VF = null;
+  if (f && f.isConnected) f.focus({ preventScroll: true });
+}
+$('voice').addEventListener('click', e => {
+  if (e.target === $('voice') || e.target.closest('#vX, #vDone')) { closeVoice(); return; }
+  if (e.target.closest('#vTest')) { say(VTEST); return; }
+  const b = e.target.closest('[data-vk]'); if (!b) return;
+  const k = b.dataset.vk, v = b.dataset.vv;
+  VS[k] = k === 'speed' ? +v : v; saveVS(); stopVoice(); renderVoice();
+  if (k === 'src' && v === 'rec') prefetchView();
+  const nb = $('vBody').querySelector(`[data-vk="${k}"][data-vv="${v}"]`); if (nb) nb.focus({ preventScroll: true });
+});
+$('voice').addEventListener('change', e => { if (e.target.id === 'vSel') { VS.voice = e.target.value; saveVS(); stopVoice(); speak(VTEST); } });
+window.addEventListener('keydown', e => {
+  if ($('voice').hidden) return;
+  if (e.key === 'Escape') { e.preventDefault(); closeVoice(); }
+  e.stopPropagation();
+}, true);
+$('voiceOpen').onclick = e => openVoice(e.currentTarget);
+/* VOICE-END */
 
 function pool() {
   // Поиск работает только в списке.
@@ -2089,8 +2267,8 @@ function render() {
       <button data-a="know" class="know">Знаю</button>
       <button data-a="next">Дальше →</button>
       <button data-a="shuf">Перемешать</button>
-    </div><div class="clinks">${shuffled ? '<button data-a="order" class="linkbtn">Вернуть обычный порядок</button>' : ''}${x.own ? `<button data-edit="${esc(x.id)}" class="linkbtn">Изменить карточку</button>` : ''}<button data-add class="linkbtn">+ Своя карточка</button></div>`;
-    fitCard();
+    </div><div class="clinks">${shuffled ? '<button data-a="order" class="linkbtn">Вернуть обычный порядок</button>' : ''}${x.own ? `<button data-edit="${esc(x.id)}" class="linkbtn">Изменить карточку</button>` : ''}<button data-add class="linkbtn">+ Своя карточка</button><button data-voice class="linkbtn">Голос озвучки</button></div>`;
+    fitCard(); prefetchView();
   } else {
     $('view').innerHTML = '<div class="list">' + P.map(x => `<div class="item${known.has(x.id) ? ' k' : ''}">
       <b>${esc(x.w)}</b>${heHtml(x)}<span class="tr${h}" data-r>${esc(x.tr)}</span>${x.note ? `<span class="note${h}" data-r>${esc(x.note)}</span>` : ''}
@@ -2124,6 +2302,8 @@ $('view').addEventListener('click', e => {
   if (sw) { const x = W.find(y => y.id === sw.dataset.sw); if (x) sayWord(x.w); return; }
   const se = e.target.closest('[data-se]');
   if (se) { const x = W.find(y => y.id === se.dataset.se); if (x && x.en) say(x.en); return; }
+  const vo = e.target.closest('[data-voice]');
+  if (vo) { openVoice(vo); return; }
   const ed = e.target.closest('[data-edit]');
   if (ed) { openOwn(ed.dataset.edit); return; }
   if (e.target.closest('[data-add]')) { openOwn(null); return; }
@@ -2187,7 +2367,7 @@ $('plan').innerHTML = PLAN.map(([n, h, t]) => `<div><div class="big">${n}</div><
 const SPK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 const sayBtn = (k, x, label) => `<button class="sayb" data-${k}="${esc(x.id)}" aria-label="${label}" title="${label}">${SPK}</button>`;
 // Слово и его формы — с паузами: «go. went. gone.»
-function sayWord(w) { say(w.replace(/[…?!]/g, ' ').split(/\s*[()\/,]\s*/).map(t => t.trim()).filter(Boolean).join('. ') + '.'); }
+function sayWord(w) { say(wordSay(w)); }
 let REPS = {};
 try { REPS = JSON.parse(localStorage.getItem('core-rep') || '{}') || {}; } catch (e) {}
 const saveReps = () => { try { localStorage.setItem('core-rep', JSON.stringify(REPS)); } catch (e) {} };
@@ -2418,7 +2598,8 @@ function renderLearn() {
     <div class="cardbtns lbtns">${fl
       ? `<button data-la="no" class="lno">Не вспомнил</button><button data-la="yes" class="lyes">Вспомнил</button>${known.has(x.id) ? '' : '<button data-la="known" class="lsm lwide">Знаю отлично — в выученные</button>'}`
       : `<button data-la="flip" class="know lflip">${ru ? 'Показать английский' : 'Показать перевод'}</button>`}</div>
-    <div class="clinks">${x.own ? `<button data-edit="${esc(x.id)}" class="linkbtn">Изменить карточку</button>` : ''}<button data-la="restart" class="linkbtn">Начать раунд заново</button></div>`;
+    <div class="clinks">${x.own ? `<button data-edit="${esc(x.id)}" class="linkbtn">Изменить карточку</button>` : ''}<button data-la="restart" class="linkbtn">Начать раунд заново</button><button data-voice class="linkbtn">Голос озвучки</button></div>`;
+  prefetchView();
   if (lFocus) { lFocus = false; const b = document.querySelector(fl ? '#view [data-la=yes]' : '#view [data-la=flip]'); if (b) b.focus({ preventScroll: true }); }
 }
 
@@ -2466,6 +2647,7 @@ function renderLSheet() {
     <h4>Слов в раунде</h4><div class="lseg">${[5, 10, 20, 30].map(n => seg('size', n, n)).join('')}</div>
     <h4>Подсказка на лицевой стороне</h4><div class="lseg">${seg('ex', true, 'Слово и пример')}${seg('ex', false, 'Только слово')}</div>
     <h4>Озвучка</h4><div class="lseg">${seg('voice', true, 'Читать английское слово вслух')}${seg('voice', false, 'Без звука')}</div>
+    <button type="button" data-lv class="linkbtn">Голос и скорость озвучки</button>
     <button data-ls="close" class="lsdone">Готово</button>`;
 }
 function lSheet(open) {
@@ -2483,6 +2665,7 @@ $('lSheet').addEventListener('click', e => {
   const nb = $('lSheet').querySelector(`[data-ls="${k}:${v}"]`); if (nb) nb.focus({ preventScroll: true });
 });
 $('mLearn').onclick = () => openFs('learn');
+$('lSheet').addEventListener('click', e => { const b = e.target.closest('[data-lv]'); if (b) openVoice(b); });
 // Стрелки: ← не вспомнил, → вспомнил. Пробел переворачивает карточку.
 document.addEventListener('keydown', e => {
   if (!S.full || S.mode !== 'learn' || !LR || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || !$('lSheet').hidden) return;
