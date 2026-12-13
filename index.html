@@ -404,6 +404,37 @@ html.own-open,html.own-open body{overflow:hidden}
 .lseg button.on{box-shadow:inset 0 0 0 2px var(--ok);font-weight:600}
 .lsdone{width:100%;background:var(--red);color:#fff;border-color:var(--red);font-weight:600}
 @media (prefers-reduced-motion:no-preference){.lcard{transition:background-color .15s}}
+
+/* Озвучка: отдельно слово и отдельно предложение */
+.sayb{flex:none;width:44px;height:44px;min-height:0;padding:0;border-radius:50%;display:grid;place-items:center;background:#ffffff1f;border:1px solid #ffffff45;color:#fff}
+.sayb svg{width:22px;height:22px}
+.sayb:hover{background:#ffffff33}
+.wrow{display:flex;align-items:center;gap:12px}
+.wrow>:first-child{min-width:0}
+#card .enrow{margin-top:auto;display:flex;align-items:center;gap:12px}
+#card .enrow .en{margin-top:0;flex:1}
+.lcard.back .sayb,.item .sayb{background:var(--card);border-color:var(--line);color:var(--ink)}
+.lcard.back .sayb:hover{background:var(--bg)}
+.lmid{margin-top:auto}
+.lmid .lq{margin-top:0}
+.lex2 .wrow{align-items:center}
+.lex2 .wrow>div{flex:1}
+.item .row{flex-wrap:wrap}
+.item .row .sayl{display:inline-flex;align-items:center;gap:6px}
+.item .row .sayl svg{width:18px;height:18px}
+/* Знаю / Повторить */
+.cgrid{grid-template-columns:repeat(5,minmax(0,1fr));grid-template-areas:'prev rep know next shuf'}
+.cgrid [data-a=rep]{grid-area:rep}
+.cgrid .know{background:var(--ok);border-color:var(--ok);color:var(--bg);font-weight:600}
+.cgrid .rep{border:2px solid var(--red);color:var(--red);background:transparent;font-weight:600}
+@media (max-width:700px){.cgrid{grid-template-columns:repeat(6,minmax(0,1fr));grid-template-areas:'rep rep rep know know know' 'prev prev next next shuf shuf'}.cgrid .rep,.cgrid .know{min-height:54px;font-size:18px}}
+.passend{overflow-y:auto;min-height:0;flex:1}
+.passend .cardbtns button{min-height:48px}
+.lbtns .lwide{grid-column:1/-1}
+.rephead{font-size:17px;margin:18px 0 8px}
+.replist{display:grid;gap:4px}
+.replist div{padding:8px 12px;border-radius:10px;background:var(--card);font-size:16px;line-height:1.35}
+.replist span{opacity:.75}
 header{padding-top:calc(28px + env(safe-area-inset-top))}
 body{padding-bottom:env(safe-area-inset-bottom)}
 .wrap{padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
@@ -1968,8 +1999,9 @@ const scopeName = () => (S.lv === 'Все' ? 'Все слова' : S.lv === 'М�
 
 // Подписи на больших кнопках главной: где остановился, как идёт раунд.
 function renderStarts(total) {
-  const P = pool(), j = P.findIndex(y => y.id === POS[posKey()]);
-  $('sCard').textContent = !P.length ? 'Всё выучено' : j > 0 ? `Продолжить: ${j + 1} из ${P.length}` : `${P.length} ${plural(P.length)} · начать`;
+  const P = cardDeck(), j = P.findIndex(y => y.id === POS[cardPosKey()]), RS = REPS[posKey()];
+  $('sCard').textContent = RS && RS.end ? `Круг ${RS.pass} пройден — итоги` : !P.length ? 'Всё выучено'
+    : RS && RS.pass > 1 ? `Круг ${RS.pass}: ${Math.max(j, 0) + 1} из ${P.length}` : j > 0 ? `Продолжить: ${j + 1} из ${P.length}` : `${P.length} ${plural(P.length)} · начать`;
   const live = PR && PR.key === pKey() && PR.q.length && PR.q.length < PR.items.length;
   $('sPrac').textContent = live ? `Продолжить раунд: ${PR.items.length - PR.q.length} из ${PR.items.length}` : `Переводишь фразы, по ${PS.size}`;
   $('sList').textContent = `${total} ${plural(total)} одним списком`;
@@ -2028,29 +2060,33 @@ function render() {
   if (pr) { renderPrac(); savePR(); return; }
   if (S.mode === 'learn') { renderLearn(); return; }
 
-  const P = pool();
+  const P = S.mode === 'card' ? cardDeck() : pool();
+  const RS = S.mode === 'card' ? REPS[posKey()] : null;
+  if (RS && (RS.end || (RS.pass > 1 && !P.length))) { $('view').innerHTML = passEndHtml(P, RS); return; }
   if (!P.length) { $('view').innerHTML = emptyHtml(); return; }
   const h = S.hide ? ' hide' : '';
   if (S.mode === 'card') {
-    const pk = posKey();
+    const pk = cardPosKey();
     if (pk && pk !== posFor) { const j = P.findIndex(y => y.id === POS[pk]); S.i = j >= 0 ? j : 0; }
     posFor = pk;
     if (S.i >= P.length) S.i = 0;
     const x = P[S.i];
     if (pk && POS[pk] !== x.id) { POS[pk] = x.id; try { localStorage.setItem('core-pos', JSON.stringify(POS)); } catch (e) {} }
+    const mk = RS && RS.marks[x.id], rp = RS ? P.filter(y => RS.marks[y.id] === 'r').length : 0;
+    if (RS && RS.pass > 1) $('fsSub').textContent = `Круг ${RS.pass}: ${S.i + 1} из ${P.length}` + (rp ? ` · повторить ${rp}` : '');
+    else if (rp) $('fsSub').textContent += ` · повторить ${rp}`;
     $('view').innerHTML = `<div id="card">
-      <div class="meta">${esc(x.blk)} · ${S.i + 1} / ${P.length}${known.has(x.id) ? ' · выучено' : ''}</div>
-      <div class="w">${esc(x.w)}</div>${heHtml(x)}
+      <div class="meta">${RS && RS.pass > 1 ? `Круг ${RS.pass} · ` : ''}${esc(x.blk)} · ${S.i + 1} / ${P.length}${known.has(x.id) ? ' · выучено' : ''}${mk === 'r' ? ' · повторить' : ''}</div>
+      <div class="wrow"><div class="w">${esc(x.w)}</div>${sayBtn('sw', x, 'Послушать слово')}</div>${heHtml(x)}
       <div class="tr${h}" data-r>${esc(x.tr)}</div>
       ${x.note ? `<div class="note${h}" data-r><b>Как понимать:</b> ${esc(x.note)}</div>` : ''}
-      <div class="en">${esc(x.en)}</div>
+      ${x.en ? `<div class="enrow"><div class="en">${esc(x.en)}</div>${sayBtn('se', x, 'Послушать предложение')}</div>` : ''}
       <div class="ru${h}" data-r>${esc(x.ru)}</div>
     </div>
     <div class="cardbtns cgrid">
       <button data-a="prev">← Назад</button>
-      <button data-a="say">Послушать</button>
-      <button data-a="show">Показать перевод</button>
-      <button data-a="know" class="know">${known.has(x.id) ? 'Не знаю' : 'Знаю'}</button>
+      <button data-a="rep" class="rep">Повторить</button>
+      <button data-a="know" class="know">Знаю</button>
       <button data-a="next">Дальше →</button>
       <button data-a="shuf">Перемешать</button>
     </div><div class="clinks">${shuffled ? '<button data-a="order" class="linkbtn">Вернуть обычный порядок</button>' : ''}${x.own ? `<button data-edit="${esc(x.id)}" class="linkbtn">Изменить карточку</button>` : ''}<button data-add class="linkbtn">+ Своя карточка</button></div>`;
@@ -2059,7 +2095,7 @@ function render() {
     $('view').innerHTML = '<div class="list">' + P.map(x => `<div class="item${known.has(x.id) ? ' k' : ''}">
       <b>${esc(x.w)}</b>${heHtml(x)}<span class="tr${h}" data-r>${esc(x.tr)}</span>${x.note ? `<span class="note${h}" data-r>${esc(x.note)}</span>` : ''}
       <span>${esc(x.en)}</span><span class="ru${h}" data-r>${esc(x.ru)}</span>
-      <div class="row"><button data-say="${esc(x.id)}">Послушать</button><button data-k="${esc(x.id)}">${known.has(x.id) ? 'Не знаю' : 'Знаю'}</button>${x.own ? `<button data-edit="${esc(x.id)}">Изменить</button>` : ''}</div>
+      <div class="row"><button data-sw="${esc(x.id)}" class="sayl" aria-label="Послушать слово">${SPK}Слово</button>${x.en ? `<button data-se="${esc(x.id)}" class="sayl" aria-label="Послушать пример">${SPK}Пример</button>` : ''}<button data-k="${esc(x.id)}">${known.has(x.id) ? 'Не знаю' : 'Знаю'}</button>${x.own ? `<button data-edit="${esc(x.id)}">Изменить</button>` : ''}</div>
     </div>`).join('') + '</div><button data-add class="linkbtn">+ Своя карточка</button>';
   }
 }
@@ -2084,6 +2120,10 @@ $('q').addEventListener('input', e => { S.q = e.target.value; S.i = 0; render();
 
 let order = null;
 $('view').addEventListener('click', e => {
+  const sw = e.target.closest('[data-sw]');
+  if (sw) { const x = W.find(y => y.id === sw.dataset.sw); if (x) sayWord(x.w); return; }
+  const se = e.target.closest('[data-se]');
+  if (se) { const x = W.find(y => y.id === se.dataset.se); if (x && x.en) say(x.en); return; }
   const ed = e.target.closest('[data-edit]');
   if (ed) { openOwn(ed.dataset.edit); return; }
   if (e.target.closest('[data-add]')) { openOwn(null); return; }
@@ -2094,26 +2134,18 @@ $('view').addEventListener('click', e => {
   if (pa) { pAct(pa.dataset.p); return; }
   const r = e.target.closest('[data-r]');
   if (r && r.classList.contains('hide')) { r.classList.remove('hide'); return; }
-  const P = pool();
+  const P = S.mode === 'card' ? cardDeck() : pool();
   const a = e.target.closest('[data-a]');
   if (a) {
-    const x = P[S.i];
     const act = a.dataset.a;
-    if (act === 'next') S.i = (S.i + 1) % P.length;
-    if (act === 'prev') S.i = (S.i - 1 + P.length) % P.length;
-    if (act === 'say') { say(x.w.replace(/\(.*\)/, '') + '. ' + x.en); return; }
-    if (act === 'show') { document.querySelectorAll('#card [data-r]').forEach(n => n.classList.remove('hide')); return; }
-    if (act === 'know') {
-      if (known.has(x.id)) known.delete(x.id); else { known.add(x.id); if (!S.unk) S.i = (S.i + 1) % P.length; }
-      save();
-    }
+    if (act === 'next' || act === 'know' || act === 'rep') { cardMove(P, act); return; }
+    if (act === 'pass' || act === 'passall' || act === 'restart') { cardPass(P, act); return; }
+    if (act === 'prev') S.i = Math.max(0, S.i - 1);
     if (act === 'shuf') { for (let i = W.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [W[i], W[j]] = [W[j], W[i]]; } shuffled = true; }
     if (act === 'order') { W.splice(0, W.length, ...W0); shuffled = false; }
     if (act === 'shuf' || act === 'order') { saveOrder(); POS = {}; posFor = null; S.i = 0; }
     render(); return;
   }
-  const s = e.target.closest('[data-say]');
-  if (s) { const x = W.find(y => y.id === s.dataset.say); if (x) say(x.w.replace(/\(.*\)/, '') + '. ' + x.en); return; }
   const k = e.target.closest('[data-k]');
   if (k) { const id = k.dataset.k; known.has(id) ? known.delete(id) : known.add(id); save(); render(); }
 });
@@ -2126,9 +2158,9 @@ $('view').addEventListener('keydown', e => {
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && S.full) { $('fsBack').click(); return; }
   if (S.mode !== 'card' || !S.full || e.target.tagName === 'INPUT') return;
-  const P = pool(); if (!P.length) return;
-  if (e.key === 'ArrowRight') { S.i = (S.i + 1) % P.length; render(); }
-  if (e.key === 'ArrowLeft') { S.i = (S.i - 1 + P.length) % P.length; render(); }
+  const P = cardDeck(); if (!P.length || !$('card')) return;
+  if (e.key === 'ArrowRight') cardMove(P, 'next');
+  if (e.key === 'ArrowLeft') { S.i = Math.max(0, S.i - 1); render(); }
   if (e.key === ' ') { e.preventDefault(); document.querySelectorAll('#card [data-r]').forEach(n => n.classList.remove('hide')); }
 });
 
@@ -2150,6 +2182,60 @@ const PLAN = [
   ['5 мин', 'Говорение', 'Расскажи вслух про свой день: 5 предложений в Past Simple, 3 — про планы с will.']
 ];
 $('plan').innerHTML = PLAN.map(([n, h, t]) => `<div><div class="big">${n}</div><h3>${h}</h3><p>${t}</p></div>`).join('');
+
+/* REPS-BEGIN — «Знаю» / «Повторить» и круги: в следующий круг идут только карточки «Повторить» */
+const SPK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+const sayBtn = (k, x, label) => `<button class="sayb" data-${k}="${esc(x.id)}" aria-label="${label}" title="${label}">${SPK}</button>`;
+// Слово и его формы — с паузами: «go. went. gone.»
+function sayWord(w) { say(w.replace(/[…?!]/g, ' ').split(/\s*[()\/,]\s*/).map(t => t.trim()).filter(Boolean).join('. ') + '.'); }
+let REPS = {};
+try { REPS = JSON.parse(localStorage.getItem('core-rep') || '{}') || {}; } catch (e) {}
+const saveReps = () => { try { localStorage.setItem('core-rep', JSON.stringify(REPS)); } catch (e) {} };
+function repState() { const k = posKey(); return REPS[k] || (REPS[k] = { pass: 1, marks: {}, deck: null, end: false }); }
+// Круг 1 — все карточки папки, дальше — только отмеченные «Повторить».
+function cardDeck() {
+  const r = REPS[posKey()];
+  if (!r || r.pass < 2 || !Array.isArray(r.deck)) return pool();
+  const set = new Set(r.deck);
+  return W.filter(x => set.has(x.id));
+}
+function cardPosKey() { const r = REPS[posKey()]; return posKey() + (r && r.pass > 1 ? '|' + r.pass : ''); }
+const kartN = n => n % 10 === 1 && n % 100 !== 11 ? 'карточка' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'карточки' : 'карточек';
+const kart = n => n % 10 === 1 && n % 100 !== 11 ? 'карточку' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'карточки' : 'карточек';
+function cardMove(P, act) {
+  const x = P[S.i]; if (!x) return;
+  const r = repState();
+  if (act === 'know') { r.marks[x.id] = 'k'; known.add(x.id); save(); }
+  if (act === 'rep') { r.marks[x.id] = 'r'; known.delete(x.id); save(); }
+  const next = P[S.i + 1];
+  if (!next) r.end = true;
+  else { const P2 = cardDeck(); const j = P2.findIndex(y => y.id === next.id); S.i = j >= 0 ? j : Math.min(S.i, Math.max(0, P2.length - 1)); }
+  saveReps(); render();
+  if (r.end) { const b = document.querySelector('#view .passend button'); if (b) b.focus({ preventScroll: true }); }
+}
+function cardPass(P, act) {
+  const k = posKey(), r = repState();
+  if (act === 'restart') REPS[k] = { pass: 1, marks: {}, deck: null, end: false };
+  else {
+    const ids = P.filter(x => r.marks[x.id] === 'r' || (act === 'passall' && !r.marks[x.id])).map(x => x.id);
+    REPS[k] = { pass: r.pass + 1, marks: {}, deck: ids, end: false };
+  }
+  S.i = 0; delete POS[cardPosKey()]; posFor = null;
+  try { localStorage.setItem('core-pos', JSON.stringify(POS)); } catch (e) {}
+  saveReps(); render();
+  const b = document.querySelector('#view [data-a=rep]'); if (b) b.focus({ preventScroll: true });
+}
+function passEndHtml(P, r) {
+  const kn = Object.values(r.marks).filter(v => v === 'k').length;
+  const rp = P.filter(x => r.marks[x.id] === 'r'), un = P.filter(x => !r.marks[x.id]).length, n = rp.length;
+  $('fsSub').textContent = `Круг ${r.pass} пройден`;
+  return `<div class="passend"><div class="pcard"><div class="meta">Круг ${r.pass} пройден</div>
+    <div class="pru">Знаю: ${kn} · Повторить: ${n}</div>
+    <div class="hint">${n ? `В следующем круге — только ${n} ${kartN(n)} из «Повторить». Так круг за кругом останутся самые трудные.` : un ? 'Карточек с отметкой «Повторить» нет.' : 'Повторять нечего: все карточки отмечены «Знаю».'}${un ? ` Без отметки осталось ${un} — их тоже можно пройти ещё раз.` : ''}</div></div>
+    <div class="cardbtns">${n ? `<button data-a="pass" class="know">Повторить ${n} ${kart(n)}</button>` : ''}${un ? `<button data-a="passall"${n ? '' : ' class="know"'}>${n ? `Повторить ${n + un} — вместе с неотмеченными` : `Пройти неотмеченные (${un})`}</button>` : ''}<button data-a="restart"${n || un ? '' : ' class="know"'}>Начать все карточки заново</button></div>
+    ${n ? '<h3 class="rephead">В повтор:</h3><div class="replist">' + rp.slice(0, 200).map(x => `<div><b lang="en">${esc(x.w)}</b> — <span>${esc(x.tr)}</span></div>`).join('') + '</div>' + (n > 200 ? `<p class="small">…и ещё ${n - 200}</p>` : '') : ''}</div>`;
+}
+/* REPS-END */
 
 /* CARDS-PLUS-BEGIN — he / she / it, свои карточки, заучивание */
 // he / she / it — только там, где форма заметно отличается от обычного «+s».
@@ -2320,17 +2406,17 @@ function renderLearn() {
   if (!fl) {
     face = ru
       ? `<div class="lq" lang="ru">${esc(x.tr)}</div>${LS.ex && x.ru ? `<div class="lex" lang="ru">${esc(x.ru)}</div>` : ''}<div class="ltap">Вспомни, как это по-английски, и нажми на карточку</div>`
-      : `<div class="lq" lang="en">${esc(x.w)}</div>${heHtml(x)}${LS.ex && x.en ? `<div class="lex" lang="en">${esc(x.en)}</div>` : ''}<div class="ltap">Вспомни перевод и нажми на карточку</div>`;
+      : `<div class="wrow lmid"><div class="lq" lang="en">${esc(x.w)}</div>${sayBtn('sw', x, 'Послушать слово')}</div>${heHtml(x)}${LS.ex && x.en ? `<div class="wrow"><div class="lex" lang="en">${esc(x.en)}</div>${sayBtn('se', x, 'Послушать пример')}</div>` : ''}<div class="ltap">Вспомни перевод и нажми на карточку</div>`;
   } else {
     face = (ru
-      ? `<div class="la" lang="en">${esc(x.w)}</div>${heHtml(x)}<div class="ltr">${esc(x.tr)}</div>`
-      : `<div class="la" lang="ru">${esc(x.tr)}</div><div class="ltr" lang="en">${esc(x.w)}</div>${heHtml(x)}`)
-      + (x.en ? `<div class="lex2"><div lang="en">${esc(x.en)}</div><div class="lru">${esc(x.ru)}</div></div>` : '')
+      ? `<div class="wrow"><div class="la" lang="en">${esc(x.w)}</div>${sayBtn('sw', x, 'Послушать слово')}</div>${heHtml(x)}<div class="ltr">${esc(x.tr)}</div>`
+      : `<div class="la" lang="ru">${esc(x.tr)}</div><div class="wrow"><div class="ltr" lang="en">${esc(x.w)}</div>${sayBtn('sw', x, 'Послушать слово')}</div>${heHtml(x)}`)
+      + (x.en ? `<div class="lex2"><div class="wrow"><div lang="en">${esc(x.en)}</div>${sayBtn('se', x, 'Послушать пример')}</div><div class="lru">${esc(x.ru)}</div></div>` : '')
       + (x.note ? `<div class="note"><b>Как понимать:</b> ${esc(x.note)}</div>` : '');
   }
   $('view').innerHTML = `<div class="lcard${fl ? ' back' : ''}">${meta}${face}</div>
     <div class="cardbtns lbtns">${fl
-      ? `<button data-la="no" class="lno">Не вспомнил</button><button data-la="yes" class="lyes">Вспомнил</button><button data-la="say" class="lsm">Послушать</button>${known.has(x.id) ? '<button class="lsm" disabled>Уже выучено</button>' : '<button data-la="known" class="lsm">Знаю — в выученные</button>'}`
+      ? `<button data-la="no" class="lno">Не вспомнил</button><button data-la="yes" class="lyes">Вспомнил</button>${known.has(x.id) ? '' : '<button data-la="known" class="lsm lwide">Знаю отлично — в выученные</button>'}`
       : `<button data-la="flip" class="know lflip">${ru ? 'Показать английский' : 'Показать перевод'}</button>`}</div>
     <div class="clinks">${x.own ? `<button data-edit="${esc(x.id)}" class="linkbtn">Изменить карточку</button>` : ''}<button data-la="restart" class="linkbtn">Начать раунд заново</button></div>`;
   if (lFocus) { lFocus = false; const b = document.querySelector(fl ? '#view [data-la=yes]' : '#view [data-la=flip]'); if (b) b.focus({ preventScroll: true }); }
@@ -2340,7 +2426,7 @@ function lFlip() {
   if (!LR || LR.flip || !LR.q.length || lBusy) return;
   LR.flip = true; lT = Date.now(); saveLR(); lFocus = true;
   const x = byId(LR.q[0]);
-  if (LS.voice && x) say(x.w.replace(/\(.*\)/, ''));
+  if (LS.voice && x) sayWord(x.w);
   const c = document.querySelector('#view .lcard');
   if (!c || !c.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) { renderLearn(); return; }
   lBusy = true;
