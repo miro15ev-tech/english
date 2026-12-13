@@ -458,6 +458,19 @@ html.own-open,html.own-open body{overflow:hidden}
 .lq.long,.la.long{font-size:clamp(24px,4.6vw,34px);line-height:1.25}
 .ltr.long{font-size:20px}
 section[id]{scroll-margin-top:var(--top)}
+
+/* Свои книги (PDF с телефона) */
+.addbk{aspect-ratio:2/3;width:100%;min-height:0;border:2px dashed var(--line);background:transparent;border-radius:4px 12px 12px 4px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:6px;padding:12px 14px;text-align:left;color:var(--ink)}
+.addbk b{font:700 17px/1.2 Rubik,sans-serif;color:var(--red)}
+.addbk span{font-size:13px;line-height:1.3;color:var(--mut)}
+.addbk:hover{border-color:var(--red)}
+.bkdel{margin-top:4px;font-size:13px}
+.cv.ownc b{font-size:14px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+#bkImp{position:fixed;inset:0;z-index:135;background:rgba(8,12,30,.55);display:flex;align-items:center;justify-content:center;padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom))}
+#bkImp[hidden]{display:none}
+#bkImp p{margin:0}
+.bkbar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.bkbar i{display:block;height:100%;width:0;background:var(--ok);transition:width .2s}
 header{padding-top:calc(28px + env(safe-area-inset-top))}
 body{padding-bottom:env(safe-area-inset-bottom)}
 .wrap{padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
@@ -494,7 +507,7 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 <h2>Книги с переводом</h2>
 <p class="lead">14 книг по уровням — от простого пересказа «Питера Пэна» до «Шерлока Холмса» и «Гордости и предубеждения». Нажми на слово — увидишь перевод. Выдели фразу или предложение — переведётся целиком. Место, где ты остановился, запоминается.</p>
 <div class="bkstrip" id="bkStrip" aria-label="Книги"></div>
-<button class="start" id="openLib"><span class="sn">Открыть библиотеку</span><span class="ss">Полки A1, A2, B1, B2, C1</span></button>
+<button class="start" id="openLib"><span class="sn">Открыть библиотеку</span><span class="ss">Полки A1–C1 и свои книги в PDF</span></button>
 </div></section>
 
 <!-- Библиотека и читалка: отдельные экраны на весь экран. -->
@@ -544,6 +557,17 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 <input id="q" type="search" placeholder="Поиск: слово или перевод" aria-label="Поиск" hidden>
 </div>
 <div id="view"></div>
+</div>
+
+<!-- Своя книга: разбор PDF. -->
+<div id="bkImp" hidden role="dialog" aria-modal="true" aria-labelledby="bkImpH">
+<div class="ownin">
+<div class="ownh"><h3 id="bkImpH">Своя книга</h3></div>
+<p id="bkImpMsg" role="status" aria-live="polite">Открываю PDF…</p>
+<div class="bkbar" aria-hidden="true"><i id="bkImpBar"></i></div>
+<p class="small" id="bkImpNote">Книга останется только на этом телефоне.</p>
+<div class="cardbtns"><button type="button" id="bkImpX">Отмена</button></div>
+</div>
 </div>
 
 <!-- Своя карточка: добавить или изменить. -->
@@ -2731,16 +2755,16 @@ const R = { lib: false, rd: false, book: null, data: null, c: 0, fs: store.get('
 const inClaude = () => !!(window.claude && typeof window.claude.use === 'function');
 
 /* ---------- обложки и полки ---------- */
-const cover = b => `<button class="cv" data-b="${b.id}" style="--cv:${b.bg}" aria-label="${esc(b.t)} — ${esc(b.ru)}, уровень ${b.lv}"><svg viewBox="0 0 100 90" aria-hidden="true">${b.svg}</svg><span class="cvl">${b.lv}</span><b>${esc(b.t)}</b><i>${esc(b.a)}</i></button>`;
+const cover = b => `<button class="cv${b.own ? ' ownc' : ''}" data-b="${b.id}" style="--cv:${b.bg}" aria-label="${esc(b.t)} — ${esc(b.ru)}, уровень ${b.lv}"><svg viewBox="0 0 100 90" aria-hidden="true">${b.svg}</svg><span class="cvl">${b.lv}</span><b>${esc(b.t)}</b><i>${esc(b.a)}</i></button>`;
 function progTxt(b) {
   const p = POS[b.id];
   if (!p) return `${b.ru} · не начата`;
   if (p.done) return `${b.ru} · <b>прочитана</b>`;
   return b.ch > 1 ? `${b.ru} · <b>${b.u} ${p.c + 1} из ${b.ch}</b>` : `${b.ru} · <b>прочитано ${Math.round((p.f || 0) * 100)}%</b>`;
 }
-function renderStrip() { $('bkStrip').innerHTML = BOOKS.map(cover).join(''); }
+function renderStrip() { $('bkStrip').innerHTML = OWNB.concat(BOOKS).map(cover).join(''); }
 function renderLib() {
-  $('libView').innerHTML = '<div class="libin">' + LEVELS.map(lv => {
+  $('libView').innerHTML = '<div class="libin">' + ownShelf() + LEVELS.map(lv => {
     const bs = BOOKS.filter(b => b.lv === lv);
     return bs.length ? `<section class="shelf" aria-label="Уровень ${lv}"><h3>${lv}<span>${LVL[lv]}</span></h3><div class="cvs">${bs.map(b => `<div>${cover(b)}<div class="bkp">${progTxt(b)}</div></div>`).join('')}</div></section>` : '';
   }).join('') + '<p class="libnote">Книги уровней A2–C1 — оригиналы, давно перешедшие в общественное достояние; уровень указан примерно. Пересказы для A1 написаны специально для этого тренажёра.</p></div>';
@@ -2782,7 +2806,7 @@ document.addEventListener('click', e => {
 
 /* ---------- чтение ---------- */
 async function loadBook(id) {
-  const b = BOOKS.find(x => x.id === id);
+  const b = bookById(id);
   if (!b) { history.back(); return; }
   R.book = b; R.data = null; R.c = 0;
   $('rdTitle').textContent = b.t;
@@ -2792,9 +2816,9 @@ async function loadBook(id) {
   $('rdText').style.setProperty('--rdfs', R.fs + 'px');
   show();
   try {
-    const r = await fetch(`books/${id}.json`);
-    if (!r.ok) throw new Error(r.status);
-    const d = await r.json();
+    let d;
+    if (b.own) d = await bkGet(id);
+    else { const r = await fetch(`books/${id}.json`); if (!r.ok) throw new Error(r.status); d = await r.json(); }
     if (!d || !Array.isArray(d.chapters) || !d.chapters.length) throw new Error('bad');
     if (R.book !== b) return;
     R.data = d;
@@ -2803,14 +2827,15 @@ async function loadBook(id) {
   } catch (e) {
     if (R.book !== b) return;
     $('rdSub').textContent = '';
-    $('rdText').innerHTML = '<p class="rderr">Не получилось открыть книгу. Проверь интернет и нажми на обложку ещё раз.</p>';
+    $('rdText').innerHTML = '<p class="rderr">' + (b.own ? 'Книга не нашлась на этом телефоне. Открой PDF ещё раз через «+ Открыть свою книгу».'
+      : 'Не получилось открыть книгу. Проверь интернет и нажми на обложку ещё раз.') + '</p>';
   }
 }
 function renderChapter(c, f) {
   const b = R.book, d = R.data, n = d.chapters.length, ch = d.chapters[c];
   R.c = c; closeTp(); $('rdSheet').hidden = true;
   const paras = Array.isArray(ch.p) ? ch.p : [];
-  $('rdText').innerHTML = (c === 0 ? `<p class="rdmeta" lang="ru">${esc(b.a)} · ${esc(b.ru)} · уровень ${b.lv}</p>` : '') +
+  $('rdText').innerHTML = (c === 0 ? `<p class="rdmeta" lang="ru">${b.own ? `своя книга · ${b.pages} стр.` : `${esc(b.a)} · ${esc(b.ru)} · уровень ${b.lv}`}</p>` : '') +
     `<h2>${esc(ch.t || '')}</h2>` + paras.map(p => `<p>${esc(p).replace(/\n/g, '<br>')}</p>`).join('');
   $('rdNav').innerHTML = (c > 0 ? `<button data-go="${c - 1}">← Назад</button>` : '') +
     (c < n - 1 ? `<button class="next" data-go="${c + 1}">Дальше →</button>` : `<button class="next" data-go="end">Книга закончилась · к полкам</button>`);
@@ -3012,13 +3037,245 @@ document.addEventListener('keydown', e => {
 });
 
 /* ---------- запуск: открываем то, что было открыто ---------- */
+/* OWNBOOK-BEGIN — свои книги: PDF разбирается на телефоне, хранится только тут */
+let OWNB = store.get('rd-own', []);
+const bookById = id => BOOKS.find(x => x.id === id) || OWNB.find(x => x.id === id);
+const saveOwnB = () => store.set('rd-own', OWNB);
+let IDB = null;
+function idb() {
+  if (!IDB) IDB = new Promise((ok, no) => {
+    const r = indexedDB.open('core-books', 1);
+    r.onupgradeneeded = () => r.result.createObjectStore('b');
+    r.onsuccess = () => ok(r.result);
+    r.onerror = () => { IDB = null; no(r.error); };
+  });
+  return IDB;
+}
+const idbDo = (mode, f) => idb().then(db => new Promise((ok, no) => {
+  const t = db.transaction('b', mode), r = f(t.objectStore('b'));
+  t.oncomplete = () => ok(r && r.result); t.onerror = t.onabort = () => no(t.error);
+}));
+const bkGet = id => idbDo('readonly', st => st.get(id));
+const bkPut = (id, v) => idbDo('readwrite', st => st.put(v, id));
+const bkDel = id => idbDo('readwrite', st => st.delete(id));
+
+const OWN_SVG = '<rect x="31" y="8" width="38" height="50" rx="3" fill="#fff" opacity=".92"/><path d="M38 20h24M38 28h24M38 36h24M38 44h14" stroke="#98a3c4" stroke-width="3" stroke-linecap="round"/>';
+const OWN_BG = ['#2f5d50', '#6a4a8c', '#8f5a2e', '#2d5b8a', '#8a3b4b', '#3f6b2f'];
+let delAsk = '';
+function ownShelf() {
+  return `<section class="shelf" aria-label="Мои книги"><h3>Мои книги<span>PDF с твоего телефона — хранится только на этом устройстве</span></h3><div class="cvs">${OWNB.map(b =>
+    `<div>${cover(b)}<div class="bkp">${progTxt(b)}</div><button type="button" class="linkbtn bkdel" data-del="${esc(b.id)}">${delAsk === b.id ? 'Точно удалить?' : 'Удалить'}</button></div>`).join('')
+  }<div><button type="button" class="addbk" id="bkAdd"><b>+ Открыть свою книгу</b><span>PDF из «Файлов». Перевод по нажатию — как в остальных книгах.</span></button></div></div></section>`;
+}
+const bkFile = document.createElement('input');
+bkFile.type = 'file'; bkFile.accept = 'application/pdf,.pdf'; bkFile.hidden = true;
+document.body.appendChild(bkFile);
+bkFile.addEventListener('change', () => { const f = bkFile.files && bkFile.files[0]; bkFile.value = ''; if (f) importPdf(f); });
+$('libView').addEventListener('click', e => {
+  if (e.target.closest('#bkAdd')) { delAsk = ''; bkFile.click(); return; }
+  const d = e.target.closest('[data-del]'); if (!d) return;
+  const id = d.dataset.del;
+  if (delAsk !== id) { delAsk = id; renderLib(); const nb = $('libView').querySelector(`[data-del="${CSS.escape(id)}"]`); if (nb) nb.focus(); return; }
+  delAsk = '';
+  OWNB = OWNB.filter(b => b.id !== id); saveOwnB();
+  delete POS[id]; store.set('rd-pos', POS);
+  bkDel(id).catch(() => {});
+  renderLib(); renderStrip();
+  const a = $('bkAdd'); if (a) a.focus();
+});
+
+// Окно разбора
+let IMP = null, impFrom = null;
+function impShow(msg, f) {
+  $('bkImpMsg').textContent = msg;
+  $('bkImpBar').style.width = Math.round((f || 0) * 100) + '%';
+  if ($('bkImp').hidden) { impFrom = document.activeElement; $('bkImp').hidden = false; $('bkImpX').textContent = 'Отмена'; $('bkImpX').focus(); }
+}
+function impHide() {
+  $('bkImp').hidden = true;
+  const a = $('bkAdd') || impFrom; if (a && a.isConnected) a.focus();
+}
+function impFail(msg) { IMP = null; impShow(msg, 0); $('bkImpX').textContent = 'Закрыть'; }
+const live = job => !job.stop && IMP === job;
+$('bkImpX').onclick = () => {
+  if (IMP) { IMP.stop = true; if (IMP.task) IMP.task.destroy(); IMP = null; }
+  impHide();
+};
+$('bkImp').addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); $('bkImpX').click(); } });
+
+// Строки страницы из кусочков текста PDF
+function pageLines(items, H, pg) {
+  const out = []; let cur = null;
+  const push = () => {
+    if (cur) { const t = cur.t.normalize('NFKC').replace(/(^|\s)(?!https?:|www\.)[^\s\/]+(\/[^\s\/]*){3,}(?=\s|$)/g, ' ')
+      .replace(/\b(figure|table)\b/gi, m => m === m.toUpperCase() ? m : m[0] + m.slice(1).toLowerCase()).replace(/\s+/g, ' ').trim(); if (t) out.push({ t, x: cur.x, y: cur.y, h: cur.h, w: Math.max(1, cur.x2 - cur.x), pg }); }
+    cur = null;
+  };
+  for (const it of items) {
+    if (typeof it.str !== 'string') continue;
+    const tr = it.transform || [1, 0, 0, 1, 0, 0], x = tr[4], y = tr[5];
+    const h = Math.abs(tr[3]) || Math.abs(tr[0]) || it.height || 10;
+    if (it.str.trim()) {
+      if (cur && Math.abs(y - cur.y) > Math.max(h, cur.h) * .6) push();
+      if (!cur) cur = { t: '', x, y, h, x2: x };
+      else if (!/\s$/.test(cur.t) && x - cur.x2 > Math.min(h, cur.h) * .15) cur.t += ' ';
+      cur.t += it.str; cur.x = Math.min(cur.x, x); cur.x2 = Math.max(cur.x2, x + (it.width || 0)); cur.h = Math.max(cur.h, h);
+    } else if (cur && it.str) cur.t += ' ';
+    if (it.hasEOL) push();
+  }
+  push();
+  for (const l of out) l.edge = l.y > H * .93 || l.y < H * .07;
+  return out;
+}
+// Абзацы: по отступам, промежуткам и коротким последним строкам; переносы со дефисом склеиваются.
+function buildParas(lines, bodyH) {
+  const out = []; let buf = '', P = null, bufH = 0;
+  const flush = () => {
+    const t = buf.replace(/\s+/g, ' ').trim();
+    const label = bodyH && bufH < bodyH * .92 && !/[.!?:;]["”’)\]]*$/.test(t) && !/^[•▪●◦■►✓]/.test(t);
+    if (!label && (t.match(/[a-z]/gi) || []).length >= 3) out.push(t);
+    buf = ''; bufH = 0;
+  };
+  for (const L of lines) {
+    let brk = !P;
+    if (P) {
+      const end = /[.!?:;”"’)\]]$/.test(P.t), hh = Math.max(P.h, L.h), gap = P.y - L.y;
+      if (L.pg !== P.pg) brk = end;
+      else if (gap < -hh * .5) brk = end;
+      else if (gap > hh * 1.75) brk = true;
+      else if (Math.abs(L.h - P.h) > hh * .18) brk = true;
+      else if (end && L.x > P.x + L.h * .8) brk = true;
+      else if (end && P.w < P.pw * .72) brk = true;
+      else if (/^[•▪●◦■►✓]/.test(L.t) || /^\d{1,2}\.\s+[A-Z]/.test(L.t)) brk = true;
+      else if (/[A-Za-z0-9]$/.test(P.t) && /^[A-Z]/.test(L.t) && P.w < P.pw * .6 && P.t.split(' ').length <= 8
+        && !/\b(the|a|an|of|and|or|to|in|on|for|with|by|as|at|from|into|than|that|is|are)$/i.test(P.t)) brk = true;
+    }
+    if (brk && buf) flush();
+    if (buf && /[A-Za-z]-$/.test(buf) && /^[a-z]/.test(L.t)) buf = buf.slice(0, -1) + L.t;
+    else buf += (buf ? ' ' : '') + L.t;
+    bufH = Math.max(bufH, L.h); P = L;
+  }
+  flush();
+  return out;
+}
+// Главы — по оглавлению PDF (закладкам), если оно есть.
+async function outlineRanges(doc) {
+  let ol = null; try { ol = await doc.getOutline(); } catch (e) {}
+  if (!ol || !ol.length) return null;
+  let items = ol;
+  if (items.length < 3) { const kids = items.flatMap(x => x.items || []); if (kids.length >= 3) items = kids; }
+  const out = [];
+  for (const it of items) {
+    try {
+      let d = it.dest; if (typeof d === 'string') d = await doc.getDestination(d);
+      if (!Array.isArray(d) || d[0] == null) continue;
+      const pi = typeof d[0] === 'object' ? await doc.getPageIndex(d[0]) : (Number.isInteger(d[0]) ? d[0] : -1);
+      const t = String(it.title || '').replace(/\s+/g, ' ').trim();
+      if (pi >= 0 && t) out.push({ t, p: pi });
+    } catch (e) {}
+  }
+  out.sort((a, b) => a.p - b.p);
+  const uniq = out.filter((x, i) => i === 0 || x.p !== out[i - 1].p);
+  return uniq.length >= 2 ? uniq : null;
+}
+function cleanTitle(t) {
+  t = String(t || '').replace(/^Microsoft (Word|PowerPoint) - /i, '').replace(/\.(pdf|docx?|indd)$/i, '').replace(/[_]+/g, ' ').replace(/\s+/g, ' ').trim();
+  return (t.match(/[a-zа-яё]/gi) || []).length >= 3 && !/^untitled/i.test(t) ? t : '';
+}
+async function importPdf(file) {
+  if (IMP) return;
+  const job = IMP = { stop: false, task: null };
+  impShow('Открываю PDF…', 0);
+  $('bkImpNote').textContent = 'Книга останется только на этом телефоне. Толстая книга разбирается минуту-две.';
+  let lib;
+  try {
+    lib = await import('./pdfjs/pdf.min.js');
+    lib.GlobalWorkerOptions.workerSrc = new URL('pdfjs/pdf.worker.min.js', document.baseURI).href;
+  } catch (e) { if (live(job)) impFail('Не получилось загрузить чтение PDF. Для первой своей книги нужен интернет — подключись и попробуй ещё раз.'); return; }
+  try {
+    const data = new Uint8Array(await file.arrayBuffer());
+    if (job.stop) return;
+    const task = job.task = lib.getDocument({ data, isEvalSupported: false, disableFontFace: true, stopAtErrors: false });
+    const doc = await task.promise;
+    const N = doc.numPages, pages = [];
+    for (let i = 1; i <= N; i++) {
+      if (job.stop) return;
+      const pg = await doc.getPage(i);
+      const tc = await pg.getTextContent();
+      const H = (pg.view && pg.view[3]) || 800;
+      pages.push(pageLines(tc.items, H, i - 1));
+      pg.cleanup();
+      if ((i % 4 === 0 || i === N) && live(job)) impShow(`Достаю текст: страница ${i} из ${N}`, i / N * .92);
+    }
+    // Колонтитулы и номера страниц: повторяются вверху и внизу многих страниц.
+    const key = t => t.toLowerCase().replace(/\d+/g, '#');
+    const cnt = new Map();
+    for (const ls of pages) { const seen = new Set(); for (const l of ls) if (l.edge) { const k = key(l.t); if (!seen.has(k)) { seen.add(k); cnt.set(k, (cnt.get(k) || 0) + 1); } } }
+    const minRep = 3;
+    for (let i = 0; i < N; i++) {
+      const ls = pages[i] = pages[i].filter(l => !(l.edge && (/^(\d{1,4}|[ivxlc]{1,6})$/i.test(l.t) || (cnt.get(key(l.t)) || 0) >= minRep)));
+      const ws = ls.map(l => l.w).sort((a, b) => a - b), pw = ws.length ? ws[Math.floor(ws.length * .8)] : 1;
+      for (const l of ls) l.pw = pw;
+    }
+    const hs = new Map();
+    for (const ls of pages) for (const l of ls) { const k = Math.round(l.h * 2) / 2; hs.set(k, (hs.get(k) || 0) + l.t.length); }
+    const bodyH = [...hs].sort((a, b) => b[1] - a[1]).map(x => x[0])[0] || 0;
+    const letters = pages.reduce((n, ls) => n + ls.reduce((m, l) => m + (l.t.match(/[a-z]/gi) || []).length, 0), 0);
+    if (!live(job)) return;
+    if (letters < 400) { impFail('В этом PDF нет текста — похоже, страницы отсканированы картинками. Такие книги приложение читать не умеет.'); task.destroy(); return; }
+    if (!live(job)) return;
+    impShow('Делю на главы…', .95);
+    const ranges = await outlineRanges(doc);
+    const chapters = [];
+    const mk = (t, a, b) => { const lines = []; for (let i = a; i <= b; i++) for (const l of pages[i]) lines.push(l); const p = buildParas(lines, bodyH); if (p.length) chapters.push({ t, p }); };
+    const part = (t, a, b) => {
+      if (b < a) return;
+      if (b - a + 1 <= 30) { mk(t || `Страницы ${a + 1}–${b + 1}`, a, b); return; }
+      for (let x = a, k = 1; x <= b; x += 20, k++) { const y = Math.min(b, x + 19); mk(t ? `${t} · часть ${k}` : `Страницы ${x + 1}–${y + 1}`, x, y); }
+    };
+    if (ranges) {
+      if (ranges[0].p > 0) part('Начало', 0, ranges[0].p - 1);
+      ranges.forEach((r, k) => part(r.t, r.p, (k + 1 < ranges.length ? ranges[k + 1].p : N) - 1));
+    } else part('', 0, N - 1);
+    if (!chapters.length) { impFail('Не получилось достать текст из этого PDF.'); task.destroy(); return; }
+    let meta = {}; try { meta = (await doc.getMetadata()).info || {}; } catch (e) {}
+    task.destroy(); job.task = null;
+    if (!live(job)) return;
+    const title = cleanTitle(meta.Title) || cleanTitle(file.name) || 'Моя книга';
+    const au = /indesign|acrobat|microsoft|adobe|word|pdf|latex|quark/i.test(meta.Author || '') ? '' : String(meta.Author || '').trim();
+    const id = 'own-' + Date.now().toString(36);
+    const wd = chapters.reduce((n, c) => n + c.p.reduce((m, x) => m + x.split(' ').length, 0), 0);
+    impShow('Сохраняю на телефоне…', .98);
+    await bkPut(id, { id, title, chapters });
+    if (!live(job)) { bkDel(id).catch(() => {}); return; }
+    try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
+    let hsh = 0; for (const c of title) hsh = (hsh * 31 + c.charCodeAt(0)) | 0;
+    OWNB.unshift({ id, t: title, ru: 'своя книга', a: au.slice(0, 60) || 'своя книга', lv: 'PDF', ch: chapters.length, wd, pages: N,
+      bg: OWN_BG[Math.abs(hsh) % OWN_BG.length], svg: OWN_SVG, u: 'Раздел', own: true });
+    saveOwnB();
+    const c1 = chapters.findIndex(c => /^(chapter|part|unit|глава|часть)\s*(1|one|i)\b/i.test(c.t));
+    if (c1 > 0) { POS[id] = { c: c1, f: 0 }; store.set('rd-pos', POS); }
+    IMP = null; impHide();
+    renderStrip();
+    openBook(id);
+  } catch (e) {
+    if (!live(job)) return;
+    try { if (job.task) job.task.destroy(); } catch (x) {}
+    const n = e && e.name;
+    impFail(n === 'PasswordException' ? 'Этот PDF защищён паролем — такой файл приложение открыть не может.'
+      : n === 'QuotaExceededError' ? 'На телефоне не хватило места, чтобы сохранить книгу.'
+      : n === 'InvalidPDFException' ? 'Этот файл не похож на PDF или повреждён.'
+      : 'Не получилось разобрать этот PDF.');
+  }
+}
+/* OWNBOOK-END */
 renderStrip();
 const st0 = store.get('rd-state', null), hs = history.state || {};
 if (st0 && st0.lib && !hs.fs && !hs.tn) {
   // После перезагрузки записи истории уже есть; после нового запуска — создаём их.
   if (!hs.lib) history.pushState({ lib: 1 }, '');
   R.lib = true;
-  const rd = st0.rd && BOOKS.some(b => b.id === st0.book);
+  const rd = st0.rd && !!bookById(st0.book);
   if (rd && !hs.rd) history.pushState({ lib: 1, rd: 1 }, '');
   if (rd) { R.rd = true; loadBook(st0.book); } else show();
 }
