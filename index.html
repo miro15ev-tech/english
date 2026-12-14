@@ -471,6 +471,24 @@ section[id]{scroll-margin-top:var(--top)}
 #bkImp p{margin:0}
 .bkbar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
 .bkbar i{display:block;height:100%;width:0;background:var(--ok);transition:width .2s}
+/* Подсказки про время в примерах */
+.tnh{font-size:15px;line-height:1.45;border-left:3px solid #ffd1cd;padding:3px 0 3px 10px;margin:0;color:#dfe6ff;max-width:64ch}
+.tnh b{color:#fff;font-weight:700}
+.tnl{display:inline;min-height:0;padding:6px 2px;margin:-6px 0 -6px 2px;border:0;background:none;color:#ffd1cd;font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer;white-space:nowrap}
+.tnl:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:4px}
+.tnx{background:#ffffff1a;border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;max-width:64ch}
+.tnx .tnxh{font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#ffd1cd}
+.tnx p{margin:0;font-size:15px;line-height:1.45;color:#fff}
+.tnx .tnh{border:0;padding:0}
+.tnx p b{font-weight:700}
+.res .tnh{color:var(--ink);border-left-color:var(--red);font-size:15px}
+.res .tnh b{color:inherit}
+.res .tnl{color:var(--red)}
+.res .tnl:focus-visible{outline-color:var(--red)}
+/* Проверочная */
+.qzin{margin:4px 0 0;font-size:16px;line-height:1.45}
+#zAns{display:block;width:100%;margin-top:12px;min-height:84px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:inherit;padding:12px 14px;font:inherit;font-size:20px;resize:vertical}
+#zAns:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 header{padding-top:calc(28px + env(safe-area-inset-top))}
 body{padding-bottom:env(safe-area-inset-bottom)}
 .wrap{padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
@@ -2199,6 +2217,7 @@ function renderPrac() {
         <div class="verdict">${verdict}</div>
         ${!r.ok && !r.skip ? `<div class="line"><span class="lbl">Твой ответ</span>${CK.mark(r.ans, r.U, r.badU, 'x')}</div>` : ''}
         <div class="line"><span class="lbl">Правильно</span>${r.R && !r.ok ? CK.mark(x.en, r.R, r.badR, 'm') : esc(x.en)}<button class="say" data-p="say">Послушать</button></div>
+        ${tnHtml(x)}
         ${r.ok && r.fixes && r.fixes.length ? `<div class="small">Засчитано, но не забудь апостроф: ${r.fixes.map(esc).join(', ')}</div>` : ''}
         ${r.alt ? '<div class="small">Засчитано: этот вариант ты раньше отметил как правильный.</div>' : ''}
         ${!r.ok && x.note ? `<div class="note"><b>Как понимать:</b> ${esc(x.note)}</div>` : ''}
@@ -2230,8 +2249,8 @@ const scopeName = () => (S.lv === 'Все' ? 'Все слова' : S.lv === 'М�
 
 // Подписи на больших кнопках главной: где остановился, как идёт раунд.
 function renderStarts(total) {
-  const P = cardDeck(), j = P.findIndex(y => y.id === POS[cardPosKey()]), RS = REPS[posKey()];
-  $('sCard').textContent = RS && RS.end ? `Круг ${RS.pass} пройден — итоги` : !P.length ? 'Всё выучено'
+  const P = cardDeck(), j = P.findIndex(y => y.id === POS[cardPosKey()]), RS = REPS[posKey()], ZR = qzRun();
+  $('sCard').textContent = ZR ? (ZR.done ? 'Проверочная — итоги' : `Проверочная: ${Math.min(ZR.i + 1, ZR.items.length)} из ${ZR.items.length}`) : RS && RS.end ? `Круг ${RS.pass} пройден — итоги` : !P.length ? 'Всё выучено'
     : RS && RS.pass > 1 ? `Круг ${RS.pass}: ${Math.max(j, 0) + 1} из ${P.length}` : j > 0 ? `Продолжить: ${j + 1} из ${P.length}` : `${P.length} ${plural(P.length)} · начать`;
   const live = PR && PR.key === pKey() && PR.q.length && PR.q.length < PR.items.length;
   $('sPrac').textContent = live ? `Продолжить раунд: ${PR.items.length - PR.q.length} из ${PR.items.length}` : `Переводишь фразы, по ${PS.size}`;
@@ -2290,6 +2309,7 @@ function render() {
   $('psize').value = String(PS.size); $('pvoice').classList.toggle('on', !!PS.voice);
   if (pr) { renderPrac(); savePR(); return; }
   if (S.mode === 'learn') { renderLearn(); return; }
+  if (S.mode === 'card' && qzRun()) { renderQuiz(); return; }
 
   const P = S.mode === 'card' ? cardDeck() : pool();
   const RS = S.mode === 'card' ? REPS[posKey()] : null;
@@ -2307,12 +2327,13 @@ function render() {
     if (RS && RS.pass > 1) $('fsSub').textContent = `Круг ${RS.pass}: ${S.i + 1} из ${P.length}` + (rp ? ` · повторить ${rp}` : '');
     else if (rp) $('fsSub').textContent += ` · повторить ${rp}`;
     $('view').innerHTML = `<div id="card">
-      <div class="meta">${RS && RS.pass > 1 ? `Круг ${RS.pass} · ` : ''}${esc(x.blk)} · ${S.i + 1} / ${P.length}${known.has(x.id) ? ' · выучено' : ''}${mk === 'r' ? ' · повторить' : ''}</div>
+      <div class="meta">${RS && RS.pass > 1 ? `Круг ${RS.pass} · ` : ''}${esc(x.blk)} · ${S.i + 1} / ${P.length}${known.has(x.id) ? ' · выучено' : ''}${mk === 'r' ? ' · повторить' : ''}${qzLeft()}</div>
       <div class="wrow"><div class="w${lng(x.w)}">${esc(x.w)}</div>${sayBtn('sw', x, 'Послушать слово')}</div>${heHtml(x)}
       <div class="tr${h}" data-r>${esc(x.tr)}</div>
       ${x.note ? `<div class="note${h}" data-r><b>Как понимать:</b> ${esc(x.note)}</div>` : ''}
       ${x.en ? `<div class="enrow"><div class="en">${esc(x.en)}</div>${sayBtn('se', x, 'Послушать предложение')}</div>` : ''}
       <div class="ru${h}" data-r>${esc(x.ru)}</div>
+      ${tnHtml(x, true)}
     </div>
     <div class="cardbtns cgrid">
       <button data-a="prev">← Назад</button>
@@ -2362,6 +2383,10 @@ $('view').addEventListener('click', e => {
   if (e.target.closest('[data-add]')) { openOwn(null); return; }
   const la = e.target.closest('[data-la]');
   if (la) { learnAct(la.dataset.la); return; }
+  const tg = e.target.closest('[data-tg]');
+  if (tg) { if (window.CORE_TN) window.CORE_TN(tg.dataset.tg, tg); return; }
+  const za = e.target.closest('[data-z]');
+  if (za) { zAct(za.dataset.z); return; }
   if (S.mode === 'learn') { if (e.target.closest('.lcard') && LR && !LR.flip) lFlip(); return; }
   const pa = e.target.closest('[data-p]');
   if (pa) { pAct(pa.dataset.p); return; }
@@ -2383,14 +2408,24 @@ $('view').addEventListener('click', e => {
   if (k) { const id = k.dataset.k; known.has(id) ? known.delete(id) : known.add(id); save(); render(); }
 });
 
-$('view').addEventListener('input', e => { if (e.target.id === 'ans') PR.ans = e.target.value; });
+$('view').addEventListener('input', e => {
+  if (e.target.id === 'ans') PR.ans = e.target.value;
+  if (e.target.id === 'zAns') { const run = qzRun(); if (run) { run.ans = e.target.value; saveQz(); } }
+});
 $('view').addEventListener('keydown', e => {
   if (e.target.id === 'ans' && e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); pCheck(false); }
+  if (e.target.id === 'zAns' && e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); zAct('check'); }
 });
 
 document.addEventListener('keydown', e => {
+  // Поверх карточек открыты «Времена» — клавиши для них.
+  if (document.documentElement.classList.contains('tn-open')) return;
   if (e.key === 'Escape' && S.full) { $('fsBack').click(); return; }
-  if (S.mode !== 'card' || !S.full || e.target.tagName === 'INPUT') return;
+  if (S.mode !== 'card' || !S.full || e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+  if (qzRun()) {
+    if (e.key === 'Enter' && qzRun().res && e.target.tagName !== 'BUTTON') { e.preventDefault(); zAct('next'); }
+    return;
+  }
   const P = cardDeck(); if (!P.length || !$('card')) return;
   if (e.key === 'ArrowRight') cardMove(P, 'next');
   if (e.key === 'ArrowLeft') { S.i = Math.max(0, S.i - 1); render(); }
@@ -2443,6 +2478,7 @@ function cardMove(P, act) {
   const next = P[S.i + 1];
   if (!next) r.end = true;
   else { const P2 = cardDeck(); const j = P2.findIndex(y => y.id === next.id); S.i = j >= 0 ? j : Math.min(S.i, Math.max(0, P2.length - 1)); }
+  qzAfter(x, r, next);
   saveReps(); render();
   if (r.end) { const b = document.querySelector('#view .passend button'); if (b) b.focus({ preventScroll: true }); }
 }
@@ -2469,6 +2505,177 @@ function passEndHtml(P, r) {
     ${n ? '<h3 class="rephead">В повтор:</h3><div class="replist">' + rp.slice(0, 200).map(x => `<div><b lang="en">${esc(x.w)}</b> — <span>${esc(x.tr)}</span></div>`).join('') + '</div>' + (n > 200 ? `<p class="small">…и ещё ${n - 200}</p>` : '') : ''}</div>`;
 }
 /* REPS-END */
+
+/* QUIZ-BEGIN — подсказки про время в примерах и проверочная каждые 50 карточек */
+// Пример с прошедшим, будущим или -ing получает строку: что это за форма и откуда она. Время — ссылка на вкладку «Времена».
+const TH = {"Основа: местоимения и служебные:the":[["pas","**bought** — прошедшая форма **buy** (неправильный глагол: buy – bought – bought)"]],"Основа: местоимения и служебные:because":[["pas","**worked** — прошедшее время: work + -ed"]],"Основа: местоимения и служебные:so":[["pas","**was** — прошедшее от **be** (am / is → was, are → were); **went** — прошедшая форма **go** (go – went – gone)"]],"Основа: местоимения и служебные:by":[["fs","**I'll be** — will + глагол: будущее — решение, обещание или прогноз (I'll = I will)"]],"Основа: местоимения и служебные:how":[["pas","**was** — прошедшее от **be** (am / is → was, are → were)"]],"Основа: местоимения и служебные:all":[["pas","**were** — прошедшее от **be** (am / is → was, are → were)"]],"Главные глаголы:be (was / were, been)":[["pas","**was** — прошедшее от **be** (am / is → was, are → were)"]],"Главные глаголы:do (did, done)":[["pas","**did you do** — вопрос в прошедшем: did + глагол в начальной форме"]],"Главные глаголы:say (said)":[["pas","**said** — прошедшая форма **say** (неправильный глагол: say – said – said)"]],"Главные глаголы:go (went, gone)":[["pas","**went** — прошедшая форма **go** (неправильный глагол: go – went – gone)"]],"Главные глаголы:get (got)":[["pas","**got** — прошедшая форма **get** (неправильный глагол: get – got – got / gotten)"]],"Главные глаголы:make (made)":[["pas","**made** — прошедшая форма **make** (неправильный глагол: make – made – made)"]],"Главные глаголы:see (saw, seen)":[["pas","**saw** — прошедшая форма **see** (неправильный глагол: see – saw – seen)"]],"Главные глаголы:call":[["fs","**I'll call** — will + глагол: будущее — решение, обещание или прогноз (I'll = I will)"]],"Главные глаголы:become (became, become)":[["pas","**became** — прошедшая форма **become** (неправильный глагол: become – became – become)"]],"Главные глаголы:talk":[["pas","**talked** — прошедшее время: talk + -ed"]],"Главные глаголы:move":[["pas","**moved** — прошедшее время: move + -ed"]],"Главные глаголы:happen":[["pas","**happened** — прошедшее время: happen + -ed"]],"Главные глаголы:stand (stood)":[["pas","**stood** — прошедшая форма **stand** (неправильный глагол: stand – stood – stood)"]],"Главные глаголы:lose (lost)":[["pas","**lost** — прошедшая форма **lose** (неправильный глагол: lose – lost – lost)"]],"Главные глаголы:meet (met)":[["pas","**met** — прошедшая форма **meet** (неправильный глагол: meet – met – met)"]],"Главные глаголы:buy (bought)":[["pas","**bought** — прошедшая форма **buy** (неправильный глагол: buy – bought – bought)"]],"Главные глаголы:sleep (slept)":[["pas","**slept** — прошедшая форма **sleep** (неправильный глагол: sleep – slept – slept)"]],"Модальные и «помощники»:will":[["fs","**will call** — will + глагол: будущее — решение, обещание или прогноз"]],"Модальные и «помощники»:be going to":[["gt","**I'm going to visit** — am / is / are going to + глагол: «собираюсь» или «вот-вот случится» (I'm = I am)"]],"Существительные:year":[["pas","**was** — прошедшее от **be** (am / is → was, are → were)"]],"Существительные:yesterday":[["pas","**was** — прошедшее от **be** (am / is → was, are → were)"]],"Существительные:home":[["pc","**I'm going** — am / is / are + -ing: действие идёт сейчас или в этот период (I'm = I am)"]],"Существительные:end":[["pas","**didn't like** — отрицание в прошедшем: didn't + глагол в начальной форме (didn't = did not)"]],"Прилагательные:long":[["pas","**was** — прошедшее от **be** (am / is → was, are → were)"]],"Прилагательные:hard":[["pas","**was** — прошедшее от **be** (am / is → was, are → were)"]],"Наречия и связки:just":[["pas","**arrived** — прошедшее время: arrive + -ed"]],"Наречия и связки:many":[["pc","**are coming** — am / is / are + -ing: здесь о будущем, о том, что уже запланировано"]],"Наречия и связки:back":[["fs","**I'll be** — will + глагол: будущее — решение, обещание или прогноз (I'll = I will)"]],"Наречия и связки:probably":[["fs","**will probably rain** — will + глагол: будущее — решение, обещание или прогноз"]],"Наречия и связки:nothing":[["pas","**happened** — прошедшее время: happen + -ed"]],"Наречия и связки:everyone":[["pas","**was** — прошедшее от **be** (am / is → was, are → were)"]],"Фразы для разговора:sorry":[["pas","**didn't hear** — отрицание в прошедшем: didn't + глагол в начальной форме (didn't = did not)"]],"Фразы для разговора:wait a second":[["pc","**I'm coming** — am / is / are + -ing: действие идёт сейчас или в этот период (I'm = I am)"]],"Фразы для разговора:I'm looking for…":[["pc","**I'm looking** — am / is / are + -ing: действие идёт сейчас или в этот период (I'm = I am)"]],"Глаголы-2:forget (forgot, forgotten)":[["pas","**forgot** — прошедшая форма **forget** (неправильный глагол: forget – forgot – forgotten)"]],"Глаголы-2:decide":[["pas","**decided** — прошедшее время: decide + -ed"]],"Глаголы-2:fly (flew, flown)":[["pc","**We're flying** — am / is / are + -ing: здесь о будущем, о том, что уже запланировано (We're = We are)"]],"Глаголы-2:stay":[["pas","**stayed** — прошедшее время: stay + -ed"]],"Глаголы-2:watch":[["pas","**watched** — прошедшее время: watch + -ed"]],"Глаголы-2:break (broke, broken)":[["pas","**broke** — прошедшая форма **break** (неправильный глагол: break – broke – broken)"]],"Глаголы-2:build (built)":[["pas","**built** — прошедшая форма **build** (неправильный глагол: build – built – built)"]],"Глаголы-2:fall (fell, fallen)":[["pas","**fell** — прошедшая форма **fall** (неправильный глагол: fall – fell – fallen)"]],"Глаголы-2:win (won)":[["pas","**won** — прошедшая форма **win** (неправильный глагол: win – won – won)"]],"Глаголы-2:spend (spent)":[["pas","**spent** — прошедшая форма **spend** (неправильный глагол: spend – spent – spent)"]],"Глаголы-2:finish":[["pas","**finished** — прошедшее время: finish + -ed"]],"Глаголы-2:laugh":[["pas","**laughed** — прошедшее время: laugh + -ed"]],"Глаголы-2:smile":[["pc","**I'm taking** — am / is / are + -ing: действие идёт сейчас или в этот период (I'm = I am)"]],"Глаголы-2:cry":[["pc","**is crying** — am / is / are + -ing: действие идёт сейчас или в этот период"]],"Фразовые глаголы:wake up":[["pas","**woke** — прошедшая форма **wake** (неправильный глагол: wake – woke – woken)"]],"Фразовые глаголы:come back":[["fs","**will you come** — will + глагол: будущее — решение, обещание или прогноз"]],"Фразовые глаголы:look for":[["pc","**I'm looking** — am / is / are + -ing: действие идёт сейчас или в этот период (I'm = I am)"]],"Фразовые глаголы:find out":[["pas","**found** — прошедшая форма **find** (неправильный глагол: find – found – found)"]],"Фразовые глаголы:pick up":[["fs","**I'll pick** — will + глагол: будущее — решение, обещание или прогноз (I'll = I will)"]],"Фразовые глаголы:go on":[["pc","**What's going** — am / is / are + -ing: действие идёт сейчас или в этот период (What's = What is)"]],"Фразовые глаголы:run out of":[["pas","**ran** — прошедшая форма **run** (неправильный глагол: run – ran – run)"]],"Фразовые глаголы:call back":[["fs","**I'll call** — will + глагол: будущее — решение, обещание или прогноз (I'll = I will)"]],"Фразовые глаголы:check in":[["pas","**checked** — прошедшее время: check + -ed"]],"Фразовые глаголы:look forward to":[["pc","**I'm looking** — am / is / are + -ing: действие идёт сейчас или в этот период (I'm = I am)"]],"Фразовые глаголы:make up":[["pas","**made** — прошедшая форма **make** (неправильный глагол: make – made – made)"]],"Фразовые глаголы:break down":[["pas","**broke** — прошедшая форма **break** (неправильный глагол: break – broke – broken)"]],"Дом, еда, покупки:shoes":[["pas","**did you buy** — вопрос в прошедшем: did + глагол в начальной форме"]],"Дом, еда, покупки:chicken":[["fs","**I'll have** — will + глагол: будущее — решение, обещание или прогноз (I'll = I will)"]],"Дом, еда, покупки:gift":[["pas","**bought** — прошедшая форма **buy** (неправильный глагол: buy – bought – bought)"]],"Город и поездки:flight":[["pas","**was** — прошедшее от **be** (am / is → was, are → were)"]],"Город и поездки:mountain":[["pas","**climbed** — прошедшее время: climb + -ed"]],"Город и поездки:cinema":[["pas","**met** — прошедшая форма **meet** (неправильный глагол: meet – met – met)"]],"Город и поездки:rain":[["gt","**it's going to rain** — am / is / are going to + глагол: «собираюсь» или «вот-вот случится» (it's = it is)"]],"Город и поездки:snow":[["pas","**snowed** — прошедшее время: snow + -ed"]],"Город и поездки:sun":[["pc","**is shining** — am / is / are + -ing: действие идёт сейчас или в этот период"]],"Люди, работа, учёба:boy":[["pc","**is playing** — am / is / are + -ing: действие идёт сейчас или в этот период"]],"Люди, работа, учёба:baby":[["pc","**is sleeping** — am / is / are + -ing: действие идёт сейчас или в этот период"]],"Люди, работа, учёба:project":[["pas","**started** — прошедшее время: start + -ed"]],"Люди, работа, учёба:email":[["fs","**I'll send** — will + глагол: будущее — решение, обещание или прогноз (I'll = I will)"]],"Люди, работа, учёба:message":[["pas","**Did you get** — вопрос в прошедшем: did + глагол в начальной форме"]],"Люди, работа, учёба:homework":[["pas","**Did you do** — вопрос в прошедшем: did + глагол в начальной форме"]],"Люди, работа, учёба:exam":[["pas","**passed** — прошедшее время: pass + -ed"]],"Люди, работа, учёба:English":[["pc","**is getting** — am / is / are + -ing: действие идёт сейчас или в этот период"]],"Люди, работа, учёба:party":[["pas","**was** — прошедшее от **be** (am / is → was, are → were)"]],"Люди, работа, учёба:arm":[["pas","**broke** — прошедшая форма **break** (неправильный глагол: break – broke – broken)"]],"Время, количество, место:last":[["pas","**saw** — прошедшая форма **see** (неправильный глагол: see – saw – seen)"]],"Время, количество, место:since":[["pp","**I've lived** — have / has + 3-я форма: live → lived (I've = I have)"]],"Время, количество, место:ago":[["pas","**came** — прошедшая форма **come** (неправильный глагол: come – came – come)"]],"Время, количество, место:weekend":[["pc","**are you doing** — am / is / are + -ing: здесь о будущем, о том, что уже запланировано"]],"Время, количество, место:twice":[["pas","**called** — прошедшее время: call + -ed"]],"Время, количество, место:thousand":[["pas","**came** — прошедшая форма **come** (неправильный глагол: come – came – come)"]],"Время, количество, место:through":[["pas","**walked** — прошедшее время: walk + -ed"]],"Прилагательные-2:worse":[["pc","**is getting** — am / is / are + -ing: действие идёт сейчас или в этот период"]],"Прилагательные-2:boring":[["pas","**was** — прошедшее от **be** (am / is → was, are → were)"]],"Прилагательные-2:wonderful":[["pas","**had** — прошедшее время от **have**"]],"Прилагательные-2:terrible":[["pas","**was** — прошедшее от **be** (am / is → was, are → were)"]],"Связки-2:although":[["pas","**was** — прошедшее от **be** (am / is → was, are → were); **went** — прошедшая форма **go** (go – went – gone)"]],"Связки-2:however":[["pas","**was** — прошедшее от **be** (am / is → was, are → were)"]],"Связки-2:except":[["pas","**came** — прошедшая форма **come** (неправильный глагол: come – came – come)"]],"Связки-2:unless":[["fs","**We'll go** — will + глагол: будущее — решение, обещание или прогноз (We'll = We will)"]],"Связки-2:at least":[["pc","**it's not raining** — am / is / are + -ing: действие идёт сейчас или в этот период (it's = it is)"]],"Связки-2:in fact":[["pas","**was** — прошедшее от **be** (am / is → was, are → were)"]],"Связки-2:as well":[["fs","**I'll have** — will + глагол: будущее — решение, обещание или прогноз (I'll = I will)"]],"Связки-2:at first":[["pas","**didn't like** — отрицание в прошедшем: didn't + глагол в начальной форме (didn't = did not)"]],"Связки-2:in the end":[["pas","**stayed** — прошедшее время: stay + -ed"]],"Связки-2:pretty":[["pas","**was** — прошедшее от **be** (am / is → was, are → were)"]],"Связки-2:I mean":[["fs","**I'll call** — will + глагол: будущее — решение, обещание или прогноз (I'll = I will)"]],"Частые, которых не хватало:him":[["pas","**called** — прошедшее время: call + -ed"]],"Частые, которых не хватало:guess":[["pas","**called** — прошедшее время: call + -ed"]],"Частые, которых не хватало:tonight":[["pc","**are you doing** — am / is / are + -ing: здесь о будущем, о том, что уже запланировано"]],"Частые, которых не хватало:ever":[["pp","**Have you ever been** — have / has + 3-я форма от be (been): «бывал»"]],"Частые, которых не хватало:yet":[["pp","**haven't eaten** — have / has + 3-я форма (eat – ate – eaten) (haven't = have not)"]],"Частые, которых не хватало:town":[["pas","**grew** — прошедшая форма **grow** (неправильный глагол: grow – grew – grown)"]],"Частые, которых не хватало:everywhere":[["pas","**looked** — прошедшее время: look + -ed"]],"Частые, которых не хватало:myself":[["pas","**made** — прошедшая форма **make** (неправильный глагол: make – made – made)"]],"Чувства и мнения:glad":[["pas","**came** — прошедшая форма **come** (неправильный глагол: come – came – come)"]],"Чувства и мнения:upset":[["pas","**lost** — прошедшая форма **lose** (неправильный глагол: lose – lost – lost)"]],"Чувства и мнения:surprised":[["pas","**was** — прошедшее от **be** (am / is → was, are → were)"]],"Чувства и мнения:I hope so":[["fs","**Will it be** — will + глагол: будущее — решение, обещание или прогноз"]],"Здоровье:pill":[["pas","**Did you take** — вопрос в прошедшем: did + глагол в начальной форме"]],"Здоровье:nose":[["pc","**is running** — am / is / are + -ing: действие идёт сейчас или в этот период"]],"Деньги и покупки:sale":[["pas","**were** — прошедшее от **be** (am / is → was, are → were)"]],"Деньги и покупки:save":[["pc","**I'm saving** — am / is / are + -ing: действие идёт сейчас или в этот период (I'm = I am)"]],"Глаголы-3:appear":[["pas","**appeared** — прошедшее время: appear + -ed"]],"Глаголы-3:die":[["pas","**died** — прошедшее время: die + -ed"]],"Глаголы-3:drop":[["pas","**dropped** — прошедшее время: drop → dropped"]],"Глаголы-3:expect":[["pas","**didn't expect** — отрицание в прошедшем: didn't + глагол в начальной форме (didn't = did not)"]],"Глаголы-3:hide (hid, hidden)":[["pas","**did you hide** — вопрос в прошедшем: did + глагол в начальной форме"]],"Глаголы-3:jump":[["pas","**jumped** — прошедшее время: jump + -ed"]],"Глаголы-3:kiss":[["pas","**kissed** — прошедшее время: kiss + -ed"]],"Глаголы-3:knock":[["pc","**is knocking** — am / is / are + -ing: действие идёт сейчас или в этот период"]],"Глаголы-3:mention":[["pas","**mentioned** — прошедшее время: mention + -ed"]],"Глаголы-3:notice":[["pas","**didn't notice** — отрицание в прошедшем: didn't + глагол в начальной форме (didn't = did not)"]],"Глаголы-3:offer":[["pas","**offered** — прошедшее время: offer + -ed"]],"Глаголы-3:promise":[["fs","**I'll call** — will + глагол: будущее — решение, обещание или прогноз (I'll = I will)"]],"Глаголы-3:realize":[["pas","**didn't realize** — отрицание в прошедшем: didn't + глагол в начальной форме (didn't = did not); **was** — прошедшее от **be** (am / is → was, are → were)"]],"Глаголы-3:recognize":[["pas","**didn't recognize** — отрицание в прошедшем: didn't + глагол в начальной форме (didn't = did not)"]],"Глаголы-3:refuse":[["pas","**refused** — прошедшее время: refuse + -ed"]],"Глаголы-3:reply":[["pas","**didn't reply** — отрицание в прошедшем: didn't + глагол в начальной форме (didn't = did not)"]],"Дом и вещи:letter":[["pas","**got** — прошедшая форма **get** (неправильный глагол: get – got – got / gotten)"]],"Природа:flower":[["pas","**gave** — прошедшая форма **give** (неправильный глагол: give – gave – given)"]],"Природа:forest":[["pas","**went** — прошедшая форма **go** (неправильный глагол: go – went – gone)"]],"Природа:ground":[["pas","**fell** — прошедшая форма **fall** (неправильный глагол: fall – fell – fallen)"]],"Природа:cloud":[["gt","**it's going to rain** — am / is / are going to + глагол: «собираюсь» или «вот-вот случится» (it's = it is)"]],"Природа:storm":[["pas","**was** — прошедшее от **be** (am / is → was, are → were)"]],"Время-2:recently":[["pas","**moved** — прошедшее время: move + -ed"]],"Время-2:the day after tomorrow":[["pc","**I'm leaving** — am / is / are + -ing: здесь о будущем, о том, что уже запланировано (I'm = I am)"]],"Время-2:the day before yesterday":[["pas","**saw** — прошедшая форма **see** (неправильный глагол: see – saw – seen)"]],"Время-2:last night":[["pas","**didn't sleep** — отрицание в прошедшем: didn't + глагол в начальной форме (didn't = did not)"]],"Время-2:in time":[["pas","**arrived** — прошедшее время: arrive + -ed"]],"Время-2:in a minute":[["fs","**I'll be** — will + глагол: будущее — решение, обещание или прогноз (I'll = I will)"]],"Время-2:right away":[["fs","**I'll do** — will + глагол: будущее — решение, обещание или прогноз (I'll = I will)"]],"Фразы-2:good morning":[["pas","**Did you sleep** — вопрос в прошедшем: did + глагол в начальной форме"]],"Фразы-2:how's it going?":[["pc","**how's it going** — am / is / are + -ing: действие идёт сейчас или в этот период (how's = how is)"]],"Фразы-2:I'm sorry to hear that":[["pas","**lost** — прошедшая форма **lose** (неправильный глагол: lose – lost – lost)"]],"Фразы-2:hang on":[["fs","**I'll check** — will + глагол: будущее — решение, обещание или прогноз (I'll = I will)"]],"Фразы-2:really?":[["pc","**I'm moving** — am / is / are + -ing: здесь о будущем, о том, что уже запланировано (I'm = I am)"]],"Фразы-2:not at all":[["pc","**Am I bothering** — am / is / are + -ing: действие идёт сейчас или в этот период"]],"Фразы-2:I'll be right back":[["fs","**I'll be** — will + глагол: будущее — решение, обещание или прогноз (I'll = I will)"]],"Фразы-2:how was it?":[["pas","**went** — прошедшая форма **go** (go – went – gone); **was** — прошедшее от **be** (am / is → was, are → were)"]],"Фразы-2:I'm starving":[["pc","**I'm starving** — am / is / are + -ing: действие идёт сейчас или в этот период (I'm = I am)"]],"Работа и учёба-2:university":[["pas","**did you go** — вопрос в прошедшем: did + глагол в начальной форме"]],"Работа и учёба-2:course":[["pc","**I'm taking** — am / is / are + -ing: действие идёт сейчас или в этот период (I'm = I am)"]],"Работа и учёба-2:vocabulary":[["pc","**is growing** — am / is / are + -ing: действие идёт сейчас или в этот период"]],"Работа и учёба-2:quit (quit)":[["pas","**quit** — прошедшее время: у quit все три формы одинаковые (quit – quit – quit)"]]};
+const TIDEA = {"ps":["Present Simple","обычно, всегда, факты","То, что бывает **вообще**: привычки, факты, расписания, постоянные состояния. Не «прямо сейчас», а «обычно»."],"pc":["Present Continuous","прямо сейчас, временно","Действие **идёт сейчас** или в этот период и ещё не закончилось: процесс. Формула: am / is / are + глагол с -ing."],"pp":["Present Perfect","уже, результат, опыт","Мост из прошлого в настоящее: что-то произошло (когда — неважно или не сказано), и это **важно сейчас** — результат, опыт или ситуация, которая длится до сих пор."],"ppc":["Present Perfect Continuous","сколько уже длится","Процесс начался в прошлом и **идёт до сих пор** (или только что закончился, и видны следы). Главное — длительность: «сколько уже»."],"pas":["Past Simple","было и закончилось","Действие **произошло и закончилось** в прошлом. Обычно ясно когда: вчера, в 2010-м, час назад, тогда."],"pac":["Past Continuous","процесс в момент прошлого","Действие было **в процессе** в какой-то момент прошлого: «в 8 вечера я ужинал», «когда ты позвонил, я спал»."],"pap":["Past Perfect","раньше другого в прошлом","Действие произошло **раньше другого** действия в прошлом — «прошлое в прошлом»: когда мы пришли, фильм уже начался."],"papc":["Past Perfect Continuous","сколько длилось до момента в прошлом","**Сколько времени** длился процесс до определённого момента в прошлом: «я ждал уже час, когда он пришёл»."],"fs":["Future Simple (will)","решение сейчас, прогноз, обещание","Будущее, которое мы **предполагаем, обещаем или решаем прямо сейчас**. will + начальная форма глагола."],"gt":["be going to","собираюсь, планы","**Планы и намерения**, которые уже есть («собираюсь»), и прогноз по тому, что **видно сейчас** («сейчас упадёт»)."],"fc":["Future Continuous","процесс в момент будущего","Действие будет **в процессе** в определённый момент будущего: «завтра в 10 я буду лететь в самолёте»."],"fp":["Future Perfect","будет сделано к моменту","Действие будет **завершено к определённому моменту** в будущем: «к пятнице я закончу»."],"fpc":["Future Perfect Continuous","сколько будет длиться к моменту","**Сколько времени** будет длиться процесс к моменту в будущем: «в мае будет пять лет, как я здесь работаю»."]};
+const tmd = (s, en) => esc(s).replace(/\*\*(.+?)\*\*/g, en ? '<b lang="en">$1</b>' : '<b>$1</b>');
+let TNMET = new Set();
+try { TNMET = new Set(JSON.parse(localStorage.getItem('core-tnmet') || '[]')); } catch (e) {}
+const saveMet = () => { try { localStorage.setItem('core-tnmet', JSON.stringify([...TNMET])); } catch (e) {} };
+const tnRows = x => (x && !x.own && TH[x.id]) || [];
+function tnHtml(x, card) {
+  const rows = tnRows(x);
+  if (!rows.length) return '';
+  const row = ([t, s]) => `<div class="tnh"><span>${tmd(s, true)}</span> <button type="button" class="tnl" data-tg="${t}">${esc(TIDEA[t][0])}&nbsp;›</button></div>`;
+  // Время встретилось впервые — сначала коротко, что оно значит. На карточке с пояснением места нет: объясним на следующей.
+  const nw = card && !x.note && rows.find(([t]) => !TNMET.has(t));
+  if (nw) {
+    const d = TIDEA[nw[0]];
+    return `<div class="tnx"><div class="tnxh">Новое время: <span lang="en">${esc(d[0])}</span></div><p>${tmd(d[2])}</p>${rows.map(row).join('')}</div>`;
+  }
+  return rows.map(row).join('');
+}
+function tnMeet(x) {
+  if (x.note) return;
+  let ch = false;
+  for (const [t] of tnRows(x)) if (!TNMET.has(t)) { TNMET.add(t); ch = true; }
+  if (ch) saveMet();
+}
+
+// Проверочная: каждые 50 пройденных карточек — 10 предложений из них, с русского на английский.
+const QZ_EVERY = 50, QZ_N = 10, QZ_MIN = 10;
+let QZ = {};
+try { QZ = JSON.parse(localStorage.getItem('core-quiz') || '{}') || {}; } catch (e) {}
+const saveQz = () => { try { localStorage.setItem('core-quiz', JSON.stringify(QZ)); } catch (e) {} };
+let zFocus = false;
+const predl = n => n % 10 === 1 && n % 100 !== 11 ? 'предложение' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'предложения' : 'предложений';
+function qzSt() { const k = posKey(); return QZ[k] || (QZ[k] = { seen: [], run: null }); }
+function qzRun() { const q = QZ[posKey()]; return (q && q.run) || null; }
+function qzItem(id) { const x = W.find(y => y.id === id); return x ? pv(x) : null; }
+function qzStart(q, at, ids) {
+  const n = ids ? 0 : q.seen.length;
+  const list = (ids || q.seen).map(qzItem).filter(x => x && x.en && x.ru);
+  if (!ids) q.seen = [];
+  for (let i = list.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [list[i], list[j]] = [list[j], list[i]]; }
+  if (!list.length) { q.run = null; return false; }
+  q.run = { items: list.slice(0, QZ_N).map(x => x.id), i: 0, first: {}, ans: '', res: null, hint: 0, n, at: at || null, done: false };
+  zFocus = true;
+  return true;
+}
+// Вызывается, когда карточку пролистали вперёд.
+function qzAfter(x, r, next) {
+  tnMeet(x);
+  const q = qzSt();
+  if (!q.seen.includes(x.id)) q.seen.push(x.id);
+  if (q.seen.length >= QZ_EVERY || (r.end && q.seen.length >= QZ_MIN)) {
+    // Место в колоде — уже на следующей карточке: после проверочной (и после перезапуска) продолжим с неё.
+    if (qzStart(q, next && next.id) && next) { POS[cardPosKey()] = next.id; try { localStorage.setItem('core-pos', JSON.stringify(POS)); } catch (e) {} }
+  }
+  saveQz();
+}
+function qzLeft() {
+  const q = QZ[posKey()], n = QZ_EVERY - (q ? q.seen.length : 0);
+  return n > 0 && n <= 10 ? ` · проверочная через ${n} ${kart(n)}` : '';
+}
+// Ошибки проверочной — в «Повторить»: такие карточки вернутся в следующем круге.
+function qzMark(run) {
+  const r = repState();
+  let ch = false;
+  for (const id of run.items) if (run.first[id] === false) { r.marks[id] = 'r'; known.delete(id); ch = true; }
+  if (ch) { save(); saveReps(); }
+}
+function qzEnd() {
+  const q = qzSt(), run = q.run;
+  q.run = null; saveQz();
+  if (run && run.at) { POS[cardPosKey()] = run.at; try { localStorage.setItem('core-pos', JSON.stringify(POS)); } catch (e) {} posFor = null; }
+  render();
+  const RS = REPS[posKey()];
+  const b = document.querySelector(RS && RS.end ? '#view .passend button' : '#view [data-a=know]');
+  if (b) b.focus({ preventScroll: true });
+}
+function zAct(a) {
+  const q = qzSt(), run = q.run;
+  if (!run) return;
+  const items = run.items.map(qzItem).filter(Boolean), x = items[run.i];
+  if (a === 'check' || a === 'skip') {
+    if (!x || run.res) return;
+    const ans = (run.ans || '').trim();
+    if (a === 'check' && !ans) { zFocus = true; render(); return; }
+    run.warn = a === 'check' && /[а-яё]/i.test(ans) && !/[а-яё]/i.test(x.en);
+    if (!run.warn) {
+      const r = a === 'skip' ? { ok: false, skip: true } : CK.check(ans, x.en, PS.alt[x.id]);
+      r.ans = ans;
+      if (!(x.id in run.first)) {
+        run.first[x.id] = r.ok; r.firstTry = true;
+        const st = PS.stats[x.id] || [0, 0]; st[r.ok ? 0 : 1]++; PS.stats[x.id] = st; savePrac();
+      }
+      run.res = r; run.t = Date.now();
+      if (PS.voice) say(x.en);
+    }
+  } else if (a === 'next' || a === 'over') {
+    if (!run.res || Date.now() - (run.t || 0) < 300) return;
+    if (a === 'over' && x && !run.res.ok && !run.res.skip) {
+      // «Я ответил правильно»: засчитываем и запоминаем вариант — как в практикуме.
+      if (run.res.firstTry) { run.first[x.id] = true; const st = PS.stats[x.id]; if (st) { st[1]--; st[0]++; } }
+      const al = PS.alt[x.id] || [];
+      if (run.res.key && !al.includes(run.res.key)) al.push(run.res.key);
+      PS.alt[x.id] = al; savePrac();
+    }
+    run.i++; run.res = null; run.ans = ''; run.hint = 0; run.warn = false;
+    if (run.i >= items.length) { run.done = true; qzMark(run); }
+  } else if (a === 'hint') run.hint = Math.min(2, run.hint + 1);
+  else if (a === 'say') { if (x) say(x.en); return; }
+  else if (a === 'quit') { qzMark(run); qzEnd(); return; }
+  else if (a === 'end') { qzEnd(); return; }
+  else if (a === 'redo') { qzStart(q, run.at, items.filter(y => run.first[y.id] === false).map(y => y.id)); }
+  zFocus = true; saveQz(); render();
+}
+function renderQuiz() {
+  const run = qzRun(), items = run.items.map(qzItem).filter(Boolean);
+  if (!items.length) { qzEnd(); return; }
+  const total = items.length;
+  if (run.i >= total && !run.done) { run.done = true; qzMark(run); saveQz(); }
+  $('fs').className = 'm-quiz';
+  $('fsTitle').textContent = 'Проверочная · ' + scopeName();
+  $('fsSub').textContent = run.done ? 'Итоги' : `Предложение ${run.i + 1} из ${total}`;
+  $('fsBar').style.width = (run.done ? 100 : (run.i + (run.res ? 1 : 0)) / total * 100) + '%';
+  let h;
+  if (run.done) {
+    const ok = items.filter(x => run.first[x.id]).length, miss = items.filter(x => run.first[x.id] === false);
+    const RS = REPS[posKey()];
+    h = `<div class="pcard"><div class="meta">Проверочная пройдена</div>
+      <div class="pru">Верно: ${ok} из ${total}</div>
+      <div class="hint">${miss.length ? 'Карточки с ошибками отмечены «Повторить» — они вернутся в следующем круге.' : 'Без единой ошибки!'}</div></div>
+      <div class="cardbtns"><button data-z="end" class="know">${RS && RS.end ? 'К итогам круга →' : 'Дальше по карточкам →'}</button>${miss.length ? `<button data-z="redo">Ещё раз ошибки (${miss.length})</button>` : ''}</div>
+      ${miss.length ? '<h3 class="rephead">Где были ошибки:</h3><div class="list">' + miss.map(x => `<div class="item"><b lang="en">${esc(x.w)}</b><span class="tr">${esc(x.tr)}</span><span lang="en">${esc(x.en)}</span><span class="ru">${esc(x.ru)}</span></div>`).join('') + '</div>' : ''}`;
+  } else {
+    const x = items[run.i], r = run.res;
+    h = (run.i === 0 && !r && run.n ? `<p class="qzin">Позади ${run.n} ${kartN(run.n)}. Проверь себя: переведи на английский ${total} ${predl(total)} из них.</p>` : '') + `<div class="pcard">
+      <div class="meta">Проверочная · ${run.i + 1} из ${total}</div>
+      <div class="pru" lang="ru">${esc(x.ru)}</div>
+      ${(run.hint || r) && !(x.own && x.ru === x.tr) ? `<div class="hint">Слово: <b lang="en">${esc(x.w)}</b> — ${esc(x.tr)}</div>` : ''}
+      ${run.hint > 1 && !r ? `<div class="mask" aria-label="Первые буквы слов">${esc(CK.mask(x.en))}</div>` : ''}
+    </div>`;
+    if (!r) {
+      h += `${run.warn ? '<p class="small" role="alert" style="color:var(--red);margin:12px 0 0">Похоже, включена русская раскладка — переключи на английскую.</p>' : ''}<textarea id="zAns" rows="2" placeholder="Напиши перевод на английском и нажми Enter" aria-label="Перевод на английском" autocomplete="off" autocorrect="off" autocapitalize="sentences" spellcheck="false" enterkeyhint="done" lang="en"></textarea>
+      <div class="cardbtns"><button data-z="check" class="know">Проверить</button>${run.hint < 2 ? `<button data-z="hint">${run.hint ? 'Первые буквы' : 'Подсказка'}</button>` : ''}<button data-z="skip">Не знаю</button></div>
+      <div class="clinks"><button data-z="quit" class="linkbtn">Пропустить проверочную</button></div>`;
+    } else {
+      const verdict = r.ok ? '✓ Верно!' : r.skip ? 'Вот правильный ответ' : r.errs === 1 ? '✗ Почти! Одна ошибка' : '✗ Неверно';
+      h += `<div class="res${r.ok ? '' : ' bad'}" role="status">
+        <div class="verdict">${verdict}</div>
+        ${!r.ok && !r.skip ? `<div class="line"><span class="lbl">Твой ответ</span>${CK.mark(r.ans, r.U, r.badU, 'x')}</div>` : ''}
+        <div class="line"><span class="lbl">Правильно</span><span lang="en">${r.R && !r.ok ? CK.mark(x.en, r.R, r.badR, 'm') : esc(x.en)}</span><button class="say" data-z="say">Послушать</button></div>
+        ${tnHtml(x)}
+        ${r.ok && r.fixes && r.fixes.length ? `<div class="small">Засчитано, но не забудь апостроф: ${r.fixes.map(esc).join(', ')}</div>` : ''}
+        ${r.alt ? '<div class="small">Засчитано: этот вариант ты раньше отметил как правильный.</div>' : ''}
+        ${!r.ok && x.note ? `<div class="note"><b>Как понимать:</b> ${esc(x.note)}</div>` : ''}
+        ${!r.ok && !r.skip ? '<div class="small">Если перевёл верно, но другими словами, — жми «Я ответил правильно».</div>' : ''}
+      </div>
+      <div class="cardbtns"><button data-z="next" class="know">${run.i + 1 < total ? 'Дальше →' : 'Итоги →'}</button>${!r.ok && !r.skip ? '<button data-z="over">Я ответил правильно</button>' : ''}</div>`;
+    }
+  }
+  $('view').innerHTML = h;
+  if ($('zAns')) $('zAns').value = run.ans || '';
+  if (zFocus) {
+    zFocus = false;
+    const el = $('zAns') || document.querySelector('#view [data-z=next], #view [data-z=end]');
+    if (el) el.focus({ preventScroll: true });
+  }
+}
+/* QUIZ-END */
 
 /* CARDS-PLUS-BEGIN — he / she / it, свои карточки, заучивание */
 // he / she / it — только там, где форма заметно отличается от обычного «+s».
@@ -3614,6 +3821,8 @@ function go(t, pr, fresh) {
   if (!valid(t)) return;
   if (N.open) SCR[vkey()] = $('tnView').scrollTop;
   const st = { tn: 1 }; if (t) st.t = t; if (pr) st.pr = 1;
+  // Под «Временами» открыты карточки — запись истории это помнит, и «назад» вернёт к ним.
+  if (history.state && history.state.fs) st.fs = 1;
   history.pushState(st, '');
   N.open = true; N.t = t || null; N.pr = !!pr;
   if (N.pr) { prepRound(t, fresh); focusAns = true; }
@@ -3632,9 +3841,17 @@ addEventListener('popstate', () => {
   N.open = !!st.tn && valid(st.t); N.t = N.open ? st.t || null : null; N.pr = N.open && !!st.pr;
   if (N.pr) prepRound(N.t, false);
   paint();
-  if (!N.open) { const b = $('openTn'); if (b && document.activeElement === document.body) b.focus({ preventScroll: true }); }
+  if (!N.open) {
+    const b = backTo && backTo.isConnected ? backTo : document.documentElement.classList.contains('fs-open') ? $('fsBack') : $('openTn');
+    backTo = null;
+    const a = document.activeElement;
+    if (b && (!a || a === document.body || $('tn').contains(a))) b.focus({ preventScroll: true });
+  }
 });
 $('tnBack').onclick = () => history.back();
+// Ссылка «Past Simple ›» в карточке: время открывается поверх, «назад» — к той же карточке.
+let backTo = null;
+window.CORE_TN = (t, from) => { if (!T[t]) return; backTo = from || null; go(t); };
 $('openTn').onclick = () => openFromMain(null);
 $('tnMix').onclick = () => openFromMain('mix', true);
 $('tnStrip').addEventListener('click', e => { const b = e.target.closest('[data-tn]'); if (b) openFromMain(b.dataset.tn); });
