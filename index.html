@@ -85,9 +85,6 @@ button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
 .forms3 code,.rec code{font-family:inherit;font-weight:600;color:var(--red)}
 .rec{columns:2 300px;gap:20px}
 .rec div{break-inside:avoid;margin-bottom:12px;border-left:3px solid var(--line);padding-left:12px}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:10px}
-.steps div{background:var(--card);border-radius:14px;padding:16px}
-.big{font-family:Rubik,sans-serif;font-size:42px;font-weight:700;color:var(--red);line-height:1}
 p{max-width:75ch}
 .small{font-size:14px;color:var(--mut)}
 a{color:var(--ok)}
@@ -489,6 +486,34 @@ section[id]{scroll-margin-top:var(--top)}
 .qzin{margin:4px 0 0;font-size:16px;line-height:1.45}
 #zAns{display:block;width:100%;margin-top:12px;min-height:84px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:inherit;padding:12px 14px;font:inherit;font-size:20px;resize:vertical}
 #zAns:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+/* Быстрая проверка: лента тестов внизу главной */
+.qtscore{margin:4px 0 0;font-size:15px;color:var(--mut);min-height:1.4em}
+.qtfeed{display:flex;flex-direction:column;gap:14px;max-width:680px;margin-top:10px}
+.qt{background:var(--card);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;border:1px solid var(--line)}
+.qt .qtk{font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mut)}
+.qt .qtq{font:600 clamp(22px,5vw,28px)/1.25 Rubik,sans-serif;overflow-wrap:anywhere}
+.qt .qtq.qts{font-size:clamp(19px,4.4vw,23px);font-weight:500}
+.qt .qtq .gap{display:inline-block;min-width:4ch;border-bottom:3px solid var(--red);margin:0 3px}
+.qt .qtsub{font-size:15px;color:var(--mut)}
+.qto{display:grid;grid-template-columns:1fr;gap:8px}
+.qto.two{grid-template-columns:1fr 1fr}
+.qto button{min-height:52px;padding:8px 12px;text-align:left;line-height:1.25;font-size:16px;border-radius:12px;background:var(--bg)}
+.qto button.ok{background:var(--ok);border-color:var(--ok);color:var(--bg)}
+.qto button.bad{background:var(--red);border-color:var(--red);color:#fff}
+.qto button:disabled{cursor:default}
+.qto button:disabled:not(.ok):not(.bad){opacity:.55}
+.qtr{font-size:15px;line-height:1.45}
+.qtr:empty{display:none}
+.qtr .v{font-weight:700;margin-right:6px}
+.qtr .v.ok{color:var(--ok)}.qtr .v.bad{color:var(--red)}
+.qtr .ex{display:block;margin-top:4px}
+.qtr .ex i{font-style:normal;color:var(--mut)}
+.qtr .sayl{min-height:32px;padding:0 10px;margin-left:6px;font-size:14px;vertical-align:middle}
+.qtmore{margin-top:14px;min-height:48px;width:100%;max-width:680px}
+.qt.pre{opacity:0;transform:translateY(18px)}
+.qt.in{opacity:1;transform:none;transition:opacity .45s ease,transform .45s ease}
+@media (prefers-reduced-motion:reduce){.qt.pre{transform:none}.qt.in{transition:opacity .2s}}
+@media (min-width:600px){.qto{grid-template-columns:1fr 1fr}}
 header{padding-top:calc(28px + env(safe-area-inset-top))}
 body{padding-bottom:env(safe-area-inset-bottom)}
 .wrap{padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
@@ -498,7 +523,7 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 <header><div class="wrap">
 <h1>Ядро английского: <span id="cnt">1001</span> слов в предложениях</h1>
 <p>Около тысячи самых нужных слов и фраз живой речи — каждое внутри простого предложения, а у ~120 трудных слов есть пояснение «как понимать»: служебные слова, глаголы и фразовые глаголы, числа и дни, быт, город, здоровье, деньги, работа, чувства и разговорные фразы. Слова разложены по папкам уровней A1–B2, а в папке «Все слова» — всё сразу. В «Практикуме» ты сам переводишь предложения с русского, а страница проверяет ответ.</p>
-<nav><a href="#words">Слова</a><a href="#books">Книги</a><a href="#tenses">Времена</a><a href="#method">Методика</a></nav>
+<nav><a href="#words">Слова</a><a href="#books">Книги</a><a href="#tenses">Времена</a><a href="#quick">Проверка</a></nav>
 </div></header>
 
 <section id="words"><div class="wrap">
@@ -616,13 +641,13 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 </div>
 </div></section>
 
-<section id="method"><div class="wrap">
-<h2>Методика: 80/20 вместо 100%</h2>
-<p>Твой товарищ прав наполовину. ~700–1000 самых частых слов действительно дают 85–90% слов в обычной разговорной речи. Но оставшиеся 10% — часто как раз ключевые слова темы: 2000–3000 слов дают уверенное понимание большей части разговоров, а совсем свободное — ближе к 6000. Эта тысяча — не точный научный список, а практичная подборка: частотное ядро плюс бытовые слова. Хорошая новость: первые 1000 дают говорить уже сейчас, а остальное добирается само — из сериалов, видео и общения.</p>
-<div class="steps" id="steps"></div>
-<h3 style="margin-top:26px">План на день (~30 минут)</h3>
-<div class="steps" id="plan"></div>
-<p class="small" style="margin-top:20px">Источники: <a href="https://newgeneralservicelist.com/ngsl-spoken">NGSL-Spoken</a> (721 слово ≈ 90% неподготовленной речи), <a href="https://en.wikipedia.org/wiki/New_General_Service_List">New General Service List</a>, <a href="https://ginsengenglish.com/blog/english-verb-tense-frequency">частотность глагольных форм</a>, <a href="https://jan.ucc.nau.edu/biber/Biber/Biber_Reppen_2002.PDF">Biber &amp; Reppen, 2002</a>.</p>
+
+<section id="quick"><div class="wrap">
+<h2>Быстрая проверка</h2>
+<p class="lead">Листай вниз — тесты появляются сами: что значит слово, как сказать по-английски, пропуск в предложении, неправильные глаголы, какое это время. Слова берутся из тех, что ты уже проходил в карточках.</p>
+<p class="qtscore" id="qtScore"></p>
+<div class="qtfeed" id="qtFeed"></div>
+<button type="button" class="qtmore" id="qtMore">Ещё тесты</button>
 </div></section>
 
 <script>
@@ -2433,24 +2458,6 @@ document.addEventListener('keydown', e => {
 });
 
 
-const STEPS = [
-  ['80/20', 'Сначала частотное', 'Слова этой страницы встречаются в речи постоянно. Редкие слова учи, только когда они нужны тебе лично.'],
-  ['1', 'Слово — только в предложении', 'Запоминай куски целиком: «Can I have the bill?», а не «have = иметь». Так грамматика усваивается сама.'],
-  ['2', 'Переделай под себя', 'Каждое предложение перепиши про свою жизнь: «I live in a small town» → «I live in Samara». Своё запоминается в разы лучше.'],
-  ['3', 'Повторяй с интервалами', 'Через 1 день, 3 дня, неделю, две недели. Не помнишь — слово снова в начало. Отлично работает в Anki.'],
-  ['4', 'Много понятного слушания', 'Сериалы и YouTube на английском с английскими субтитрами, где понимаешь большую часть. Это главный источник новых слов.'],
-  ['5', 'Говори с первого дня, с ошибками', 'Цель — чтобы тебя поняли, а не идеальность. Ошибки во временах редко ломают смысл.']
-];
-$('steps').innerHTML = STEPS.map(([n, h, t]) => `<div><div class="big">${n}</div><h3>${h}</h3><p>${t}</p></div>`).join('');
-
-const PLAN = [
-  ['10 мин', 'Новые слова', '10 новых карточек: прочитай вслух, послушай, переделай предложение под себя.'],
-  ['5 мин', 'Практикум', 'Раунд из 10 предложений: читаешь по-русски, пишешь по-английски. Ошибки вернутся в конце раунда и чаще — в следующих раундах.'],
-  ['10 мин', 'Слушание', 'Видео или подкаст на английском. Не переводи каждое слово — лови смысл.'],
-  ['5 мин', 'Говорение', 'Расскажи вслух про свой день: 5 предложений в Past Simple, 3 — про планы с will.']
-];
-$('plan').innerHTML = PLAN.map(([n, h, t]) => `<div><div class="big">${n}</div><h3>${h}</h3><p>${t}</p></div>`).join('');
-
 /* REPS-BEGIN — «Знаю» / «Повторить» и круги: в следующий круг идут только карточки «Повторить» */
 const SPK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 const sayBtn = (k, x, label) => `<button class="sayb" data-${k}="${esc(x.id)}" aria-label="${label}" title="${label}">${SPK}</button>`;
@@ -2676,6 +2683,160 @@ function renderQuiz() {
   }
 }
 /* QUIZ-END */
+
+/* FEED-BEGIN — «Быстрая проверка»: тесты подгружаются, пока листаешь вниз */
+{
+const QT = { n: 0, ok: 0, done: 0, recent: [], max: 150 };
+const shuf = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const head = w => w.replace(/\s*\(.*?\)\s*/g, ' ').trim();
+const NOUN_PL = new Set(['man', 'woman', 'child', 'tooth', 'foot']);
+// Неправильные глаголы — из самих карточек: «go (went, gone)», «buy (bought)».
+function forms(x) {
+  const m = /^([a-z]+) \(([a-z]+)(?:, ([a-z]+))?\)$/.exec(x.w);
+  if (!m || NOUN_PL.has(m[1])) return null;
+  return { b: m[1], p: m[2], pp: m[3] || m[2] };
+}
+const edForm = b => /e$/.test(b) ? b + 'd' : /[^aeiou]y$/.test(b) ? b.slice(0, -1) + 'ied' : b + 'ed';
+const okTr = x => x.tr && x.tr.length <= 34 && !x.tr.includes('«');
+// Сначала слова, которые уже проходил: «Знаю», «Повторить» и пролистанные в карточках.
+function pools() {
+  const all = W.filter(x => okTr(x) && (!x.own || x.w.length <= 40));
+  let lvl = all.filter(inLv);
+  if (lvl.length < 12) lvl = all.filter(x => x.lv === 'A1');
+  const met = new Set(known);
+  for (const r of Object.values(REPS)) for (const id in r.marks) met.add(id);
+  for (const q of Object.values(QZ)) for (const id of q.seen || []) met.add(id);
+  return { all, lvl, met: all.filter(x => met.has(x.id)) };
+}
+function choose(P, ok) {
+  const src = P.met.length >= 8 && Math.random() < 0.75 ? P.met : P.lvl;
+  for (let t = 0; t < 30; t++) { const x = pick(src); if (ok(x) && !QT.recent.includes(x.id)) return x; }
+  return src.find(x => ok(x)) || null;
+}
+// Неверные варианты — по возможности из той же темы, чтобы было не слишком очевидно.
+// Слова с похожим переводом («делать» у do и make) в варианты не берём: правильных было бы два.
+const stems = tr => new Set(String(tr).toLowerCase().split(/[^а-яё]+/).filter(w => w.length >= 4).map(w => w.slice(0, 4)));
+const clash = (a, b) => { const A = stems(a.tr); for (const w of stems(b.tr)) if (A.has(w)) return true; return head(a.w).toLowerCase() === head(b.w).toLowerCase(); };
+function others(P, x, key, n) {
+  const val = key(x).toLowerCase(), seen = new Set([val]), out = [];
+  for (const src of [shuf(P.all.filter(y => y.blk === x.blk)), shuf(P.all.slice())]) {
+    for (const y of src) {
+      const v = key(y); if (!v || seen.has(v.toLowerCase()) || y.id === x.id || clash(x, y)) continue;
+      seen.add(v.toLowerCase()); out.push(v); if (out.length >= n) return out;
+    }
+  }
+  return out;
+}
+const TNAMES = ['ps', 'pc', 'pas', 'pp', 'fs', 'gt'];
+// Один тест: вопрос, варианты, правильный ответ и что показать после ответа.
+function makeTest() {
+  const P = pools(), r = Math.random();
+  let x, t;
+  if (r < 0.12) {          // неправильный глагол
+    x = choose(P, y => !!forms(y));
+    if (x) {
+      const f = forms(x), third = f.pp !== f.p && Math.random() < 0.35;
+      const right = third ? f.pp : f.p;
+      const opts = [...new Set([right, f.pp, f.p, f.b, edForm(f.b), f.b + 's'])].filter((v, i) => i === 0 || v !== right).slice(0, 4);
+      const same = f.b === f.p && f.p === f.pp;
+      t = { k: third ? 'Третья форма (have …)' : 'Прошедшее время (вчера …)', q: f.b, en: true, oen: true, opts, right,
+        more: same ? `у ${f.b} все три формы одинаковые` : `${f.b} – ${f.p} – ${f.pp}`, mru: same };
+    }
+  } else if (r < 0.24) {   // какое время
+    x = choose(P, y => !!TH[y.id]);
+    if (x) {
+      const row = TH[x.id][0], right = TIDEA[row[0]][0];
+      const opts = [right, ...shuf(TNAMES.filter(id => id !== row[0])).slice(0, 3).map(id => TIDEA[id][0])];
+      t = { k: 'Какое это время?', q: x.en, en: true, oen: true, sent: true, sub: x.ru, opts, right, more: row[1], md: true };
+    }
+  } else if (r < 0.5) {    // пропуск в предложении
+    x = choose(P, y => {
+      const w = head(y.w); if (!y.en || !/^[a-z'-]+$/i.test(w) || w.length < 2) return false;
+      return new RegExp(`\\b${w}\\b`, 'i').test(y.en);
+    });
+    if (x) {
+      const w = head(x.w), m = new RegExp(`\\b${w}\\b`, 'i').exec(x.en);
+      const right = m[0];
+      const alts = others(P, x, y => { const h = head(y.w); return /^[a-z'-]+$/i.test(h) ? h : ''; }, 3)
+        .map(v => right[0] === right[0].toUpperCase() && right[0] !== right[0].toLowerCase() ? v[0].toUpperCase() + v.slice(1) : v);
+      t = { k: 'Вставь пропущенное слово', q: x.en.slice(0, m.index) + '\u0000' + x.en.slice(m.index + right.length), en: true, oen: true, sent: true, gap: true, sub: x.ru, opts: [right, ...alts], right };
+    }
+  }
+  if (!t) {
+    if (Math.random() < 0.55) { // что значит слово
+      x = choose(P, y => !!y.tr);
+      if (!x) return null;
+      t = { k: 'Что значит слово?', q: x.w, en: true, opts: [x.tr, ...others(P, x, y => y.tr, 3)], right: x.tr, ru: true };
+    } else {                    // как сказать по-английски
+      x = choose(P, y => !!y.tr);
+      if (!x) return null;
+      t = { k: 'Как по-английски?', q: x.tr, opts: [head(x.w), ...others(P, x, y => head(y.w), 3)], right: head(x.w), oen: true };
+    }
+  }
+  if (!x || t.opts.length < 2) return null;
+  t.x = x; t.opts = shuf([...new Set(t.opts)]);
+  QT.recent.push(x.id); if (QT.recent.length > 40) QT.recent.shift();
+  return t;
+}
+const TESTS = new Map();
+function cardHtml(t, id) {
+  const q = t.sent ? esc(t.q).replace('\u0000', '<span class="gap" aria-label="пропуск"></span>') : esc(t.q);
+  return `<article class="qt pre" data-qt="${id}" aria-label="Тест ${id}">
+    <div class="qtk">${esc(t.k)}</div>
+    <div class="qtq${t.sent ? ' qts' : ''}"${t.en ? ' lang="en"' : ''}>${q}</div>
+    ${t.sub ? `<div class="qtsub">${esc(t.sub)}</div>` : ''}
+    <div class="qto${t.opts.every(o => o.length <= 16) ? ' two' : ''}">${t.opts.map((o, i) => `<button type="button" data-qo="${i}"${t.oen ? ' lang="en"' : ''}>${esc(o)}</button>`).join('')}</div>
+    <div class="qtr" role="status"></div>
+  </article>`;
+}
+const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add('in'); e.target.classList.remove('pre'); io.unobserve(e.target); }
+}), { threshold: 0.15 }) : null;
+function addTests(n) {
+  const feed = $('qtFeed');
+  for (let i = 0; i < n && QT.n < QT.max; i++) {
+    const t = makeTest(); if (!t) break;
+    const id = ++QT.n; TESTS.set(id, t);
+    feed.insertAdjacentHTML('beforeend', cardHtml(t, id));
+    const el = feed.lastElementChild;
+    if (io) io.observe(el); else el.classList.remove('pre');
+  }
+  if (QT.n >= QT.max) { $('qtMore').hidden = true; feed.insertAdjacentHTML('beforeend', '<p class="small">На сегодня хватит — открой страницу заново, будут новые тесты.</p>'); }
+}
+function score() {
+  $('qtScore').textContent = QT.done ? `Верно ${QT.ok} из ${QT.done}` : '';
+}
+$('qtFeed').addEventListener('click', e => {
+  const sb = e.target.closest('[data-qsay]');
+  if (sb) { say(sb.dataset.qsay); return; }
+  const b = e.target.closest('[data-qo]'); if (!b || b.disabled) return;
+  const card = b.closest('.qt'), t = TESTS.get(+card.dataset.qt); if (!t || t.ans != null) return;
+  t.ans = +b.dataset.qo;
+  const good = t.opts[t.ans] === t.right;
+  QT.done++; if (good) QT.ok++;
+  card.querySelectorAll('[data-qo]').forEach(o => {
+    o.disabled = true;
+    if (t.opts[+o.dataset.qo] === t.right) o.classList.add('ok');
+    else if (o === b) o.classList.add('bad');
+  });
+  const x = t.x;
+  const more = t.more ? (t.md ? tmd(t.more, true) : t.mru ? esc(t.more) : `<span lang="en">${esc(t.more)}</span>`) : '';
+  const gap = card.querySelector('.gap'); if (gap) { gap.textContent = t.right; gap.removeAttribute('aria-label'); }
+  const ex = x.en && !t.sent ? `<span class="ex"><span lang="en">${esc(x.en)}</span> <i>— ${esc(x.ru)}</i><button type="button" class="sayl" data-qsay="${esc(x.en)}" aria-label="Послушать пример">Послушать</button></span>` : '';
+  const exS = t.sent ? `<button type="button" class="sayl" data-qsay="${esc(x.en)}" aria-label="Послушать предложение">Послушать</button>` : '';
+  card.querySelector('.qtr').innerHTML = (good ? '<span class="v ok">✓ Верно</span>' : `<span class="v bad">✗ Правильно:</span><b${t.oen ? ' lang="en"' : ''}>${esc(t.right)}</b>`)
+    + (more ? ` <span>${more}</span>` : '') + exS + ex;
+  score();
+  b.focus({ preventScroll: true });
+});
+$('qtMore').onclick = () => addTests(4);
+const near = () => { const b = $('qtMore'); return !b.hidden && b.offsetParent && b.getBoundingClientRect().top < innerHeight + 700; };
+function fill() { for (let k = 0; k < 6 && QT.n < QT.max && near(); k++) addTests(2); }
+if (io) new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) fill(); }, { rootMargin: '0px 0px 700px 0px' }).observe($('qtMore'));
+addTests(3);
+}
+/* FEED-END */
 
 /* CARDS-PLUS-BEGIN — he / she / it, свои карточки, заучивание */
 // he / she / it — только там, где форма заметно отличается от обычного «+s».
