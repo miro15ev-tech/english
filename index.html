@@ -486,10 +486,13 @@ section[id]{scroll-margin-top:var(--top)}
 .qzin{margin:4px 0 0;font-size:16px;line-height:1.45}
 #zAns{display:block;width:100%;margin-top:12px;min-height:84px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:inherit;padding:12px 14px;font:inherit;font-size:20px;resize:vertical}
 #zAns:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-/* Быстрая проверка: лента тестов внизу главной */
-.qtscore{margin:4px 0 0;font-size:15px;color:var(--mut);min-height:1.4em}
-.qtfeed{display:flex;flex-direction:column;gap:14px;max-width:680px;margin-top:10px}
-.qt{background:var(--card);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;border:1px solid var(--line)}
+/* Быстрая проверка: по одной карточке внизу главной */
+#quick{overflow:hidden}
+.qtbar{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:680px;margin-top:12px}
+.qtscore{margin:0;font-size:16px;font-weight:600}
+.qtfeed{max-width:680px;margin-top:10px}
+.qt{background:var(--card);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;border:1px solid var(--line);min-height:430px;scroll-margin:calc(var(--top) + 12px) 0 16px}
+.qt:focus{outline:none}
 .qt .qtk{font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mut)}
 .qt .qtq{font:600 clamp(22px,5vw,28px)/1.25 Rubik,sans-serif;overflow-wrap:anywhere}
 .qt .qtq.qts{font-size:clamp(19px,4.4vw,23px);font-weight:500}
@@ -502,17 +505,19 @@ section[id]{scroll-margin-top:var(--top)}
 .qto button.bad{background:var(--red);border-color:var(--red);color:#fff}
 .qto button:disabled{cursor:default}
 .qto button:disabled:not(.ok):not(.bad){opacity:.55}
-.qtr{font-size:15px;line-height:1.45}
+.qtr{font-size:16px;line-height:1.45}
 .qtr:empty{display:none}
 .qtr .v{font-weight:700;margin-right:6px}
 .qtr .v.ok{color:var(--ok)}.qtr .v.bad{color:var(--red)}
 .qtr .ex{display:block;margin-top:4px}
 .qtr .ex i{font-style:normal;color:var(--mut)}
 .qtr .sayl{min-height:32px;padding:0 10px;margin-left:6px;font-size:14px;vertical-align:middle}
-.qtmore{margin-top:14px;min-height:48px;width:100%;max-width:680px}
-.qt.pre{opacity:0;transform:translateY(18px)}
-.qt.in{opacity:1;transform:none;transition:opacity .45s ease,transform .45s ease}
-@media (prefers-reduced-motion:reduce){.qt.pre{transform:none}.qt.in{transition:opacity .2s}}
+.qtgo{position:relative;overflow:hidden;flex:none;min-height:52px;width:100%;margin-top:auto;border-radius:12px;background:var(--bg);font-weight:600}
+.qtgo.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.qtgo span{position:relative}
+.qtgo i{position:absolute;inset:0;background:#fff;opacity:.22;transform:scaleX(0);transform-origin:0 50%}
+.qtgo.run i{animation:qtgo var(--t,1s) linear forwards}
+@keyframes qtgo{to{transform:scaleX(1)}}
 @media (min-width:600px){.qto{grid-template-columns:1fr 1fr}}
 .undo{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding:4px 4px 4px 14px;border:1px solid var(--line);border-radius:12px;font-size:15px}
 .undo button{min-height:44px;font-weight:600}
@@ -720,10 +725,9 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 
 <section id="quick"><div class="wrap">
 <h2>Быстрая проверка</h2>
-<p class="lead">Листай вниз — тесты появляются сами: что значит слово, как сказать по-английски, пропуск в предложении, неправильные глаголы, какое это время. Слова берутся из тех, что ты уже проходил в карточках.</p>
-<p class="qtscore" id="qtScore"></p>
+<p class="lead">Короткие вопросы по одному. Чаще — про слова, которые ты уже проходил.</p>
+<div class="qtbar"><p class="qtscore" id="qtScore" role="status"></p><select id="qtSp" aria-label="Как листать карточки"><option value="fast">Листать быстро</option><option value="norm">Листать обычно</option><option value="slow">Листать медленно</option><option value="hand">Листать самому</option></select></div>
 <div class="qtfeed" id="qtFeed"></div>
-<button type="button" class="qtmore" id="qtMore">Ещё тесты</button>
 </div></section>
 
 <script>
@@ -3300,9 +3304,9 @@ function renderQuiz() {
 }
 /* QUIZ-END */
 
-/* FEED-BEGIN — «Быстрая проверка»: тесты подгружаются, пока листаешь вниз */
+/* FEED-BEGIN — «Быстрая проверка»: по одному вопросу, карточки перелистываются сами */
 {
-const QT = { n: 0, ok: 0, done: 0, recent: [], max: 150 };
+const QT = { ok: 0, done: 0, recent: [] };
 const shuf = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const pick = a => a[Math.floor(Math.random() * a.length)];
 const head = w => w.replace(/\s*\(.*?\)\s*/g, ' ').trim();
@@ -3328,7 +3332,9 @@ function pools() {
 function choose(P, ok) {
   const src = P.met.length >= 8 && Math.random() < 0.75 ? P.met : P.lvl;
   for (let t = 0; t < 30; t++) { const x = pick(src); if (ok(x) && !QT.recent.includes(x.id)) return x; }
-  return src.find(x => ok(x)) || null;
+  let best = null, at = Infinity;
+  for (const x of src) if (ok(x)) { const i = QT.recent.lastIndexOf(x.id); if (i < at) { at = i; best = x; } }
+  return best && (at < 0 || QT.recent.length - at > 6) ? best : null;
 }
 // Неверные варианты — по возможности из той же темы, чтобы было не слишком очевидно.
 // Слова с похожим переводом («делать» у do и make) в варианты не берём: правильных было бы два.
@@ -3395,62 +3401,115 @@ function makeTest() {
   QT.recent.push(x.id); if (QT.recent.length > 40) QT.recent.shift();
   return t;
 }
-const TESTS = new Map();
-function cardHtml(t, id) {
+// Одна карточка на экране: ответил — увидел, верно или нет, — карточка уехала вправо, пришла следующая.
+const QS = { sp: 'norm' };
+try { Object.assign(QS, JSON.parse(localStorage.getItem('core-qt') || '{}')); } catch (e) {}
+// Сколько ждать перед перелистыванием: после верного ответа и после ошибки, мс.
+// После ошибки ждём дольше, если объяснение длинное.
+const QSP = { fast: [700, 1700, 15], norm: [1300, 2800, 30], slow: [2500, 5000, 45] };
+if (QS.sp !== 'hand' && !QSP[QS.sp]) QS.sp = 'norm';
+let qt = null, qTimer = 0, qBusy = false, qAt = 0, qAnsAt = 0, qW = 0;
+const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+const qCard = () => $('qtFeed').querySelector('.qt');
+function cardHtml(t) {
   const q = t.sent ? esc(t.q).replace('\u0000', '<span class="gap" aria-label="пропуск"></span>') : esc(t.q);
-  return `<article class="qt pre" data-qt="${id}" aria-label="Тест ${id}">
+  return `<article class="qt" tabindex="-1" aria-label="${esc(t.k)}">
     <div class="qtk">${esc(t.k)}</div>
     <div class="qtq${t.sent ? ' qts' : ''}"${t.en ? ' lang="en"' : ''}>${q}</div>
     ${t.sub ? `<div class="qtsub">${esc(t.sub)}</div>` : ''}
     <div class="qto${t.opts.every(o => o.length <= 16) ? ' two' : ''}">${t.opts.map((o, i) => `<button type="button" data-qo="${i}"${t.oen ? ' lang="en"' : ''}>${esc(o)}</button>`).join('')}</div>
     <div class="qtr" role="status"></div>
+    <button type="button" class="qtgo" data-qgo><i></i><span>Не знаю</span></button>
   </article>`;
 }
-const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => {
-  if (e.isIntersecting) { e.target.classList.add('in'); e.target.classList.remove('pre'); io.unobserve(e.target); }
-}), { threshold: 0.15 }) : null;
-function addTests(n) {
-  const feed = $('qtFeed');
-  for (let i = 0; i < n && QT.n < QT.max; i++) {
-    const t = makeTest(); if (!t) break;
-    const id = ++QT.n; TESTS.set(id, t);
-    feed.insertAdjacentHTML('beforeend', cardHtml(t, id));
-    const el = feed.lastElementChild;
-    if (io) io.observe(el); else el.classList.remove('pre');
-  }
-  if (QT.n >= QT.max) { $('qtMore').hidden = true; feed.insertAdjacentHTML('beforeend', '<p class="small">На сегодня хватит — открой страницу заново, будут новые тесты.</p>'); }
+// Место под карточку не уменьшается, чтобы страница не прыгала от вопроса к вопросу.
+function qHold() {
+  const f = $('qtFeed'), c = qCard(); if (!c) return;
+  if (qW !== f.offsetWidth) { qW = f.offsetWidth; f.style.minHeight = ''; }
+  f.style.minHeight = Math.max(parseFloat(f.style.minHeight) || 0, c.offsetHeight) + 'px';
 }
-function score() {
-  $('qtScore').textContent = QT.done ? `Верно ${QT.ok} из ${QT.done}` : '';
+function qShow() {
+  const c = qCard(); if (!c) return;
+  const r = c.getBoundingClientRect();
+  if (r.bottom <= innerHeight && r.top >= 0) return;
+  if (r.bottom < 0 || r.top > innerHeight) return;
+  c.scrollIntoView({ block: r.height > innerHeight ? 'start' : 'nearest', behavior: still() ? 'auto' : 'smooth' });
 }
-$('qtFeed').addEventListener('click', e => {
-  const sb = e.target.closest('[data-qsay]');
-  if (sb) { say(sb.dataset.qsay); return; }
-  const b = e.target.closest('[data-qo]'); if (!b || b.disabled) return;
-  const card = b.closest('.qt'), t = TESTS.get(+card.dataset.qt); if (!t || t.ans != null) return;
-  t.ans = +b.dataset.qo;
-  const good = t.opts[t.ans] === t.right;
+function qDraw() {
+  const f = $('qtFeed'), had = f.contains(document.activeElement);
+  let t = null; for (let i = 0; i < 20 && !t; i++) t = makeTest();
+  qt = t; qBusy = false; qAt = Date.now();
+  if (!t) { f.innerHTML = '<p class="small">Пока не из чего собрать вопрос.</p>'; return; }
+  f.innerHTML = cardHtml(t);
+  const c = qCard();
+  qHold();
+  if (had) c.focus({ preventScroll: true });
+  if (QT.done && c.animate && !still()) c.animate([{ opacity: 0, transform: 'translateX(-28px) scale(.97)' }, { opacity: 1, transform: 'none' }], { duration: 240, easing: 'ease-out' });
+  if (QT.done) qShow();
+}
+function qStop() {
+  clearTimeout(qTimer); qTimer = 0;
+  const b = $('qtFeed').querySelector('.qtgo'); if (b) b.classList.remove('run');
+}
+function qNext() {
+  if (!qt || qt.ans == null || qBusy) return;
+  qStop(); qBusy = true;
+  const c = qCard();
+  if (!c || !c.animate || still()) { qDraw(); return; }
+  c.animate([{ transform: 'none', opacity: 1 }, { transform: 'translateX(110%) rotate(5deg)', opacity: .4 }], { duration: 260, easing: 'ease-in', fill: 'forwards' });
+  setTimeout(qDraw, 250);
+}
+function qRun(good, len) {
+  if (QS.sp === 'hand') return;
+  const [a, b, per] = QSP[QS.sp], ms = good ? a : Math.min(b * 2.2, b + len * per);
+  const go = $('qtFeed').querySelector('.qtgo');
+  go.style.setProperty('--t', ms + 'ms'); go.classList.add('run');
+  qTimer = setTimeout(qNext, ms);
+}
+function qAnswer(i, kb) {
+  const t = qt, c = qCard(); if (!t || t.ans != null || qBusy) return;
+  t.ans = i; qAnsAt = Date.now();
+  const good = t.opts[i] === t.right;
   QT.done++; if (good) QT.ok++;
-  card.querySelectorAll('[data-qo]').forEach(o => {
+  c.querySelectorAll('[data-qo]').forEach(o => {
     o.disabled = true;
     if (t.opts[+o.dataset.qo] === t.right) o.classList.add('ok');
-    else if (o === b) o.classList.add('bad');
+    else if (+o.dataset.qo === i) o.classList.add('bad');
   });
   const x = t.x;
   const more = t.more ? (t.md ? tmd(t.more, true) : t.mru ? esc(t.more) : `<span lang="en">${esc(t.more)}</span>`) : '';
-  const gap = card.querySelector('.gap'); if (gap) { gap.textContent = t.right; gap.removeAttribute('aria-label'); }
+  const gap = c.querySelector('.gap'); if (gap) { gap.textContent = t.right; gap.removeAttribute('aria-label'); }
   const ex = x.en && !t.sent ? `<span class="ex"><span lang="en">${esc(x.en)}</span> <i>— ${esc(x.ru)}</i><button type="button" class="sayl" data-qsay="${esc(x.en)}" aria-label="Послушать пример">Послушать</button></span>` : '';
   const exS = t.sent ? `<button type="button" class="sayl" data-qsay="${esc(x.en)}" aria-label="Послушать предложение">Послушать</button>` : '';
-  card.querySelector('.qtr').innerHTML = (good ? '<span class="v ok">✓ Верно</span>' : `<span class="v bad">✗ Правильно:</span><b${t.oen ? ' lang="en"' : ''}>${esc(t.right)}</b>`)
+  const r = c.querySelector('.qtr');
+  r.innerHTML = (good ? '<span class="v ok">✓ Верно</span>' : `<span class="v bad">${i < 0 ? 'Правильно:' : '✗ Неверно. Правильно:'}</span><b${t.oen ? ' lang="en"' : ''}>${esc(t.right)}</b>`)
     + (more ? ` <span>${more}</span>` : '') + exS + ex;
-  score();
-  b.focus({ preventScroll: true });
+  const go = c.querySelector('.qtgo'); go.classList.add('on'); go.lastElementChild.textContent = 'Дальше →';
+  $('qtScore').textContent = `Верно ${QT.ok} из ${QT.done}`;
+  qHold(); qShow();
+  if (kb) go.focus({ preventScroll: true });
+  qRun(good, r.textContent.length);
+}
+$('qtFeed').addEventListener('click', e => {
+  if (qBusy || !qt) return;
+  const sb = e.target.closest('[data-qsay]');
+  if (sb) { qStop(); say(sb.dataset.qsay); return; }   // слушает — не торопим
+  // Карточка могла смениться прямо под пальцем: первое мгновение нажатия не считаем.
+  if (Date.now() - qAt < 350) return;
+  const b = e.target.closest('[data-qo]');
+  if (b) { if (!b.disabled) qAnswer(+b.dataset.qo, e.detail === 0); return; }
+  if (qt.ans == null) { if (e.target.closest('[data-qgo]')) qAnswer(-1, e.detail === 0); return; }
+  if (Date.now() - qAnsAt < 350 || String(getSelection())) return;
+  if (e.target.closest('.qt')) qNext();
 });
-$('qtMore').onclick = () => addTests(4);
-const near = () => { const b = $('qtMore'); return !b.hidden && b.offsetParent && b.getBoundingClientRect().top < innerHeight + 700; };
-function fill() { for (let k = 0; k < 6 && QT.n < QT.max && near(); k++) addTests(2); }
-if (io) new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) fill(); }, { rootMargin: '0px 0px 700px 0px' }).observe($('qtMore'));
-addTests(3);
+$('qtSp').value = QS.sp;
+$('qtSp').onchange = e => {
+  QS.sp = e.target.value;
+  try { localStorage.setItem('core-qt', JSON.stringify(QS)); } catch (er) {}
+  if (QS.sp === 'hand') qStop();
+};
+addEventListener('resize', () => { if (qW !== $('qtFeed').offsetWidth) qHold(); });
+qDraw();
 }
 /* FEED-END */
 
@@ -4055,7 +4114,7 @@ function renderEar() {
 
 /* BAK-BEGIN — копия прогресса: файл, из которого всё восстанавливается */
 const BK_KEYS = ['core-known', 'core-own', 'core-rep', 'core-pos', 'core-hist', 'core-quiz', 'core-prac', 'core-round', 'core-learn', 'core-lround', 'core-order', 'core-tnmet',
-  'core-srs', 'core-rev', 'core-day', 'core-ear', 'core-eround', 'rd-pos', 'rd-fs', 'tn-alt', 'tn-ist', 'tn-res', 'tn-round'];
+  'core-srs', 'core-rev', 'core-day', 'core-ear', 'core-eround', 'core-qt', 'rd-pos', 'rd-fs', 'tn-alt', 'tn-ist', 'tn-res', 'tn-round'];
 const BK_APP = 'english-core';
 let bakFrom = null, bakIn = null;
 const bakAge = () => { const t = +(localStorage.getItem('core-bk') || 0); return t ? Math.floor((Date.now() - t) / 864e5) : null; };
