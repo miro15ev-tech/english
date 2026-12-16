@@ -505,13 +505,19 @@ section[id]{scroll-margin-top:var(--top)}
 .qto button.bad{background:var(--red);border-color:var(--red);color:#fff}
 .qto button:disabled{cursor:default}
 .qto button:disabled:not(.ok):not(.bad){opacity:.55}
-.qtr{font-size:16px;line-height:1.45}
-.qtr:empty{display:none}
-.qtr .v{font-weight:700;margin-right:6px}
-.qtr .v.ok{color:var(--ok)}.qtr .v.bad{color:var(--red)}
-.qtr .ex{display:block;margin-top:4px}
-.qtr .ex i{font-style:normal;color:var(--mut)}
-.qtr .sayl{min-height:32px;padding:0 10px;margin-left:6px;font-size:14px;vertical-align:middle}
+.qtq u{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:3px;text-underline-offset:5px}
+.qtx{display:flex;flex-direction:column;align-items:flex-start;gap:8px;font-size:16px;line-height:1.45}
+.qtx:empty{display:none}
+.qtx p{margin:0}
+.qtx .v{font:700 22px/1.2 Rubik,sans-serif}
+.qtx .v.ok{color:var(--ok)}.qtx .v.bad{color:var(--red)}
+.qtx .qta{font-size:18px;overflow-wrap:anywhere}
+.qtx .mine{color:var(--mut)}.qtx .mine b{color:var(--ink)}
+.qtx .ex{border-left:3px solid var(--line);padding-left:12px}
+.qtx .ex i{display:block;font-style:normal;color:var(--mut)}
+.qtx .sayl{min-height:36px;padding:0 12px;margin-top:6px;font-size:15px}
+.qtx .tnl{min-height:40px;margin:0;padding:0;font-size:15px;color:var(--red)}
+.qtx .tnl:focus-visible{outline-color:var(--red)}
 .qtgo{position:relative;overflow:hidden;flex:none;min-height:52px;width:100%;margin-top:auto;border-radius:12px;background:var(--bg);font-weight:600}
 .qtgo.on{background:var(--blue);border-color:var(--blue);color:#fff}
 .qtgo span{position:relative}
@@ -726,7 +732,7 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 <section id="quick"><div class="wrap">
 <h2>Быстрая проверка</h2>
 <p class="lead">Короткие вопросы по одному. Чаще — про слова, которые ты уже проходил.</p>
-<div class="qtbar"><p class="qtscore" id="qtScore" role="status"></p><select id="qtSp" aria-label="Как листать карточки"><option value="fast">Листать быстро</option><option value="norm">Листать обычно</option><option value="slow">Листать медленно</option><option value="hand">Листать самому</option></select></div>
+<div class="qtbar"><p class="qtscore" id="qtScore" role="status"></p><select id="qtSp" aria-label="Как листать карточки"><option value="hand">Листать самому</option><option value="fast">Само, быстро</option><option value="norm">Само, обычно</option><option value="slow">Само, медленно</option></select></div>
 <div class="qtfeed" id="qtFeed"></div>
 </div></section>
 
@@ -3345,32 +3351,41 @@ function others(P, x, key, n) {
   for (const src of [shuf(P.all.filter(y => y.blk === x.blk)), shuf(P.all.slice())]) {
     for (const y of src) {
       const v = key(y); if (!v || seen.has(v.toLowerCase()) || y.id === x.id || clash(x, y)) continue;
-      seen.add(v.toLowerCase()); out.push(v); if (out.length >= n) return out;
+      seen.add(v.toLowerCase()); out.push(v); OPT.set(v.toLowerCase(), y); if (out.length >= n) return out;
     }
   }
   return out;
 }
+const OPT = new Map();
+const sForm = b => b === 'have' ? 'has' : /(s|x|z|ch|sh|[^aeiou]o)$/.test(b) || b === 'do' || b === 'go' ? b + 'es' : /[^aeiou]y$/.test(b) ? b.slice(0, -1) + 'ies' : b + 's';
 const TNAMES = ['ps', 'pc', 'pas', 'pp', 'fs', 'gt'];
+// Какой глагол подчеркнуть в вопросе про время: он выделен в подсказке жирным.
+function mark(en, hint) {
+  for (const m of hint.match(/\*\*.+?\*\*/g) || []) {
+    const w = m.slice(2, -2), i = en.toLowerCase().search(new RegExp('\\b' + w.toLowerCase().replace(/[^a-z' -]/g, '.') + '(?![a-z])'));
+    if (i >= 0) return [i, i + w.length];
+  }
+  return null;
+}
 // Один тест: вопрос, варианты, правильный ответ и что показать после ответа.
 function makeTest() {
   const P = pools(), r = Math.random();
   let x, t;
+  OPT.clear();
   if (r < 0.12) {          // неправильный глагол
     x = choose(P, y => !!forms(y));
     if (x) {
       const f = forms(x), third = f.pp !== f.p && Math.random() < 0.35;
       const right = third ? f.pp : f.p;
-      const opts = [...new Set([right, f.pp, f.p, f.b, edForm(f.b), f.b + 's'])].filter((v, i) => i === 0 || v !== right).slice(0, 4);
-      const same = f.b === f.p && f.p === f.pp;
-      t = { k: third ? 'Третья форма (have …)' : 'Прошедшее время (вчера …)', q: f.b, en: true, oen: true, opts, right,
-        more: same ? `у ${f.b} все три формы одинаковые` : `${f.b} – ${f.p} – ${f.pp}`, mru: same };
+      const opts = [...new Set([right, f.pp, f.p, f.b, edForm(f.b), sForm(f.b)])].filter((v, i) => i === 0 || v !== right).slice(0, 4);
+      t = { k: third ? 'Третья форма (have …)' : 'Прошедшее время (вчера …)', q: f.b, en: true, oen: true, opts, right, f, third };
     }
   } else if (r < 0.24) {   // какое время
     x = choose(P, y => !!TH[y.id]);
     if (x) {
       const row = TH[x.id][0], right = TIDEA[row[0]][0];
       const opts = [right, ...shuf(TNAMES.filter(id => id !== row[0])).slice(0, 3).map(id => TIDEA[id][0])];
-      t = { k: 'Какое это время?', q: x.en, en: true, oen: true, sent: true, sub: x.ru, opts, right, more: row[1], md: true };
+      t = { k: 'Какое это время?', q: x.en, en: true, oen: true, sent: true, sub: x.ru, opts, right, more: row[1], tn: row[0], u: mark(x.en, row[1]) };
     }
   } else if (r < 0.5) {    // пропуск в предложении
     x = choose(P, y => {
@@ -3397,28 +3412,1267 @@ function makeTest() {
     }
   }
   if (!x || t.opts.length < 2) return null;
-  t.x = x; t.opts = shuf([...new Set(t.opts)]);
+  t.x = x; t.from = new Map(OPT); t.opts = shuf([...new Set(t.opts)]);
   QT.recent.push(x.id); if (QT.recent.length > 40) QT.recent.shift();
   return t;
 }
-// Одна карточка на экране: ответил — увидел, верно или нет, — карточка уехала вправо, пришла следующая.
-const QS = { sp: 'norm' };
-try { Object.assign(QS, JSON.parse(localStorage.getItem('core-qt') || '{}')); } catch (e) {}
-// Сколько ждать перед перелистыванием: после верного ответа и после ошибки, мс.
-// После ошибки ждём дольше, если объяснение длинное.
-const QSP = { fast: [700, 1700, 15], norm: [1300, 2800, 30], slow: [2500, 5000, 45] };
-if (QS.sp !== 'hand' && !QSP[QS.sp]) QS.sp = 'norm';
-let qt = null, qTimer = 0, qBusy = false, qAt = 0, qAnsAt = 0, qW = 0;
+// Короткие пояснения к карточкам, у которых нет «Как понимать».
+const TIPS_RAW = {
+"Основа: местоимения и служебные": `and|Соединяет слова и части предложения. В быстрой речи звучит коротко, почти «эн»: tea and coffee.
+but|Показывает противоположность: холодно, но хорошо. Перед but обычно ставят запятую, если дальше целая фраза.
+or|Выбор из вариантов: tea or coffee. Ещё значит «а то»: Hurry up, or we'll be late.
+so|Между двумя фразами — «поэтому». Перед прилагательным — «так, настолько»: so tired.
+with|С кем или с чем: with my parents, coffee with milk. Наоборот, «без» — without.
+from|Откуда: I'm from Russia. Часто в паре с to: from nine to five — с девяти до пяти.
+about|«О чём-то»: about your job. Перед числом — «примерно»: about ten people.
+by|Со временем — «не позже»: by ten, к десяти. С транспортом — «на»: by bus, by car.
+up|Движение вверх. Меняет смысл глаголов: get up — вставать, give up — сдаваться.
+out|Движение наружу. Go out — выйти или пойти развлекаться. «Из чего-то» — out of: out of the house.
+he|Только о мужчине. С he глагол получает -s: he works. О вещах говорят it, даже если по-русски «он».
+she|Только о женщине. Глагол с -s: she lives. Машина, книга, река по-английски — it, а не she.
+we|С we глагол без -s: we have. «Мы с другом» — my friend and I, а не «we with my friend».
+they|О людях и о вещах во множественном числе. Глагол без -s, а с be — they are.
+your|Одно слово на «твой» и «ваш». Не путай с you're = you are: You're late.
+his|Чей? Его, о мужчине. Не меняется: his car, his cars. «Её» — her.
+her|И «её» (her brother), и «ей, неё» (tell her, with her). О мужчине — his и him.
+our|Стоит перед предметом: our flight. Без предмета — ours: This car is ours.
+their|«Их» перед предметом: their kids. Звучит так же, как there (там) и they're (они есть).
+these|Много предметов рядом: these shoes. Один предмет рядом — this, много вдали — those.
+here|И «здесь», и «сюда»: предлог to не нужен. Come here, а не «come to here».
+what|Спрашивает «что» и «какой», когда вариантов много. Если выбор небольшой — which.
+who|Спрашивает о людях. Если who — сам деятель, do не нужен: Who lives here?
+where|И «где», и «куда»: Where are you? Where are you going? «Откуда» — Where … from?
+when|Спрашивает «когда». В середине фразы тоже «когда», и о будущем после него настоящее: when I come.
+why|Спрашивает о причине. Отвечают через because: Why? — Because I'm tired.
+which|«Какой из»: выбор из известных вариантов — вот автобусы, какой нужен? Если вариантов много, говорят what.
+all|«Все» и «всё»: all my friends, all day. Само по себе «всё» чаще everything, «все люди» — everyone.`,
+"Главные глаголы": `know (knew, known)|Первая k не читается: «ноу». Знать уже, в готовом виде; «узнать» — find out или learn.
+think (thought)|Мнение — I think. Think about — думать о чём-то: I'm thinking about you.
+want|После want действие с to: want to learn. Почти не говорят I'm wanting — просто I want.
+use|Глагол читается «юз». Used to + глагол — другое: «раньше делал»: I used to smoke.
+give (gave, given)|Кому — сразу после give, без to: give me a minute. Наоборот, «брать» — take.
+work|«Работать» — work, и работа вообще тоже work. Конкретная должность — job. Работать кем — work as.
+call|«Звонить» без to: call me, а не «call to me». Ещё «называть»: They call him Max.
+try|Try to do — стараться сделать. Try с едой или вещью — попробовать: try this cake, try it on.
+ask|Спросить кого — без to: ask him. «Попросить что-то» — ask for: ask for help.
+need|Подлежащее — тот, кому нужно: I need a break. Дословно «мне нужно» через me не строят.
+feel (felt)|О самочувствии без myself: I feel better. Feel like + -ing — «хочется»: I feel like eating.
+become (became, become)|Стать кем-то: became a doctor. В разговоре о состоянии чаще get: get tired — устать.
+leave (left)|Уйти откуда — без from: leave home. Leave for — уехать куда: leave for London. И «оставить»: leave the key.
+mean (meant)|What do you mean? — что ты имеешь в виду. What does it mean? — что это значит.
+keep (kept)|Оставить у себя: keep the change. Keep + -ing — продолжать: keep going, не останавливайся.
+begin (began, begun)|То же, что start, но чуть строже. «Вчера» — began, после have — begun.
+seem|Кажется со стороны: you seem tired. «Мне кажется» — обычно I think или It seems to me.
+help|Help me with this — помоги с этим. С действием to можно не ставить: help me cook.
+talk|Процесс разговора: talk to someone, talk about something. «Сказать слова» — say, «рассказать кому-то» — tell.
+turn|Повернуть: turn left, без to. Turn on / off — включить и выключить.
+start|Начинать. Дальше можно и to, и -ing: start to work, start working. Наоборот — finish или stop.
+show|Кому — сразу после глагола: show me the photo. Наоборот, show the photo to me.
+play|Игры — без артикля: play football. Инструменты обычно с the: play the guitar.
+run (ran, run)|Бегать. Ещё «управлять»: run a business. Первая и третья формы одинаковые: run – ran – run.
+move|Двигаться, а без уточнения часто «переехать»: We moved last year. Move to — переехать куда.
+live|Глагол читается «лив»: I live here. Прилагательное live («лайв») — «прямой эфир».
+believe|Believe me — поверь мне, без to. Believe in — верить во что-то: believe in yourself.
+happen|Случиться само. What happened? — что случилось, без did. Что с кем — happen to: What happened to you?
+write (wrote, written)|Первая w не читается: «райт», как right. Написать кому — write to me или write me.
+sit (sat)|Сидеть — sit, сесть — sit down. Не путай с seat — «место, сиденье»: Is this seat free?
+stand (stood)|Стоять. Stand up — встать. I can't stand it — «терпеть этого не могу».
+lose (lost)|Потерять или проиграть. Пишется с одной o: lose. Слово loose с двумя — «свободный, болтается».
+pay (paid)|За что платят — pay for: pay for the coffee. Счёт платят без for: pay the bill.
+meet (met)|И «встретиться», и «познакомиться»: We met at work. При знакомстве — Nice to meet you.
+understand (understood)|I understand — понимаю. Не говорят I'm understanding. Короче в разговоре — I see, Got it.
+buy (bought)|Читается «бай». Прошедшее — bought, без r. Не путай с brought — «принёс».
+eat (ate, eaten)|Про сам процесс еды. О завтраке и обеде чаще have: have breakfast, have lunch.
+drink (drank, drunk)|Пить. I drink может значить и «я пью алкоголь». Прошедшее — drank, а drunk ещё и «пьяный».
+sleep (slept)|Sleep — спать. Засыпать — fall asleep, ложиться спать — go to bed, «я сплю» — I'm asleep.`,
+"Модальные и «помощники»": `may|Возможность: may rain — может пойти дождь. В вопросе — вежливое разрешение: May I come in?
+might|Как may, но уверенности меньше. Дальше глагол без to: I might be late.
+want to|Want + to + глагол. В речи звучит «уона», в переписке пишут wanna. Хотеть вещь — без to: want a coffee.
+need to|Нужно сделать: need to go. Мягче, чем must и have to. Просто вещь — без to: need help.
+let's|Сокращение от let us: предлагаем что-то сделать вместе. Дальше глагол без to: let's go.`,
+"Существительные": `year|«В прошлом году» — last year, без in. С числом: two years. Возраст: I'm 30 years old.
+day|В какой-то день — on: on that day. Весь день — all day, каждый день — every day, раздельно.
+week|Next week и last week — без предлога. «Раз в неделю» — once a week. Выходные — weekend.
+month|В месяце — in: in May. «В этом месяце» — this month, без предлога.
+today|Без предлога и артикля. «Сегодня вечером» — tonight или this evening, а не «today evening».
+tomorrow|Два r в слове. «Завтра утром» — tomorrow morning, без in. Послезавтра — the day after tomorrow.
+yesterday|С yesterday глагол всегда в прошедшем. «Вчера вечером» — last night или yesterday evening.
+morning|Утром — in the morning, с the. Сегодня утром — this morning, без in.
+night|Ночью — at night, без the. Good night говорят на прощание перед сном, а при встрече — Good evening.
+woman (women)|Много женщин — women, читается «уимин». Меняется одна буква, а звучат обе гласные иначе.
+child (children)|Множественное особое: children, не «childs». Child — «чайлд», children — «чилдрен». В разговоре чаще kid.
+friend|Буква i в слове не читается: «фрэнд». «Подружиться» — make friends. Парень и девушка — boyfriend, girlfriend.
+family|Обычно как одно целое: my family is big. Моя семья из четырёх человек — There are four of us.
+mother|В разговоре — mom (США) или mum (Британия). Родители — parents, родственники — relatives.
+father|В разговоре — dad. Дедушка — grandfather или grandpa.
+name|First name — имя, last name или surname — фамилия. My name is… чаще говорят короче: I'm….
+life|Множественное — lives, f меняется на v. О жизни вообще — без the: Life is short.
+world|«В мире» — in the world. «По всему миру» — all over the world, around the world.
+house|House — здание, home — место, где твой дом. «Я дома» — I'm at home, «иду домой» — go home.
+room|Комната. Ещё «место, пространство» без артикля: There's no room — нет места.
+door|«В дверь стучат» — Someone is at the door. «По соседству» — next door.
+city|Большой город — city, небольшой — town. Множественное — cities: y меняется на ie.
+country|Страна. The country с the — ещё и «сельская местность»: live in the country — жить за городом.
+place|Место вообще. Место для сидения — seat. «У меня дома» в разговоре — at my place.
+street|По-американски on the street, по-британски in the street. С домом — at: at 10 Green Street.
+school|«Ходить в школу учиться» — go to school, без the. The school — конкретное здание.
+job|Должность, место работы: a new job. Можно посчитать. Work — работа вообще, без a.
+thing|Почти любая «вещь» или «дело»: things to do — дела. Вслух — межзубный th, а не «синг».
+way|The way to — дорога куда-то. «Таким способом» — this way. By the way — «кстати».
+part|Part of — часть чего-то. Take part in — участвовать. Part-time — неполный день.
+problem|У кого проблема — I have a problem. С чем — with: a problem with my phone.
+question|Задать вопрос — ask a question, а не «give» или «make». Сам предлог «к вам» — a question for you.
+answer|Буква w не читается: «ансэр». Ответ на вопрос — the answer to the question, с to.
+idea|«Понятия не имею» — I have no idea. Ударение на e: «айдИа».
+word|Слово. In other words — «другими словами». «Дай слово» (обещай) — give me your word.
+story|Рассказ или случай из жизни. История как наука — history. Множественное — stories.
+car|На машине — by car, а «в машине» — in the car. Садиться в машину — get in, не get on.
+phone|«По телефону» — on the phone. My phone is dead — телефон сел, а не сломался.
+water|Не считается, поэтому без a: some water. Стакан воды — a glass of water.
+food|Обычно без a и без -s: The food is great. «Блюдо» — dish, «приём пищи» — meal.
+book|Книга. Глагол to book — «забронировать»: I booked a table.
+hand|Hand — кисть, рука от плеча — arm. On the one hand — «с одной стороны».
+eye|Читается «ай», как I. Цвет глаз — She has blue eyes, без предлога «у».
+head|О боли — my head hurts или I have a headache. Глава компании — тоже head.
+body|Тело. Отсюда somebody, nobody, everybody — «кто-то, никто, все».
+minute|Читается «минит». «Через минуту» — in a minute. Wait a minute — подожди немного.
+hour|Буква h не читается: «ауэр», поэтому an hour. Полчаса — half an hour.
+end|«В конце чего-то» — at the end of. «В итоге» — in the end. Не путай: это разные вещи.
+number|Номер телефона — phone number. A number of — «ряд, несколько». Сокращается как No.
+side|On the other side — на другой стороне. Side by side — бок о бок.
+kind|Kind of — «вид, тип», а как прилагательное kind — «добрый». В разговоре kind of — «вроде как».
+shop|В Британии — shop, в США чаще store. Go shopping — ходить за покупками.
+restaurant|Ударение на первый слог, au почти не слышно. Счёт там — the bill, в США — the check.
+doctor|«К врачу» — go to the doctor или see a doctor. Зубной — dentist.
+ticket|A ticket to — билет куда: a ticket to London. Туда и обратно — return, в США — round-trip.`,
+"Прилагательные": `bad|Сравнение неправильное: bad – worse – the worst. Наречие — badly: He sings badly.
+new|Новый. What's new? — что нового? Свежий о еде — fresh, а не new.
+old|И о вещах, и о возрасте: How old are you? Старший брат — older brother.
+big|О размере. Перед неисчисляемым чаще a lot of: a lot of money, а не «big money».
+small|О размере. Little — тоже «маленький», но с чувством: a cute little dog.
+long|О длине и о времени. How long? — как долго? Наоборот — short.
+short|И «короткий», и «невысокий» о росте. Низкий о ценах и предметах — low.
+great|Сильнее, чем good. Одно слово Great! — «Отлично!». Читается «грэйт».
+right|You're right — ты прав, через be. Right — ещё «справа» и «право»: on the right.
+wrong|Буква w не читается. What's wrong? — что случилось? You're wrong — ты не прав.
+different|Отличаться от — different from. «Другой, ещё один» — another: another cup.
+same|Почти всегда с the: the same phone. «Такой же, как» — the same as.
+important|Важно, чтобы — important to + глагол: It's important to sleep well.
+easy|Простой, несложный. Лёгкий по весу — light. Сравнение: easier, the easiest.
+hard|Трудный или твёрдый. Как наречие тоже hard: work hard. Hardly — уже «едва».
+happy|Чему рад — happy about или happy with. Сравнение: happier, the happiest.
+sad|Грустный. To make someone sad — расстроить. Сравнение: sadder, the saddest.
+tired|Tired — устал, tiring — утомительный. Tired of — «надоело»: I'm tired of waiting.
+hungry|По-английски «быть голодным»: I'm hungry. Не путай с angry — «злой».
+ready|Готов к чему — ready for, сделать что — ready to: ready to go.
+sure|Are you sure? — ты уверен? Одно слово Sure! — «Конечно!». Читается «шур» или «шор».
+free|И «бесплатный», и «свободный»: Are you free tonight? Sugar-free — без сахара.
+busy|Читается «бизи». Чем занят — with: busy with work. Линия занята — the line is busy.
+cheap|О цене. Сама цена бывает low, а не cheap. Сравнение: cheaper, the cheapest.
+expensive|Длинное слово, поэтому more expensive, а не «expensiver». О самой цене — high.
+beautiful|О женщине, месте, музыке. О мужчине чаще handsome или good-looking.
+nice|Подходит ко всему приятному: nice day, nice guy. Nice to meet you — приятно познакомиться.
+hot|Горячий или жаркий. О еде может быть и «острый», точнее — spicy. «Мне жарко» — I'm hot.
+cold|О погоде: it's cold. «Мне холодно» — I'm cold. «У меня простуда» — I have a cold.
+young|Наоборот — old. Младший брат — younger brother. Сравнение: younger, the youngest.
+early|И «ранний», и «рано», второго слова нет. Сравнение: earlier, the earliest.
+late|Опоздать — be late: I'm late for work. Lately — другое: «в последнее время».
+fast|И «быстрый», и «быстро»: drive fast, не «fastly». Слово quickly — тоже «быстро».
+slow|Медленный; наречие — slowly: speak slowly. Помедленнее — slow down.
+open|И «открытый», и «открывать». Магазин открыт — The shop is open, а не opened.
+closed|Закрыто — closed. Глагол close — закрывать. «Близкий» close читается иначе: «клоус».
+true|О фактах и историях: It's true. Об ответе или решении — right. Правда — the truth.
+possible|As soon as possible — как можно скорее. Наоборот — impossible.`,
+"Наречия и связки": `really|Усиливает: really like — очень нравится. Как вопрос Really? — «Правда?».
+also|Ставится перед главным глаголом: I also speak. В конце фразы говорят too: I speak German too.
+just|«Только что» — I just arrived. «Просто» — just a joke. Стоит перед глаголом.
+only|Стоит перед тем, что ограничивает: only five dollars. Единственный — the only.
+again|Обычно в конце: Say it again. Снова и снова — again and again.
+often|Перед главным глаголом, но после be: I often go, I'm often late. Буква t часто не читается.
+sometimes|Можно в начале, в середине и в конце фразы. Без s — sometime — «когда-нибудь».
+usually|О привычке, значит, простое настоящее: I usually get up. Место — перед глаголом.
+now|С now часто идёт -ing: I'm working now. «Прямо сейчас» — right now.
+then|«Потом» или «тогда». Не путай с than — «чем»: bigger than.
+soon|Скоро. Как только — as soon as: as soon as I come home. See you soon — до скорого.
+later|«Позже» вообще. «Через час» — in an hour, а «спустя час» в рассказе — an hour later.
+maybe|Одно слово, обычно в начале: Maybe he knows. Раздельно may be — «может быть» как глагол.
+more|«Больше» и «ещё»: more bread. Делает сравнение длинных слов: more important.
+most|Most people — большинство людей, без of. The most — «самый»: the most beautiful.
+almost|Почти. Перед числом и словом all: almost all, almost ten. Буква l одна, не «allmost».
+together|Вместе. Get together — собраться. «Вместе с» — together with.
+back|«Обратно»: come back, go back, call back. Как существительное — спина.
+away|На расстоянии: ten minutes away. Go away! — уходи. Throw away — выбросить.
+even|Подчёркивает неожиданное: even on Sundays. «Даже если» — even if.
+probably|Скорее всего. Стоит после will: It will probably rain. Наречие перед главным глаголом.
+of course|Уверенное «конечно». На просьбу мягче ответить Sure. Не хочу — Of course not.
+everything|«Всё». Глагол в единственном числе: Everything is fine, а не are.
+someone|То же, что somebody. Глагол в единственном: Someone is here. В вопросах — anyone.
+everyone|Все люди, но глагол в единственном: Everyone was happy. То же — everybody.`,
+"Фразы для разговора": `hello / hi|Hi — проще и дружелюбнее, Hello подходит всегда. How are you? — часть приветствия, отвечают коротко.
+thank you / thanks|За что — for: thanks for your help. Thanks — проще, Thank you — вежливее.
+you're welcome|Ответ на спасибо. Ещё говорят No problem или Anytime. Дословно «добро пожаловать» тут ни при чём.
+I'm fine|Обычный ответ на How are you? Если предлагают добавки, I'm fine — вежливое «спасибо, не надо».
+nice to meet you|Говорят при первом знакомстве. Со знакомыми — Nice to see you. Ответ — You too!
+see you|Дружеское прощание: See you! Когда именно — сразу после: see you tomorrow, see you on Friday.
+I don't understand|Не «I not understand»: отрицание через don't. Ещё можно сказать I don't get it — проще.
+could you repeat that?|Вежливая просьба с could. Короче — Sorry? или Pardon? с вопросом в голосе.
+slowly|Наречие от slow: как говорить? — slowly. Просьба: Could you speak more slowly?
+what does it mean?|Порядок важен: What does it mean? Не «What means it?» — нужен does.
+how do you say…?|Порядок: How do you say … in English? Не «How to say…?» — так вопрос не задают.
+I think so|So заменяет повтор ответа. Нет — I don't think so. Надеюсь, да — I hope so.
+I don't know|В быстрой речи звучит как «ай дноу», в переписке — idk. Понятия не имею — I have no idea.
+it depends|Зависит от чего — on: It depends on the weather. Не «depends from».
+no problem|Ответ и на просьбу, и на спасибо. Чуть вежливее — You're welcome.
+never mind|«Забудь, неважно», когда не хочешь повторять или объяснять. Не путай с I don't mind — «я не против».
+sounds good|Коротко от That sounds good. Соглашаемся на предложение: Dinner? — Sounds good!
+let me think|Let me + глагол без to: дай мне подумать. Так же — let me check, let me know.
+by the way|Вводит новую мысль: «кстати». В переписке пишут btw.
+in my opinion|Вводит мнение. Проще — I think. Не складывай: «in my opinion I think» — масло масляное.
+I agree|Agree — глагол, поэтому I agree, а не «I am agree». С кем — with you.
+I'm not sure|Мягкий способ сказать «не знаю» или не согласиться. О чём — about: I'm not sure about it.
+what about you?|Возвращает вопрос собеседнику. То же — How about you? или And you?
+wait a second|Second и minute здесь не точное время, а «минутку». Ещё короче — Hold on.
+how much is it?|О цене. Если вещей много — How much are they? Счёт можно попросить: Can I have the bill?
+where is…?|Вежливее начать с Excuse me: Excuse me, where is the station? Множественное — Where are…?
+can I have…?|Так заказывают в кафе: Can I have a coffee, please? Вежливее — Could I have….
+I'm looking for…|Look for — искать. В магазине так отвечают продавцу: I'm looking for a jacket.
+I need help|Help здесь без a. С чем — with: I need help with my bags. Крик о помощи — Help!
+it's OK|«Всё нормально» и «ничего страшного» в ответ на извинение. То же — It's all right.
+that's right|Подтверждаем: верно. That's OK — «ничего страшного», а All right — «ладно, хорошо».
+exactly|Полное согласие: Exactly! Перед числом или временем — «ровно»: exactly at six.
+take care|Тёплое прощание. Take care of — заботиться о ком-то: take care of the kids.
+have a nice day|Желают на прощание, часто в магазине. Ответ — You too! Вечером — Have a nice evening.
+good luck|С чем — with: good luck with your exam. Ответ — Thanks! Luck без a.
+what's up?|Дружеское «как дела, что нового?». Отвечают Not much или Nothing much, а не рассказом.`,
+"Глаголы-2": `close|Глагол читается «клоуз» с з. Прилагательное close («клоус») — «близкий».
+stop|Stop + -ing — перестать делать: stop smoking. Stop to + глагол — остановиться, чтобы сделать.
+change|Менять: change plans. Как существительное — «сдача, мелочь»: Keep the change.
+remember|Помнить. «Напомнить» — remind: Remind me. Remember to do — не забыть сделать.
+forget (forgot, forgotten)|Забыть сделать — forget to: I forgot to call. Оставить где-то вещь — leave: I left my keys at home.
+love|Сильнее, чем like. С действием — и to, и -ing: love to cook, love cooking. I'd love to — с радостью.
+hate|Сильное слово. Мягче — I don't like. Дальше часто -ing: hate waiting.
+hope|О реальном: I hope you're OK. О несбыточном — wish: I wish I were rich.
+wish|Пожелать: wish you luck. I wish + прошедшее — «жаль, что не»: I wish I knew.
+plan|Plan to + глагол: plan to buy. Прошедшее — planned, с двумя n.
+decide|Decide to + глагол: decided to stay. Решение — decision: make a decision.
+choose (chose, chosen)|Choose читается «чуз», chose — «чоуз». Выбор — choice: make a choice.
+send (sent)|Кому — сразу после глагола: send me the photo. Или send it to me.
+carry|Нести в руках. Везти на машине — take или drive. Прошедшее — carried, y меняется на i.
+drive (drove, driven)|Вести машину. Ехать пассажиром — go by car. Подвезти — drive someone home.
+walk|Walk to work — ходить пешком, без on foot. «Гулять» — go for a walk.
+travel|Глагол: I travel a lot. Поездка — trip, а не «a travel».
+fly (flew, flown)|О близких планах — be flying: We're flying tomorrow. Рейс — flight.
+arrive|В город — arrive in, в точку (вокзал, отель) — arrive at. Не «arrive to».
+stay|Остаться или пожить: stay at a hotel, stay with friends. Stay at home — сидеть дома.
+return|Вернуть вещь или вернуться. В разговоре чаще give back и come back.
+visit|Без to: visit us, visit London. В разговоре о друзьях — come over, come to see.
+cook|Готовить еду. Cook — ещё и «повар», а cooker — «плита». Испечь — bake.
+clean|И «убирать», и «чистый». Генеральная уборка — clean up. Чистить зубы — brush your teeth.
+wash|Мыть водой. Посуду — wash или do the dishes, стирать — do the laundry.
+cut (cut)|Все три формы одинаковые: cut – cut – cut. Cut down on — сократить, меньше есть или тратить.
+break (broke, broken)|Broke — сломал, broken — сломанный: It's broken. I'm broke — «я на мели».
+fix|Починить в разговоре. Чуть официальнее — repair. Решить проблему — тоже fix.
+build (built)|Буква u не читается: «билд». Здание — building. Прошедшее built, а не «builded».
+grow (grew, grown)|Расти самому или выращивать. О детях — grow up: I grew up here. Взрослый — grown-up.
+fall (fell, fallen)|Упасть. Fall asleep — заснуть, fall in love — влюбиться. В США fall — ещё и осень.
+catch (caught)|Поймать мяч или успеть на автобус. Catch a cold — простудиться.
+throw (threw, thrown)|Throw away — выбросить в мусор. Threw звучит точно как through.
+pull|На дверях: pull — «на себя», push — «от себя».
+push|На дверях: push — «от себя», pull — «на себя». Push the button — нажать кнопку.
+win (won)|Win — выиграть игру или приз. Победить кого-то — beat: We beat them. Won звучит как one.
+spend (spent)|Время и деньги тратят на что — on: spend money on clothes. С действием — -ing: spend time reading.
+cost (cost)|Формы одинаковые: cost – cost – cost. How much does it cost? — сколько стоит, нужен does.
+sell (sold)|Продавать; buy — покупать. Распродано — sold out. Продаётся — for sale, скидка — on sale.
+check|Проверить. «Контролировать» (control) — другое: управлять. В США check — ещё и счёт в кафе.
+study|Заниматься, учиться по книгам. Learn — выучить, усвоить: I study hard, but I learn slowly.
+finish|Закончить. Дальше -ing: finish reading, а не «finish to read».
+sing (sang, sung)|sing – sang – sung, как begin и drink. Песня — song, певец — singer.
+dance|И «танцевать», и «танец». Пойти на танцы — go dancing.
+laugh|Читается «лаф»: gh = ф. Над кем — at: Don't laugh at me.
+smile|Улыбаться кому — at: She smiled at me. И «улыбка» — тоже smile.
+cry|Плакать, а ещё «кричать» в книгах. Громко кричать — shout или scream. Прошедшее — cried.
+worry|О чём — about: Don't worry about it. Я волнуюсь — I'm worried.
+hurry|Hurry up! — поторопись. «Спешу» — I'm in a hurry.
+follow|Без предлога: follow me, а не «follow after me». В соцсетях — «подписаться».
+share|Разделить с кем — with: share it with me. В соцсетях — «поделиться, отправить».
+enjoy|После enjoy — -ing: enjoy reading. Без дополнения не говорят: enjoy it, enjoy yourself.`,
+"Фразовые глаголы": `wake up|Проснуться. Get up — уже встать с кровати. Разбудить меня — wake me up.
+go out|Выйти из дома или пойти развлечься. Go out with someone — встречаться с кем-то.
+come back|Вернуться сюда, где я. Go back — вернуться туда. I'll be back — я вернусь.
+come in|Приглашение войти. Войти куда — come into the room. В разговоре не говорят enter.
+sit down|Сесть. Просто «сидеть» — sit. Вежливо предложить место — Have a seat.
+look after|То же, что take care of. Look for — искать, look at — смотреть на.
+find out|Узнать то, чего не знал. Найти вещь — просто find. Прошедшее — found out.
+give up|Бросить привычку — give up + -ing: give up smoking. Без дополнения — сдаться.
+turn on|О приборах и свете: turn the light on или turn on the light. Но только turn it on.
+turn off|Выключить. С it — только в середине: turn it off. Убавить — turn down.
+take off|О самолёте — взлететь, об одежде — снять. Надеть — put on. Take them off — снять их.
+pick up|Забрать на машине, поднять с пола, снять трубку. С местоимением — в середине: pick me up.
+get on|В автобус, поезд, самолёт — get on. В машину и такси — get in.
+get off|Выйти из автобуса или поезда. Из машины и такси — get out of.
+go on|Продолжай — Go on! What's going on? — что происходит?
+set up|Настроить, собрать, организовать: set up a phone, set up a meeting. Формы set одинаковые.
+run out of|Кончился запас: We ran out of milk. Подлежащее — люди, у которых кончилось.
+call back|Перезвонить. Кому — в середине: call me back, а не «call back me».
+fill in|Заполнить бланк. В США чаще fill out. Налить или наполнить доверху — fill up.
+hang out|Проводить время без особых дел. С кем — with: hang out with friends. Прошедшее — hung out.
+figure out|Понять, разобравшись самому. С it — в середине: figure it out. Прошедшее — figured out.
+work out|Тренироваться или «получиться»: It worked out. Тренировка — a workout, слитно.
+check in|Заселиться или зарегистрироваться на рейс. Выписаться из отеля — check out.
+look forward to|После to — существительное или -ing: seeing you, а не «to see you».
+make up|Выдумать — make up a story. Помириться — make up with. Слитно makeup — косметика.
+break down|О машинах и технике. О телефоне или чашке — просто break: My phone broke.
+calm down|Calm читается «кам», l не слышно. Успокоить кого-то — calm him down.`,
+"Дом, еда, покупки": `kitchen|Кухня как комната. «Кухня» страны (еда) — cuisine: Italian cuisine. На кухне — in the kitchen.
+bed|Go to bed — ложиться спать, без the. «В кровати» — in bed. Спальня — bedroom.
+table|Стол, за которым едят. Письменный — desk. За столом — at the table.
+chair|Обычный стул. Кресло — armchair, табурет — stool. «Сиденье, место» — seat.
+window|«У окна» — by the window. «Смотреть в окно» — look out of the window.
+floor|И «пол», и «этаж»: on the third floor. В Британии первый этаж — ground floor, счёт идёт со следующего.
+wall|На стене — on the wall. Стены дома — walls. Обои — wallpaper, так же называют и заставку на телефоне.
+key|Ключ от чего — to: the key to the door. Клавиша — тоже key, клавиатура — keyboard.
+bag|Любая сумка или пакет. Рюкзак — backpack, женская сумочка — handbag (в США purse).
+clothes|Всегда множественное: clothes are. Одна вещь — a piece of clothing. Надеть — put on.
+shirt|Рубашка. Футболка — T-shirt. «Носить» — wear: wear a shirt.
+shoes|Обувь: shoes. Одна пара — a pair of shoes. Один ботинок — shoe.
+coat|Пальто. Куртка — jacket. Надеть — put on, снять — take off.
+breakfast|Завтракать — have breakfast, без a. «На завтрак» — for breakfast. Читается «брэкфэст».
+lunch|Обед в середине дня. «Обедать» — have lunch, без a.
+dinner|Главная еда вечером. «Ужинать» — have dinner, «на ужин» — for dinner.
+bread|Не считается: some bread, а не «a bread». Буханка — a loaf, кусок — a slice of bread.
+meat|Не считается. Говядина — beef, свинина — pork, курица — chicken. Звучит как meet.
+fish|Множественное обычно тоже fish: two fish. Рыбачить — go fishing.
+chicken|Как еда — без a: I like chicken. Живая курица — a chicken. Кухню (kitchen) с ней не путай.
+egg|An egg — через an. Глазунья — fried eggs, болтунья — scrambled eggs, варёное — boiled egg.
+milk|Не считается: some milk. Пакет молока — a carton of milk.
+coffee|Напиток вообще — без a. Заказывая чашку, говорят a coffee, two coffees.
+tea|Чай с молоком — tea with milk. «Чашка чая» — a cup of tea. Травяной — herbal tea.
+sugar|Не считается. Одна ложка — a spoon of sugar. Буква s тут читается «ш».
+salt|Не считается. Солёный — salty. «Передай соль» — Pass the salt.
+fruit|Обычно без -s: a lot of fruit. Один фрукт — a piece of fruit. Читается «фрут».
+apple|An apple — через an, потому что начинается с гласной. Яблочный сок — apple juice.
+vegetables|Вторая e почти не слышна: «вэджтблз». В разговоре — veggies.
+rice|Не считается: some rice. В поле и на тарелке — одно слово.
+soup|О супе говорят eat soup или have soup. Читается «суп», soap («соуп») — мыло.
+cheese|Обычно не считается: some cheese. Say cheese! — «улыбнись» перед фото.
+beer|Напиток — без a, порция — a beer, two beers. Не путай с bear — «медведь».
+wine|Красное — red, белое — white, сухое — dry. Бокал вина — a glass of wine.
+glass|Предмет — a glass, материал — без a. Glasses — ещё и «очки».
+cup|Чашка для горячего. Кружка — mug, стакан — glass. Кубок в спорте — тоже cup.
+plate|Тарелка. Глубокая миска — bowl. Блюдо как еда — dish.
+knife|Буква k не читается: «найф». Множественное — knives: f меняется на v.
+fork|Вилка. «Вилкой» — with a fork. Ложка — spoon, нож — knife.
+spoon|Чайная ложка — teaspoon, столовая — tablespoon.
+bill|Счёт в ресторане, в США чаще check. Счета за дом — bills. Купюра в США — тоже bill.
+price|О цене говорят high или low, а о товаре — expensive или cheap.
+card|Банковская карта, открытка, игральная карта. Карта местности — map.
+cash|Платить наличными — pay in cash, pay cash. Картой — by card.
+market|«На рынке» — at the market. Supermarket — супермаркет.
+size|Размер одежды и вообще. What size are you? — какой у тебя размер?
+gift|То же, что present. Подарить — give: give a gift. Подарок кому — for.
+box|Множественное — boxes. Картонная коробка — cardboard box. Box как глагол — боксировать.
+bottle|A bottle of water — бутылка воды. Буквы tt в США звучат почти как «д».
+menu|Ударение на первый слог: «мЕню». «В меню» — on the menu.`,
+"Город и поездки": `bus|Ездить на автобусе — take the bus, go by bus (без the). Сесть — get on the bus.
+train|Поезд. «На поезде» — by train, «в поезде» — on the train. Глагол train — тренировать.
+plane|Короткое от airplane. «В самолёте» — on the plane. Взлететь — take off, сесть — land.
+taxi|«Взять такси» — take a taxi. В США часто cab. Сесть в такси — get in, а не get on.
+metro / subway|Subway — в США, в Лондоне — the Underground или the Tube. Ехать на метро — take the metro.
+station|Вокзал — train station, метро — metro station. «На станции» — at the station.
+airport|«В аэропорту» — at the airport. Как доехать — How do I get to the airport?
+flight|Рейс или перелёт. Глагол — fly. Сколько летел — a two-hour flight.
+hotel|Ударение на второй слог: «хоутЭл». Остановиться в отеле — stay at a hotel.
+road|Дорога для машин. Улица в городе — street. «В дороге» — on the road.
+park|Как глагол park — «парковаться»: park the car. Парковка — car park, в США parking lot.
+river|Реки с the: the Volga, the Thames. «На реке» — on the river.
+sea|«На море» (отдых) — at the seaside или by the sea. Моря с the: the Black Sea.
+mountain|«В горах» — in the mountains. Одна гора по имени — без the: Mount Everest.
+map|На карте — on the map. Банковская карта — card. «Карта метро» — metro map.
+left|Направление — turn left, без to. «Слева» — on the left. Ещё left — прошедшее от leave.
+straight|Буквы gh не читаются: «стрэйт». Go straight — иди прямо. О волосах — прямые.
+corner|Угол улицы — on the corner, угол комнаты — in the corner. За углом — around the corner.
+center|В Британии — centre. «В центре города» — in the city center, в США — downtown.
+building|Здание. Буква u не читается. От глагола build — строить.
+bank|Банк, а ещё «берег реки»: river bank. Карта — bank card.
+hospital|О пациенте в Британии — in hospital, без the, в США — in the hospital.
+pharmacy|В Британии чаще chemist's, в США — drugstore. ph читается «ф».
+museum|Ударение на второй слог: «мьюзИэм». Музей искусства — art museum.
+cinema|Британское слово. В США — movie theater, «пойти в кино» — go to the movies.
+office|«В офисе, на работе» — in the office. Сотрудник — office worker. Почта — post office.
+police|Всегда множественное: The police are here. Полицейский — police officer.
+beach|«На пляже» — at the beach или on the beach. Читается с долгим «и»: «биич».
+holiday / vacation|Holiday — в Британии, vacation — в США. «В отпуске» — on holiday, on vacation.
+trip|Поездка туда и обратно. Поехать — go on a trip. Путешествовать (глагол) — travel.
+passport|Паспорт для поездок. Внутреннее удостоверение — ID. Паспортный контроль — passport control.
+luggage|Не считается: a lot of luggage, а не «luggages». Один чемодан — a suitcase. То же — baggage.
+seat|Место, где сидят. Is this seat free? — здесь свободно? Место вообще — place.
+traffic|Не считается: a lot of traffic. Пробка — traffic jam. Светофор — traffic light.
+weather|Не считается, без a: nice weather. Спросить — What's the weather like?
+rain|И «дождь», и глагол: It's raining. Дождливый — rainy. Сильный дождь — heavy rain.
+snow|И «снег», и глагол: It's snowing. Снежный — snowy. Как тип погоды — без a.
+sun|Солнце с the: the sun. Солнечно — sunny. «На солнце» — in the sun.
+wind|Ветер читается «уинд». Ветрено — windy. Глагол wind («уайнд») — заводить, мотать.
+near|Без to: near the park, а не «near to the park». «Рядом, по соседству» — nearby.`,
+"Люди, работа, учёба": `boy|Мальчик, парень. Boyfriend — парень, с которым встречаются.
+girl|И девочка, и девушка. Girlfriend — девушка, с которой встречаются.
+baby|Множественное — babies. Ждать ребёнка — expect a baby, родить — have a baby.
+son|Звучит точно как sun — «солнце». Сын и дочь — son and daughter.
+daughter|Буквы gh не читаются: «дотэр». Внучка — granddaughter.
+brother|Старший — older brother, младший — younger brother. Двоюродный — cousin.
+sister|Старшая — older sister, младшая — younger sister. В разговоре — big sister, little sister.
+husband|Муж. Жена — wife. Выйти замуж или жениться — get married, «за кого» — to.
+wife|Множественное — wives: f меняется на v. Муж — husband. Жена брата — sister-in-law.
+parents|Только мать и отец. Все родственники — relatives. Один из родителей — a parent.
+kid|Разговорное «ребёнок». Just kidding — «шучу», от глагола kid.
+boss|Непосредственный начальник — boss или manager. Множественное — bosses.
+colleague|Читается «кОлиг». Проще — coworker. «Мы вместе работаем» — We work together.
+teacher|От teach + -er. Учитель английского — English teacher. Тренер — coach.
+student|И студент, и школьник (в США). В Британии о школьнике — pupil.
+neighbor|В Британии — neighbour. gh не читается: «нЭйбэр». По соседству — next door.
+guest|Буква u не читается: «гэст». Хозяин — host. Be my guest — «пожалуйста, прошу».
+team|В команде — on a team (США), in a team (Британия). Teammate — товарищ по команде.
+company|Работать в компании — work for a company. «Составить компанию» — keep someone company.
+business|Читается «бизнис». По делам — on business. Не твоё дело — None of your business.
+meeting|Рабочая встреча. Дружеская — просто meet. «На совещании» — in a meeting.
+project|Ударение на первый слог: «прОджект». Над чем — work on a project.
+email|И письмо, и глагол: Email me. Можно an email, two emails. Адрес — email address.
+computer|«За компьютером» — at the computer, «на компьютере» (хранится) — on the computer.
+internet|«В интернете» — on the internet или online. Не «in the internet».
+message|Message me — напиши мне (в мессенджере). Получить — get a message.
+salary|Зарплата за месяц или год. За час — wage. Как часто платят — get paid monthly.
+interview|Собеседование — job interview. Прийти на него — have an interview.
+experience|«Опыт» — без a: work experience. «Случай из жизни» — an experience.
+lesson|Урок с учителем. «Учить уроки» — do homework. Урок в школе часто class.
+homework|Не считается: a lot of homework. Делать — do, а не make.
+exam|Take an exam — сдавать, pass an exam — сдать успешно. Провалить — fail.
+language|На каком языке — in: in English. Родной язык — native language.
+English|Языки — с большой буквы. «По-английски» — in English. Говорю на нём — speak English, без on.
+mistake|Make a mistake — сделать ошибку, не «do». По ошибке — by mistake.
+example|For example — «например». Привести пример — give an example. Начинается с гласной: an example.
+music|Не считается, без a. «Слушать» — listen to music, с to.
+movie / film|Movie — в США, film — в Британии. «Смотреть» — watch a movie.
+game|Игра. Матч — тоже game, в Британии match. Настольная — board game.
+sport|Заниматься — do sports, play sports (США). Любимый вид — favorite sport.
+party|Устроить — have a party или throw a party. Множественное — parties. Party — ещё и «партия».
+birthday|«На день рождения» — for my birthday, «в день рождения» — on my birthday.
+health|Здоровье, без a и без the. Здоровый — healthy. Твоё здоровье! (тост) — Cheers!
+heart|Читается «харт». Выучить наизусть — learn by heart. Разбить сердце — break someone's heart.
+face|Лицо. Как глагол — столкнуться с чем-то: face a problem. Face to face — лицом к лицу.
+leg|Вся нога. Стопа — foot (много — feet). У стола — тоже leg.
+arm|Рука от плеча до кисти, кисть — hand. He broke his arm, а не «broke hand».
+tooth (teeth)|Один зуб — tooth, много — teeth. Зубная паста — toothpaste, зуб болит — toothache.`,
+"Время, количество, место": `first|«Во-первых, сначала» — First…. Сокращается 1st. В первый раз — for the first time.
+second|И «второй» (2nd), и «секунда». Подожди секунду — Wait a second.
+next|Next week — без предлога. «В следующий раз» — next time. Next to — рядом.
+before|После before — сразу существительное или -ing: before dinner, before going out.
+after|После after о будущем — настоящее время: after I finish. «Потом» само по себе — later или then.
+until|До какого момента длится: until Friday. «Не раньше пятницы» — not until Friday. Короче — till.
+evening|Вечером — in the evening. Сегодня вечером — this evening или tonight.
+afternoon|От полудня до вечера. Good afternoon — «добрый день». Днём — in the afternoon.
+weekend|На выходных — at the weekend (Британия), on the weekend (США). Рабочие дни — weekdays.
+o'clock|Только с целым часом: five o'clock. С минутами — просто five thirty. Во сколько — at.
+half|Half past six — половина седьмого, дословно «полчаса после шести». Буква l не читается.
+quarter|A quarter to nine — без пятнадцати девять. A quarter past nine — пятнадцать минут десятого.
+moment|At the moment — «сейчас». One moment — вежливое «минутку».
+while|Пока идёт другое действие. For a while — «какое-то время». После while о будущем — настоящее.
+once|Once a week — раз в неделю, без предлога. Не «one time», хотя поймут.
+twice|Дважды. Дальше уже three times, four times. Вдвое больше — twice as much.
+each|О каждом по отдельности. Глагол в единственном: Each room has. Each other — друг друга.
+both|О двоих или двух: both answers. «И то и другое»: both tea and coffee. Глагол — множественный.
+other|Other people — другие люди. Один другой — another: another day.
+hundred|A hundred dollars, two hundred — без -s. Сотни — hundreds of people.
+thousand|Two thousand — без -s, но thousands of people — «тысячи людей». Th межзубный.
+between|Между двумя. Среди многих — among. «Между нами» (секрет) — between you and me.
+behind|Позади: behind the house. Отстать — fall behind. Слово back — «назад», без предмета.
+in front of|Перед чем-то по месту. По времени «перед» — before: before dinner.
+next to|Вплотную рядом. Near — просто недалеко. После next — to, после near — нет.
+under|Под: under the bed. О возрасте и цене — «меньше»: under 18. Ниже уровня — below.
+over|Над или «больше»: over 100 people. The film is over — «закончился».
+through|Через что-то изнутри: парк, дверь, туннель. Читается «сру», gh молчит.
+across|Через поверхность: улицу, реку. Across from — напротив. Сквозь — through.
+around|Вокруг или «примерно»: around six. Around here — где-то здесь.
+inside|Внутри или внутрь. Наружу — outside. Перед предметом of не нужен: inside the house.`,
+"Прилагательные-2": `best|good – better – the best, почти всегда с the. Всего хорошего — All the best.
+worse|bad – worse – the worst. Без more: просто worse. «Стало хуже» — get worse.
+real|Настоящий. Really — «действительно». В разговоре for real — «серьёзно».
+own|Всегда с my, his и так далее: my own room. «Сам по себе, один» — on my own.
+full|Полон чего — of: full of people. I'm full — «я наелся». Наоборот — empty.
+empty|Буква p почти не слышна. Наоборот — full. Как глагол — опустошить.
+dirty|Грязный. Наоборот — clean. Грязь — dirt. Запачкаться — get dirty.
+heavy|И о весе, и о силе: heavy rain, heavy traffic. Читается «хЭви». Наоборот — light.
+light|Лёгкий по весу, светлый, а как существительное — «свет». Несложный — easy.
+dark|It gets dark — темнеет. В темноте — in the dark. Тёмно-синий — dark blue.
+high|О ценах, горах, зданиях. О росте человека — tall. gh не читается: «хай».
+strong|Сильный. О кофе и чае — крепкий. Сила — strength.
+weak|Звучит как week — «неделя». Слабая сторона — weak point. О чае — некрепкий.
+rich|Богатый чем — in: rich in vitamins. О еде — жирный, сытный. Наоборот — poor.
+poor|Бедный. Poor thing! — «бедняжка!». О качестве — плохой: poor quality.
+safe|Безопасный или «в безопасности». Сейф — тоже safe. Безопасность — safety.
+dangerous|Опасный. Опасность — danger. Длинное слово: more dangerous.
+healthy|И о человеке, и о еде: healthy food. Здоровье — health. Наоборот — unhealthy.
+sick / ill|Sick чаще в США, ill — в Британии. Меня тошнит — I feel sick. Sick of — «надоело».
+angry|На кого — with или at: angry with me. Из-за чего — about. Не путай с hungry.
+afraid|Боюсь чего — of: afraid of dogs. I'm afraid not — вежливое «боюсь, что нет».
+interesting|-ing — какой сам предмет: interesting book. -ed — что чувствует человек: I'm interested.
+friendly|Хотя кончается на -ly, это прилагательное: friendly people. Наоборот — unfriendly.
+quiet|Тихий — quiet («квАйет»), довольно — quite («квайт»). Не путай. Тихо! — Be quiet!
+loud|Громкий. Громко — loudly. «Вслух» — out loud.
+careful|Be careful! — осторожно! С чем — with: careful with that knife. Наоборот — careless.
+favorite|В Британии — favourite. Уже значит «самый любимый», most не нужен.
+delicious|Уже «очень вкусный», поэтому без very. Просто вкусный — tasty, good.
+comfortable|О мебели, одежде. «Удобный по времени» — convenient. Читается «кАмфтэбл».
+wonderful|Уже «замечательный», very не нужен, зато можно absolutely wonderful.
+terrible|Уже «ужасный», без very. Мягче — bad. Не путай с terrific — «потрясающий».
+strange|Странный. Незнакомец — stranger. То же проще — weird.
+simple|Несложный. Simply — «просто». Похоже на easy, но easy — о том, что не требует усилий.
+special|Особенный. Special offer — акция, специальное предложение. Особенно — especially.
+famous|Чем знаменит — for: famous for its pizza. Известный в узком кругу — well-known.
+lucky|Lucky you! — везёт тебе! Везение — luck. Наоборот — unlucky. Мне повезло — I was lucky.`,
+"Связки-2": `although|Дальше целая фраза: although it was cold. But в той же фразе не нужен. Проще — though.
+however|Строже, чем but. Начинает новую фразу, после него запятая: However, it was expensive.
+instead|В конце фразы — «вместо этого». «Вместо чего-то» — instead of: instead of coffee.
+without|После without — предмет или -ing: without sugar, without asking. Наоборот — with.
+except|Кроме, за исключением. «Кроме того, ещё и» — besides. Не путай с accept — принимать.
+like|Как, похоже на: looks like rain. «Работаю кем» — as: work as a driver, а не like.
+as|Роль — as: work as a driver. Сравнение — as … as: as big as. Похожесть — like.
+unless|Уже значит «если не», второе not не нужно: unless it rains = if it doesn't rain.
+so that|Чтобы + целая фраза. Если деятель один, хватит to: I came to help.
+either … or|Одно из двух. Ни то ни другое — neither … nor. Читается «Айзэр» или «Изэр».
+else|Стоит после: anything else, what else, who else. Or else — «а то, иначе».
+first of all|Первая и главная мысль. Дальше — then, also, finally. Просто «сначала» — first.
+finally|После долгого ожидания или последним пунктом. «В итоге» — in the end.
+for example|Выделяется запятыми. На письме сокращают e.g. Наоборот, «то есть» — i.e.
+at least|Минимум: at least ten people. Или утешение: «хотя бы дождя нет». Наоборот — at most.
+at all|Усиливает отрицание: not … at all — совсем не. Not at all — ещё и ответ «не за что».
+in fact|Уточняет или исправляет: «на самом деле». То же — actually.
+as well|Ставится в конец, как too. «А также» в середине — as well as.
+at first|Поначалу, а потом изменилось. Первым делом — first или first of all.
+in the end|В итоге, после всего. At the end of — «в конце чего-то»: at the end of the film.
+at the moment|Прямо сейчас. Часто с -ing: I'm working at the moment. В тот момент — at that moment.
+a bit|Перед прилагательным: a bit tired. С предметом — a bit of: a bit of bread.
+quite|Quite — «довольно», quiet — «тихий». Порядок: quite a good film.
+pretty|Перед прилагательным — «довольно»: pretty easy. Само по себе — «симпатичная».
+so far|До этого момента: So far, so good — пока всё хорошо. Вопрос How far? — как далеко.
+kind of|Смягчает: kind of tired — вроде устал. В переписке kinda. То же — sort of.
+I mean|Поправляем или уточняем себя. Спросить другого — What do you mean?
+you know|Вставка, пока подбираешь слова, как наше «ну, знаешь». Часто повторять не стоит.
+anyway|Возвращает к теме: «короче, ладно». Или «всё равно»: I'll go anyway.`,
+"Частые, которых не хватало": `yes|Коротко отвечают Yes, I am / Yes, I do, повторяя глагол из вопроса. Проще — yeah.
+them|После глагола и предлога: see them, with them. Сам деятель — they. Чей — their.
+us|После глагола и предлога: help us, with us. Сам деятель — we. Чей — our.
+those|Много и вдали: those people. Один вдали — that, много рядом — these.
+bye / goodbye|Bye — обычное, Goodbye — официальнее. Ещё говорят See you, Take care.
+OK / okay|Согласие или «нормально»: I'm OK. Вопрос Is it OK if…? — «ничего, если…?».
+yeah|Разговорное yes. На собеседовании и с незнакомыми лучше yes. Читается «йе».
+guess|Угадай! — Guess! I guess — «наверное, пожалуй». Буква u не читается.
+tonight|Сегодня вечером или ночью, без предлога. «Прошлой ночью» — last night.
+matter|It doesn't matter — неважно. What's the matter? — что случилось? No matter what — «что бы ни было».
+hold (held)|Держать в руках. Hold on — подожди. «Обнять» — hug. Прошедшее — held.
+hurt (hurt)|Формы одинаковые. Болит — My back hurts, без «у меня». Ушибить — hurt my leg.
+TV|По телевизору — on TV, без the. Смотреть — watch TV.
+mom / mum|Mom — в США, mum — в Британии. Как обращение — с большой буквы: Thanks, Mom.
+dad|Тёплое «папа», father строже. Как обращение — с большой буквы: Hi, Dad!
+dog|Гулять с собакой — walk the dog. Щенок — puppy. О своей собаке говорят he или she.
+cat|Котёнок — kitten. О своём коте говорят he или she, о чужом — it.
+warm|Тёплый. Прохладный — cool. Согреться — warm up, это же и разминка. Звучит «уорм».
+photo|Take a photo — сфотографировать, не «make». Кого — of: a photo of us.
+town|Меньше, чем city. Родной город — hometown. В центр — into town.
+toilet / bathroom|В США спрашивают bathroom или restroom, в Британии — toilet или loo.
+anyone|В вопросах и с not: Is anyone here? I don't know anyone. В утверждении — someone.
+somewhere|В утверждении — somewhere, в вопросе и с not — anywhere. Без to: go somewhere.
+anywhere|С not — «нигде»: can't find it anywhere. В утверждении — «где угодно».
+everywhere|Везде. Предлог не нужен: I looked everywhere.
+myself|Сам, без помощи: I made it myself. «Один» — by myself. Он сам — himself.
+yours|Заменяет «твой + предмет»: Is it yours? С предметом — your: your phone.
+whose|Чей? Предмет сразу после: Whose car? Не путай с who's = who is. Звучат одинаково.`,
+"Числа, дни, цвета": `one|Читается «уан», как won. Ещё заменяет предмет: the red one — красный.
+two|Буква w не читается: «ту», как too и to. Предмет — во множественном: two coffees.
+three|Th межзубный, не «фри» и не «сри». Третий — third.
+four|Звучит как for. Четвёртый — fourth, а сорок — forty, уже без u.
+five|Пятый — fifth, пятнадцать — fifteen, пятьдесят — fifty: ve меняется на f.
+six|Шестой — sixth, шестнадцать — sixteen, шестьдесят — sixty.
+seven|Седьмой — seventh, семнадцать — seventeen, семьдесят — seventy.
+eight|gh не читается: «эйт», как ate. Восьмой — eighth, с одной t.
+nine|Девятый — ninth, без e. А девяносто — ninety, e остаётся. Возраст: She is nine, через be.
+ten|Десятый — tenth. «К десяти» — by ten, «в десять» — at ten.
+eleven|Одиннадцатый — eleventh. Ударение на второй слог: «илЭвэн».
+twelve|Двенадцатый — twelfth: ve меняется на f. Полдень — noon, полночь — midnight.
+twenty|Двадцать один — twenty-one, через дефис. Часто звучит «твЭни».
+thirty|Тридцать — thIrty, тринадцать — thirtEEn: различай по ударению.
+fifty|Пятьдесят — fIfty, пятнадцать — fiftEEn. Fifty-fifty — пополам.
+million|Two million — без -s. Миллионы — millions of people.
+Tuesday|Дни недели — с большой буквы и с on: on Tuesday. Читается «тьЮздэй».
+Wednesday|Первая d не читается: «уЭнздэй». По средам — on Wednesdays.
+Thursday|Начинается с межзубного th. Не путай с Tuesday — вторник. С предлогом on.
+Friday|On Friday. «В прошлую пятницу» — last Friday, без on. По пятницам — on Fridays.
+Saturday|On Saturday — в субботу, on Saturdays — по субботам. Выходные — weekend.
+Sunday|От sun — солнце. On Sunday. В английских календарях неделя часто начинается с него.
+spring|Весной — in spring. Spring — ещё «пружина» и «родник». Обычно с маленькой буквы.
+summer|Летом — in summer. «Этим летом» — this summer, без in.
+autumn / fall|Autumn — в Британии, fall — в США. Буква n в autumn не читается.
+winter|Зимой — in winter. Зимняя куртка — winter jacket.
+color / colour|Color — в США, colour — в Британии. Вопрос: What color is it? — без of.
+red|Красный. О волосах — рыжий: red hair. Красный свет — red light.
+white|Белый. О кофе white — с молоком. Белок яйца — egg white.
+black|Чёрный. О кофе — без молока. Чёрная пятница — Black Friday.
+blue|И синий, и голубой. Голубой точнее — light blue. I feel blue — мне грустно.
+green|Зелёный. Зелёный свет — green light. О человеке green — неопытный.
+yellow|Жёлтый. «Желтоватый» — yellowish: -ish добавляет «слегка» к любому цвету.
+brown|И коричневый, и карий. Загорать — tan. Шатен — with brown hair.
+grey / gray|Grey — в Британии, gray — в США. О волосах — седой.
+date|Число на календаре или свидание. Дата рождения — date of birth. Финик — тоже date.`,
+"Чувства и мнения": `prefer|Prefer tea to coffee — люблю чай больше, чем кофе: через to, а не than. Мягче — I'd prefer.
+care|I don't care — мне всё равно. Заботиться — take care of. Бережный — careful.
+miss|Скучать без предлога: I miss you. Опоздать на поезд — miss the train.
+glad|Рад: I'm glad you came. Перед существительным так не говорят, там — happy: a happy man.
+excited|Радостное ожидание, о чём — about. О событии самом — exciting. «Возбуждённый» тут не подходит.
+nervous|Волноваться — be nervous, перед чем — about или before. Действуешь мне на нервы — You get on my nerves.
+worried|О чём — about: worried about my mom. Глагол — worry: Don't worry.
+upset|Ударение на второй слог. Чем — about: upset about the news. Upset stomach — расстройство желудка.
+surprised|-ed — о человеке: I was surprised. -ing — о событии: surprising news. Чему — at, by.
+proud|Кем гордиться — of: proud of you. Гордость — pride.
+scared|Чего — of: scared of spiders. О фильме — scary. То же — afraid.
+lonely|Одиноко на душе. Просто «один, без других» — alone: I live alone.
+calm|Буква l не читается: «кам». Stay calm — сохраняй спокойствие. Успокойся — calm down.
+serious|Are you serious? — ты серьёзно? Наречие — seriously: take it seriously.
+crazy|Мягко: «с ума сойти». Crazy about — без ума от: crazy about football.
+perfect|Одно слово Perfect! — «Отлично!». Идеально — perfectly. Very с ним не ставят.
+amazing|О том, что поражает. О человеке, который поражён, — amazed. Very не нужен.
+cool|Прохладный или «классно»: Cool! Прохладно на улице — It's cool outside.
+fine|That's fine — «меня устраивает». О погоде — ясная. Как существительное fine — штраф.
+feeling|Чувство. Чувства — feelings: hurt my feelings — задеть. Глагол — feel.
+dream|И сон, и мечта. Мечтать о — dream of или about. Увидеть сон — have a dream.
+mood|In a good mood — в хорошем настроении. I'm not in the mood — «нет настроения, не хочется».
+joke|Рассказать — tell a joke, пошутить — make a joke. I'm joking — шучу.
+disagree|Приставка dis- = «не». Глагол, поэтому I disagree, без am. С кем — with.
+trust|Доверять без to: I trust you. Доверие — тоже trust. Верить словам — believe.
+can't stand|Дальше предмет или -ing: can't stand waiting. Мягче — I don't like.
+be interested in|Чем — in, дальше предмет или -ing: interested in learning. О предмете — interesting.
+relax|Relax! — расслабься. О себе без myself. Расслаблен — relaxed, расслабляет — relaxing.
+bother|Sorry to bother you — извини, что отвлекаю. Don't bother — «не утруждайся».
+honestly|Honest — честный, буква h не читается. То же — to be honest.
+I hope so|So заменяет повтор. Надеюсь, нет — I hope not, а не «I don't hope so».
+wonder|I wonder where he is — порядок прямой, как в утверждении: he is, а не is he.
+suppose|Полагать. Be supposed to — «должен по плану»: You're supposed to be here at ten.`,
+"Здоровье": `pain|Боль вообще: a pain in my back. Болит голова или зуб — отдельные слова: headache, toothache.
+headache|Читается «хЭдэйк». У меня болит голова — I have a headache, с a.
+a cold|Простуда — I have a cold, с a. Без a: I'm cold — мне холодно. Простудиться — catch a cold.
+medicine|«Принимать лекарство» — take medicine, а не «drink». Ещё medicine — медицина.
+pill|Принять таблетку — take a pill. То же — tablet. Обезболивающее — painkiller.
+fever|У меня температура — I have a fever. Temperature — само число на градуснике.
+cough|Читается «коф»: gh = ф. И кашель, и глагол: He is coughing.
+dentist|«У зубного» — at the dentist. Бояться чего — afraid of.
+appointment|Запись на время к врачу, мастеру. Записаться — make an appointment. Дружеская встреча — не она.
+ambulance|Начинается с гласной: an ambulance. Вызвать — call. Номер в США 911, в Европе 112.
+blood|Читается «блад», oo тут как «а». Кровоточить — bleed. Анализ крови — blood test.
+stomach|Читается «стАмэк». Болит живот — I have a stomach ache. Проще — tummy, belly.
+throat|Sore throat — больное горло: I have a sore throat. Читается «сроут» с межзубным th.
+nose|My nose is running — из носа течёт, дословно «нос бежит». Заложен — My nose is blocked.
+mouth|Рот. Мышь — mouse, не путай: на конце mouth межзубный th.
+ear|Ухо. Наушники — headphones или earphones. Серьги — earrings.
+finger|Палец на руке, большой — thumb, на ноге — toe. На пальце — on my finger.
+foot (feet)|Одна стопа — foot, две — feet. Вся нога — leg. Пешком — on foot.
+skin|Кожа человека. Материал для сумки или куртки — leather.
+rest|Get some rest — отдохни. The rest — «остальное»: the rest of the day.
+breathe|Глагол breathe («бриз» со звонким th), а «дыхание» — breath («брэс»), без e.
+be allergic to|На что — to: allergic to cats. Аллергия — an allergy: I have an allergy.
+weight|gh не читается: «уэйт», как wait. Lose weight — худеть, put on weight — полнеть.
+gym|Читается «джим». Ходить в зал — go to the gym, с the.
+exercise|Do exercise — заниматься. Одно упражнение — an exercise. Глагол тоже exercise.
+emergency|Срочный, опасный случай. Запасной выход — emergency exit. In an emergency — в экстренном случае.`,
+"Деньги и покупки": `change|Сдача и мелочь — без a: Here's your change. Keep the change — сдачи не надо.
+receipt|Буква p не читается: «рисИт». Чек из магазина. Счёт в кафе — bill или check.
+discount|Скидка на что — on: a discount on shoes. Сделать скидку — give a discount.
+sale|On sale — со скидкой (в США), for sale — продаётся. Глагол — sell.
+wallet|Бумажник. Женский кошелёк — purse, а в США purse — уже сумочка.
+coin|Монета. Бумажные деньги — notes (Британия), bills (США). Подбросить монетку — flip a coin.
+dollar|С числом — ten dollars, а перед предметом без -s: a ten-dollar bill.
+rent|Снимать — rent a flat. Плата за жильё — тоже rent: pay the rent.
+earn|Earn money — зарабатывать. «Делать деньги» — make money. Выиграть — win.
+save|Копить на что — for: saving for a car. Спасти — save a life. Сохранить файл — save a file.
+waste|A waste of time — пустая трата времени. Тратить на что — on. Похоже звучит waist — талия.
+afford|Обычно с can: I can't afford it. С действием — to: can't afford to travel.
+order|Are you ready to order? — так спросит официант. In order — по порядку. Order — ещё и «приказ».
+delivery|Глагол — deliver. Доставка на дом — home delivery. Бесплатная — free delivery.
+try on|Примерить: Can I try it on? — it в середине. Примерочная — fitting room.
+line / queue|Line — в США, queue («кью») — в Британии. Стоять в очереди — stand in line.
+cashier|Ударение на второй слог: «кэшИр». Платить кому — pay the cashier, без to.
+customer|Покупатель магазина. Клиент юриста или фирмы — client. Постоянный покупатель — regular customer.
+shopping|Go shopping — ходить по магазинам. Продукты — do the shopping. Торговый центр — mall.
+ATM|Читается по буквам: «эй-ти-эм», поэтому an ATM. В Британии — cash machine.
+account|Банковский счёт или учётная запись. Войти — log in to your account. Счёт в кафе — bill.
+tip|Оставить чаевые — leave a tip. «Совет» — тоже tip: useful tips.
+refund|Вернуть деньги — get a refund. Обменять вещь — exchange. Ударение на первый слог.
+worth|Дальше -ing: worth seeing — стоит посмотреть. It's worth it — оно того стоит.`,
+"Глаголы-3": `allow|Allow me to help. Чаще пассив: not allowed — нельзя. Проще — let: let me help.
+answer|Без to: answer the phone, answer me. Сущ. с to: the answer to the question. W не читается.
+appear|Появиться, а ещё «казаться»: He appears tired. Наоборот — disappear.
+complain|Жаловаться на что — about, кому — to: complain to the manager. Жалоба — complaint.
+continue|То же, что go on и keep doing. Дальше to или -ing: continue to work, continue working.
+count|Считать предметы. Рассчитывать на кого — count on: count on me. Обратный отсчёт — countdown.
+cover|Cover with — накрыть чем. Обложка книги — тоже cover. Читается «кАвэр».
+describe|Без to me сразу: describe him to me. Описание — description.
+die|Прошедшее — died, с -ing — dying. От чего — of. Мёртвый — dead, смерть — death.
+draw (drew, drawn)|Рисовать карандашом. Красками — paint. Рисунок — drawing.
+drop|Уронить случайно. Drop me off — высади меня. Капля — тоже drop. Прошедшее — dropped.
+expect|Думать, что так будет. «Ждать» на остановке — wait for. Неожиданный — unexpected.
+fill|Чем — with: fill the glass with water. Заполнить бланк — fill in.
+fit|О размере: It fits. Идёт к лицу — suit: It suits you. Как прилагательное fit — «в хорошей форме».
+forgive (forgave, forgiven)|За что — for: forgive me for being late. Мелочь — просто Sorry.
+hide (hid, hidden)|hide – hid – hidden. От кого — from: hide from me. Прятки — hide-and-seek.
+hit (hit)|Три формы одинаковые. Хит, популярная песня — тоже hit.
+improve|Стать лучше или сделать лучше: improve my English. Проще — get better.
+invite|Куда — to: invite you to the party. Приглашение — invitation.
+join|Без to: join us, а не «join to us». Вступить в клуб — join a club.
+jump|Прыгнуть внутрь — jump into. Прыжок — тоже jump. Скакалка — jump rope.
+kiss|И глагол, и «поцелуй». Kiss goodbye — поцеловать на прощание.
+knock|Первая k не читается: «нок». Стучать в дверь — knock on или at the door.
+lie (lied / lay, lain)|Лгать: lie – lied. Лежать: lie – lay – lain. Кому лгать — to: lie to me. С -ing — lying.
+mention|Без about: mention it. Don't mention it — «не за что» в ответ на спасибо.
+notice|Заметить. Записка, объявление — тоже notice. «Обратите внимание» — note that.
+offer|Предложить помощь, вещь, работу. Предложить идею — suggest.
+prepare|К чему — for: prepare for the exam. Готовить еду — чаще cook.
+promise|Promise to + глагол: promised to help. Сдержать — keep a promise, нарушить — break.
+reach|Без to: reach the station. Вне досягаемости — out of reach.
+realize|Вдруг понять: I realized that…. «Реализовать план» — carry out, а не realize.
+recognize|Узнать в лицо знакомого. Узнать новость — find out.
+recommend|Дальше -ing или that: recommend trying the soup. Не «recommend me to try».
+refuse|Отказаться делать — refuse to: refused to help. От приглашения — turn down или say no.
+remind|Напомнить кому — без to: remind me. О чём — about: remind me about the meeting.
+repeat|Повторить. Проще в разговоре — say it again. Слово again после repeat лишнее.
+reply|Кому, на что — to: reply to my message. Прошедшее — replied. Звонку «ответить» — answer.
+ride (rode, ridden)|Верхом и на велосипеде. Машину водят — drive. Подвезти — give someone a ride.
+shout|Shout at — кричать на кого-то, shout to — крикнуть издалека. Визжать — scream.
+sign|Подписать — sign. Подпись — signature. Дорожный знак — road sign. G не читается: «сайн».
+smell|Пахнет хорошо — smells good, прилагательное, а не well. Чем пахнет — smells like.
+sound|Sounds great — прилагательное без like, а с предметом — like: sounds like a plan.
+suggest|Дальше -ing или that: suggest going, suggest we go. Не «suggest you to go».
+swim (swam, swum)|swim – swam – swum. Пойти поплавать — go swimming. Бассейн — swimming pool.
+taste|Tastes great — вкусно. На что похоже — tastes like chicken. Вкус (стиль) — тоже taste.
+thank|За что — for: thank you for coming. Thank God — слава богу.
+touch|Без to: touch it, а не «touch to it». Читается «тач». In touch — на связи.
+translate|С какого на какой — from … into: from Russian into English. Переводчик — translator.`,
+"Дом и вещи": `shower|Принять душ — take a shower, в Британии have a shower. Ванна — bath.
+sofa|То же — couch. «На диване» — on the sofa.
+fridge|Короткое от refrigerator. Морозилка — freezer. В холодильнике — in the fridge.
+lamp|Настольная лампа. Свет вообще — light. Лампочка — light bulb.
+mirror|В зеркале — in the mirror. Смотреть в него — look in the mirror.
+garden|Сад, а двор у дома в США — yard. Огород — vegetable garden. Садовник — gardener.
+stairs|Подняться пешком — take the stairs. Одна ступенька — stair или step. Приставная лестница — ladder.
+elevator / lift|Elevator — в США, lift — в Британии. Ехать на нём — take the elevator.
+apartment / flat|Apartment — в США, flat — в Британии. Жить в квартире — live in an apartment.
+towel|Полотенце. Бумажное — paper towel. Вытираться — dry yourself.
+soap|Не считается: some soap. Кусок мыла — a bar of soap. Читается «соуп», а soup — «суп».
+blanket|Плед или шерстяное одеяло. Пуховое — duvet (Британия), comforter (США).
+pillow|На кровати — pillow, на диване — cushion. Наволочка — pillowcase.
+dishes|Do the dishes — мыть посуду. Одно блюдо — a dish: my favorite dish.
+trash / rubbish|Trash, garbage — в США, rubbish — в Британии. Вынести — take out.
+shelf|Множественное — shelves: f меняется на v. «На полке» — on the shelf.
+glasses|Очки — всегда множественное: my glasses are. Солнечные — sunglasses.
+umbrella|An umbrella, через an. Раскрыть — open, закрыть — close.
+hat|Любой головной убор. Кепка — cap. Надеть — put on, носить — wear.
+dress|Платье. Глагол get dressed — одеваться. Нарядиться — dress up.
+jeans|Всегда множественное: these jeans are. Одни джинсы — a pair of jeans.
+T-shirt|Названа по форме буквы T. Рубашка с воротником — shirt. В футболке — in a T-shirt.
+jacket|Куртка или пиджак. Длинное — coat. Застегнуть молнию — zip up.
+sweater|В Британии — jumper. Тёплая кофта с капюшоном — hoodie. Читается «свЭтэр».
+socks|Одна пара — a pair of socks, один — sock. В носках — in socks.
+pocket|В кармане — in my pocket. Карманные деньги — pocket money.
+pen|Ручка для письма. Карандаш — pencil. Ручка двери — handle.
+paper|Бумага — не считается: a piece of paper. A paper — газета или научная статья.
+letter|Бумажное письмо или буква: capital letter — заглавная. Электронное — email.
+charger|Зарядка для телефона. Зарядить — charge. Одолжить у кого — borrow from.
+battery|My battery is low — телефон садится. Сел совсем — is dead. Множественное — batteries.
+password|Пароль от чего — to или for. Забыл — I forgot my password. Логин — username.
+app|Короткое от application. Скачать — download, установить — install. Начинается с гласной: an app.
+screen|«На экране» — on the screen. Снимок экрана — screenshot. Киноэкран — big screen.
+website|«На сайте» — on the website. Страница — page. Короче — site.`,
+"Природа": `animal|An animal, через an. Домашний питомец — pet, дикое — wild animal.
+bird|Птица. Ранняя пташка — early bird. Летать — fly, петь — sing.
+tree|На дереве (птица) — in the tree. Материал «дерево» — wood. Не путай с three.
+flower|Звучит точно как flour — «мука». Дарить — give flowers. Букет — a bunch of flowers.
+grass|Не считается. Стоит на табличках: Keep off the grass — по газону не ходить.
+forest|Большой лес. Небольшой — woods. «В лесу» — in the forest.
+lake|Названия озёр без the: Lake Baikal. «На озере» — at the lake, on the lake.
+island|Буква s не читается: «Айлэнд». «На острове» — on an island.
+sky|«В небе» — in the sky, с the. Небоскрёб — skyscraper.
+moon|Луна с the: the moon. Полнолуние — full moon. Медовый месяц — honeymoon.
+star|Звезда на небе и знаменитость: a movie star. Пятизвёздочный отель — five-star hotel.
+air|Воздух, с the о том, что вокруг. «Самолётом» — by air. «На свежем воздухе» — outdoors, in the open air.
+fire|Костёр — a fire, пожар — тоже fire. On fire — горит. Пожарный — firefighter.
+ice|Лёд, не считается. Мороженое — ice cream, гололёд — icy roads.
+ground|Поверхность земли под ногами. Почва — soil, планета — the Earth. Этаж у земли — ground floor.
+nature|О природе — без the: I love nature. «На природе» — in nature, чаще outdoors.
+village|Деревня. «В деревне» — in a village, а «за городом» — in the country.
+field|Поле и область знаний: in this field. Спортивное поле — тоже field. Читается «филд».
+hill|Ниже, чем mountain. Вниз по склону — downhill, вверх — uphill.
+sand|Песок, не считается. Песчаный — sandy. Замок из песка — sandcastle.
+cloud|Облако и туча. Облачно — cloudy. Хранить в облаке — in the cloud.
+storm|Гроза с громом — thunderstorm, снежная — snowstorm. Гром — thunder, молния — lightning.
+temperature|О погоде и о теле. У меня температура — I have a fever или a temperature.
+degree|Minus ten degrees — минус десять. Учёная степень — тоже degree.
+horse|Ехать верхом — ride a horse. Звучит почти как house, но с «о»: «хорс».`,
+"Время-2": `recently|С ним бывает и прошедшее, и have + третья форма: I've recently moved. То же — lately, только с have.
+the day after tomorrow|Дословно «день после завтра». Без on: I'm leaving the day after tomorrow.
+the day before yesterday|Дословно «день перед вчера». Глагол — в прошедшем: I saw.
+last night|И вчера вечером, и прошлой ночью. Без предлога: не «in last night».
+at night|С at и без the. А утром, днём и вечером — in the morning, in the afternoon, in the evening.
+these days|О нынешнем времени, глагол в настоящем. Тогда, в те дни — in those days.
+from time to time|То же, что sometimes. Чаще ставят в конце.
+in a minute|In + время — «через»: in a minute, in an hour. Это о будущем.
+right away|То же — immediately, at once. Right тут усиливает: right now — прямо сейчас.
+for a while|Некоторое время. Давно не — haven't … for a while. While сам по себе — «пока».
+as soon as|О будущем после него — настоящее: as soon as you arrive, без will.
+nowadays|То же, что these days. Пишется слитно, с a в середине и s в конце.
+forever|Навсегда. I can't wait forever — не могу ждать вечно. Можно и раздельно: for ever.
+past|The past — прошлое, с the. Walk past — пройти мимо. Half past six — половина седьмого.
+future|In the future — в будущем. Ближайшее — near future. Ударение на первый слог.
+age|At my age — в моём возрасте. Вопрос о возрасте — How old are you?. For ages — «целую вечность».
+schedule|В США «скЭджул», в Британии «шЭдьюл». По плану — on schedule.
+deadline|Успеть к сроку — meet the deadline, не успеть — miss the deadline.`,
+"Фразы-2": `good morning|До полудня. Потом — Good afternoon, вечером — Good evening. Короче — Morning!
+how's it going?|Неформальное How are you? Ответ — Good, thanks или Not bad.
+not bad|Обычно значит «вполне хорошо». Скромный ответ на How are you?
+long time no see|Застывшая фраза, грамматику в ней не ищи. Говорят хорошим знакомым.
+what do you do for a living?|Короче — What do you do? Отвечают I'm a driver или I work in a bank.
+where are you from?|From в конце обязательно. Ответ — I'm from Russia. Originally — «изначально, родом».
+how old are you?|Через are, а не have. Ответ — I'm thirty. Years old можно не добавлять.
+I'm sorry to hear that|Sorry тут сочувствие, а не извинение. О смерти — I'm sorry for your loss.
+congratulations!|С чем — on: on your new job. С праздником так не поздравляют: Happy birthday!
+cheers!|Тост. В Британии ещё и «спасибо» или «пока» между своими.
+bless you|Говорят, когда человек чихнул. Ответ — Thank you. Полностью — God bless you.
+help yourself|Чем угоститься — to: help yourself to some cake. Многим сразу — help yourselves.
+after you|Пропускаем вперёд у двери. Дословно «после вас».
+go ahead|Разрешаем начать или сделать. Ещё «иди вперёд, я догоню».
+hang on|То же, что Wait и Hold on, очень разговорное. По телефону — «не клади трубку».
+take your time|Не спеши, времени хватит. Наоборот — Hurry up!
+just kidding|Полностью — I'm just kidding. В переписке jk. Kid тут — «шутить».
+really?|Удивление или интерес. Можно и короче, повтором: You are? Did he?
+are you serious?|Удивление: «ты серьёзно?». Ещё говорят Are you kidding? или Seriously?
+I see|«Понял, ясно», к зрению отношения не имеет. То же — Got it.
+makes sense|Полностью — It makes sense. Не имеет смысла — It doesn't make sense.
+fair enough|Принимаем чужой довод, даже если сами думаем иначе.
+I can't wait|Радостное нетерпение. Чего — for, что сделать — to: can't wait to see you.
+what do you think?|О чём — about или of. Не «how do you think»: в английском тут what.
+is everything OK?|Everything — единственное число, поэтому is. То же — Are you all right?
+I'd love to|Горячее согласие. Вежливый отказ — I'd love to, but I can't.
+maybe next time|Мягкий отказ. Ещё — Another time или Some other time.
+I have to go|То же — I've got to go, в переписке gtg. Мягче — I should get going.
+keep in touch|Оставаться на связи. Потерять связь — lose touch. С кем — with.
+text me|Text — глагол: написать сообщение. Позвони мне — call me. Электронное письмо — email me.
+my pleasure|Тёплый и вежливый ответ на спасибо. Проще — You're welcome.
+not at all|«Вовсе нет» на вопрос и «не за что» на спасибо.
+me neither|Согласие с отрицанием: I don't like it. — Me neither. С утверждением — Me too.
+same here|Подходит и к утверждению, и к отрицанию: «и у меня так же».
+it's up to you|Up to + кто решает: up to him, up to us. Ответ на «что выбрать?».
+let me know|Let + глагол без to. О чём — about: let me know about the meeting.
+what's wrong?|Спрашиваем, если человек расстроен. С чем — with: What's wrong with your phone?
+I'm lost|Через be: I'm lost. Ещё «ничего не понимаю», если слушаешь объяснение.
+I'm on my way|Уже в пути. На пути домой — on my way home. В переписке omw.
+I'll be right back|Right тут «сейчас же». В переписке brb. Вернусь позже — I'll be back later.
+how was it?|О том, что уже прошло. О еде, фильме, поездке. Ответ — It was great.
+I'm starving|Сильнее, чем I'm hungry. О настоящем голоде тоже, но в разговоре — преувеличение.
+here you are|Когда что-то даём в руки. То же — Here you go.
+what a pity|То же — What a shame. Чаще в разговоре — That's too bad.`,
+"Работа и учёба-2": `career|Ударение на второй слог: «кэрИэ». Карьера в чём — in: a career in music.
+manager|Ударение на первый слог: «мЭниджер». Управлять — manage.
+client|Клиент фирмы или специалиста. Покупатель в магазине — customer.
+contract|Подписать — sign a contract. Ударение на первый слог.
+task|Выполнить задачу — do или complete a task. Задача по математике — problem.
+report|Отчёт о чём — on или about. Глагол report — сообщать. Репортёр — reporter.
+presentation|Провести — give a presentation, а не «make». Короче — talk.
+skill|Навыки — skills. Умелый — skilled. Навык чего — communication skills.
+university|A university, а не an: в начале звук «й». Учиться там — study at university.
+course|Записаться — take a course. Of course — «конечно». Блюдо в обеде — тоже course.
+practice|В США и глагол, и существительное practice, в Британии глагол — practise. Дальше -ing.
+level|«На уровне» — at a level. Мой уровень B1 — My level is B1.
+beginner|Начинающий — от begin, n удваивается. Средний — intermediate, высокий — advanced.
+vocabulary|Словарный запас, не считается: a large vocabulary. Книга-словарь — dictionary.
+grammar|Две m, в конце -ar. Без the: English grammar.
+pronunciation|Глагол — pronounce, а в существительном буква o исчезает: pronunciation.
+sentence|Предложение на письме. Ещё — приговор. Предложение помощи — offer.
+meaning|От глагола mean. Значение чего — of: the meaning of this word.
+dictionary|Искать в словаре — look it up in a dictionary. Запас слов — vocabulary.
+accent|С акцентом — with an accent. Ударение в слове — stress, а не accent.
+fluent|В чём — in: fluent in English. Бегло — fluently: speak fluently.
+native speaker|Native — «родной»: native language. Носитель английского — native English speaker.
+day off|Один выходной среди работы: my day off. Суббота и воскресенье — weekend. Взять — take a day off.
+quit (quit)|Три формы одинаковые. Дальше -ing: quit smoking. Похоже на quiet и quite, не путай.`,
+"Глаголы-4": `manage|Manage to + глагол — «сумел, хотя было трудно»: managed to finish. Ещё — управлять.
+prove|Доказательство — proof. Читается «прув». Доказать, что — prove that.
+deserve|Без предлога: deserve a rest. Заслужить сделать — deserve to win.
+admit|Признать неприятное. Дальше -ing: admit making a mistake. Прошедшее — admitted.
+compare|С чем — with или to. Сравнение — comparison. По сравнению с — compared to.
+create|Создать новое. Творческий — creative, создатель — creator.
+imagine|Дальше предмет или -ing: imagine living there. Воображение — imagination.
+protect|От чего — from: protect from the sun. Защита — protection.
+cancel|Отменить совсем. Перенести на потом — postpone или put off.
+support|Поддерживать человека или команду. Выносить, терпеть — stand, а не support.
+warn|О чём — about, не делать — not to: warned me not to go. Предупреждение — warning.
+solve|Решить задачу — solve. Принять решение — decide, make a decision. Решение задачи — solution.
+apologize|За что — for, перед кем — to: apologize to her. Проще сказать Sorry.
+include|Включать в состав. Включая — including. Включить свет — turn on.
+steal (stole, stolen)|Красть вещь. Грабить человека или банк — rob. У кого — from.
+argue|С кем — with, о чём — about. Спор — argument. Дружеский спор, обсуждение — discussion.
+consider|Обдумывать. Дальше -ing: considering moving. Ещё «считать кем-то»: consider him a friend.
+cause|Вызвать плохое: cause problems. Причина — тоже cause. В речи 'cause — короткое because.
+belong|Кому — to: belongs to my brother. Не говорят is belonging.
+ignore|Не обращать внимания. Делать вид, что не замечаешь: ignore the noise. Заметить — notice.
+replace|Чем — with: replace the battery with a new one. Замена — replacement.
+reduce|Уменьшить цену, скорость, шум. Наоборот — increase. На сколько — by.
+fail|Fail an exam — провалить. Fail to do — не суметь сделать. Неудача — failure.
+celebrate|Праздновать событие. Праздник (торжество) — celebration, выходной — holiday.
+respect|Уважать за что — for. Уважение — тоже respect. Вежливый — respectful.
+disappear|Dis- = «не»: appear — появиться, disappear — исчезнуть. Одна s, две p.
+provide|Кого чем — provide guests with towels. Или что кому — provide towels for guests.
+treat|Обращаться с кем-то: treat well. Ещё «лечить» и «угостить»: My treat — я угощаю.
+increase|Ударение: глагол — incrEase, существительное — Increase. Наоборот — decrease, reduce.
+blame|Кого за что — blame me for this. Виноват — It's my fault.
+interrupt|Не перебивай — Don't interrupt. Две r. Мягко вмешаться — Sorry to interrupt.
+discover|Найти то, что уже было. Придумать новое — invent. Открытие — discovery.
+lead (led)|Вести: lead to the sea. Прошедшее — led. Lead («лэд») — ещё и «свинец».
+require|Строже, чем need. Требование — requirement. Требуется — is required.
+behave|Behave yourself! — веди себя прилично. Поведение — behavior.
+confuse|С кем спутать — with. Я запутался — I'm confused, а не confusing.
+prevent|Не дать случиться. Кому помешать — prevent someone from + -ing.
+encourage|Encourage someone to + глагол: encouraged me to try. Внутри слова — courage, «смелость».
+confirm|Подтвердить бронь, время, заказ. Подтверждение — confirmation.
+remove|Официальнее, чем take off или take out. Файл удалить — delete.
+succeed|В чём — in + -ing: succeeded in finding. Успех — success, успешный — successful.
+doubt|Буква b не читается: «даут». Без сомнения — no doubt. Сомневаюсь, что — I doubt that.`,
+"Фразовые глаголы-2": `deal with|Разобраться с делом или проблемой: I'll deal with it. Прошедшее — dealt («дэлт»).
+grow up|О людях: вырасти, стать взрослым. О растениях и ценах — просто grow.
+hang up|Положить трубку. Подождать на линии — hang on. Прошедшее — hung up.
+throw away|С it — в середине: throw it away. То же — throw out. Мусор — trash.
+slow down|Сбавить скорость. Ускориться — speed up или hurry up.
+move in|Въехать в жильё. Съехать — move out. С кем — move in with someone.
+sign up|На что — for: sign up for a course. В приложении sign up — «создать аккаунт».
+stay up|Не ложиться. До скольки — until: stayed up until two. Поздно встать — sleep in.
+eat out|Есть в кафе или ресторане. Есть дома — eat at home, eat in.
+lie down|Лечь отдохнуть. Прошедшее — lay down. Сесть — sit down.
+write down|С it — в середине: write it down. Прошедшее — wrote down.
+look up|Найти слово или факт. С it — в середине: look it up. Look for — искать потерянное.
+break up|О паре — расстаться, с кем — with. Break down — сломаться о машине.
+pay back|Вернуть долг: pay me back. То же — give back. Вернуть покупку — return.
+come over|Прийти ко мне домой. Позвать — Come over! Зайти ненадолго — stop by.
+get together|Собраться компанией. Слитно get-together — посиделки.
+check out|Выехать из отеля, а ещё «глянь»: Check this out! Заселиться — check in.
+come out|О фильме, книге, песне — выйти. О солнце — показаться.
+turn around|Развернуться. Просто «повернуть» — turn left, turn right.
+work on|Работать над чем. Часто с -ing: I'm working on it — «я этим занимаюсь».
+get rid of|Дальше сразу предмет: get rid of this smell. Форма rid не меняется.
+drop off|Высадить по пути. С me — в середине: drop me off. Забрать — pick up.
+put off|С it — в середине: put it off. То же официальнее — postpone.
+get over|Пережить болезнь или расставание: get over it — «забудь, переживи».
+keep up|Не отставать. От кого — with: keep up with you. Keep it up! — «так держать!».
+show up|Прийти, появиться, часто неожиданно. Show off — хвастаться, не путай.
+come up with|Придумать самому: came up with an idea. Выдумать неправду — make up.
+run into|Встретить случайно. Договориться и встретиться — meet. Прошедшее — ran into.
+go through|Пройти через трудности. Ещё — просмотреть по порядку: go through the list.
+go off|О будильнике — зазвонить, о бомбе — взорваться, о еде (в Британии) — испортиться.
+point out|Обратить внимание на факт. Показывать пальцем — point at.
+turn out|Выясниться. It turned out that… — «оказалось, что…».
+count on|Надеяться на кого-то: count on me. То же — rely on.
+let down|Подвести. С me — в середине: let me down. Прошедшее такое же — let.
+cut down on|Есть или тратить меньше. Бросить совсем — give up или cut out.
+put up with|Терпеть неприятное. Три слова всегда рядом: put up with it.
+stick to|Держаться плана или темы. Прошедшее — stuck to. Stuck — ещё «застрял».
+get back to|Ответить позже: I'll get back to you. Вернуться куда — тоже get back to.
+move on|Перейти дальше: move on to. О жизни — «отпустить прошлое и жить дальше».
+stand out|Быть заметным. Чем — for, среди кого — from the crowd.
+stop by|Зайти ненадолго. То же — drop by. Прошедшее — stopped by, две p.
+go over|Просмотреть ещё раз, повторить. Подойти к кому — go over to.
+show off|Красоваться. Хвастун — a show-off. Show up — «появиться», не путай.`,
+"Прилагательные-3": `reliable|На кого можно положиться: от rely — «полагаться». Наоборот — unreliable.
+confident|Уверен в себе. Уверен в факте — sure. Не путай с confidential — «секретный».
+obvious|Наречие — obviously: «очевидно». Буква b слышна: «Обвиэс».
+available|О вещи — есть в наличии, о человеке — свободен: Are you available on Monday?
+patient|Терпеливый, а как существительное — «пациент». Терпение — patience. Наоборот — impatient.
+lazy|Ленивый. Бездельничать — be lazy. Лень — laziness. Сравнение: lazier, the laziest.
+rude|С кем — to: rude to me. Наоборот — polite, вежливый.
+familiar|Знакомый о вещах и местах. С чем знаком — familiar with. «Фамилия» — surname.
+useless|-less = «без»: useless — без пользы. Наоборот — useful.
+responsible|За что — for: responsible for the tickets. Ответственность — responsibility.
+exhausted|Сильнее, чем tired. Буква h не читается: «игзОстэд». О том, что утомляет, — exhausting.
+disappointed|Чем — with или in: disappointed in you. Одна s, две p. О фильме — disappointing.
+embarrassed|Неловко и стыдно. О самой ситуации — embarrassing. Две r и две s.
+confused|-ed — о человеке: I'm confused. О правилах, которые путают, — confusing.
+sharp|Об остром ноже. Острая еда — spicy. Ровно в пять — at five sharp. Наоборот — blunt.
+spare|Spare time — свободное время. Spare key — запасной ключ.
+annoying|-ing — кто или что раздражает. Я раздражён — I'm annoyed.
+complicated|Запутанный, много частей. Просто трудный — hard, difficult. Наоборот — simple.
+generous|Щедрый на что — with: generous with his time. Жадный — greedy, скупой — mean.
+jealous|К кому или чему — of: jealous of the cat. Зависть — envy, но в разговоре чаще jealous.
+stubborn|As stubborn as a mule — упрямый как осёл, дословно «как мул». Две b.
+awkward|О ситуации, тишине, вопросах: awkward silence. О движениях — неуклюжий.
+grateful|Кому — to, за что — for: grateful to you for your help. Пишется grate-, а не great-.
+reasonable|От reason — «разум, причина». О цене — приемлемая. Наоборот — unreasonable.
+ridiculous|Настолько глупо, что смешно. Просто смешной — funny.
+tough|Читается «таф»: gh = ф. О мясе, работе, характере. Мягкое мясо — tender.
+temporary|Наоборот — permanent, постоянный. Наречие — temporarily.
+impressive|О том, что впечатляет. Сам человек — impressed. Чем — with или by.
+sensitive|К чему — to: sensitive to the sun. Разумный — sensible, не путай.
+guilty|Чувствовать вину — feel guilty, за что — about. Буква u не читается. Невиновный — innocent.
+relieved|Когда плохое закончилось или не случилось: «фух». Облегчение — relief.
+anxious|О чём — about. Сильнее, чем worried. Тревога — anxiety. Читается «Энкшэс».
+selfish|От self — «сам». Наоборот — unselfish. Жадный до денег или еды — greedy.
+urgent|Срочный. Наречие — urgently. Срочный случай — emergency.
+accurate|Точный, без ошибок. Точный по времени человек — punctual. Наоборот — inaccurate.
+cozy|В Британии — cosy. О доме и кафе. Удобный для тела — comfortable.
+unexpected|Un- = «не»: expected — ожидаемый. Неожиданно — unexpectedly.
+tight|О тесной одежде. Слишком свободная — loose. gh не читается: «тайт». Hold tight — держись крепче.
+mature|О взрослом поведении. О фрукте — ripe, а не mature. Наоборот — immature.
+capable|Дальше of + -ing: capable of doing it. Наоборот — incapable.
+flexible|О графике, человеке, материале. Гибкость — flexibility.
+valuable|От value — «ценность». Бесценный — priceless или invaluable: in- тут не «не».`,
+"Связки-3": `instead of|Дальше предмет или -ing: instead of going. Без предмета — просто instead.
+therefore|Строгое «поэтому», для писем и статей. В разговоре — so.
+otherwise|Иначе будет хуже: Hurry up, otherwise we'll be late. Проще — or.
+even if|Даже при таком условии. После if о будущем — настоящее: even if it rains.
+in case|На случай, если: дальше настоящее, без will. Отдельно в конце — just in case.
+because of|Дальше предмет: because of the noise. Because — дальше целая фраза: because it's noisy.
+whether|Выбор из двух: whether to laugh or cry. Звучит как weather. Часто можно заменить на if.
+meanwhile|Пока происходит одно, происходит другое. В начале фразы — с запятой.
+thanks to|О хорошем: thanks to you. О плохой причине — because of.
+gradually|Понемногу. Сразу, вдруг — suddenly. Часто с -ing: is gradually getting better.
+eventually|Не «возможно», а «в конце концов, спустя время». «Возможно» — possibly, maybe.
+apparently|Так говорят или так кажется, но сам не проверял. Очевидно — obviously.
+besides|Besides — «к тому же», а beside без s — «рядом». Кроме (исключая) — except.
+as if|Как будто, но это не факт. То же — as though, в разговоре like.
+on the other hand|Вторая сторона вопроса. Первая — on the one hand.
+in other words|Объясняем то же самое проще. На письме короче — i.e. или that is.
+rather than|Выбираем первое, а не второе. I'd rather — «я бы лучше»: I'd rather stay.
+neither … nor|Уже отрицание, поэтому not не нужно. Наоборот, «или … или» — either … or.
+surprisingly|От surprise. Стоит перед прилагательным: surprisingly easy.
+whenever|When + ever — «когда бы ни». Так же wherever — где бы ни, whoever — кто бы ни.`,
+"Люди и отношения": `relationship|С кем — with. In a relationship — «в отношениях». Деловые отношения — relations.
+close friend|Close тут читается «клоус». Лучший друг — best friend, знакомый — acquaintance.
+mutual friend|Mutual — «общий, взаимный»: mutual respect. Читается «мьЮчуэл».
+make friends|С кем — with: make friends with them. Друзья всегда во множественном: friends.
+get along|С кем — with. В Британии ещё говорят get on. Отношения не ладятся — don't get along.
+have a lot in common|In common — «общего». Ничего общего — nothing in common.
+first impression|Произвести впечатление — make an impression. О ком — of: impression of him.
+small talk|Лёгкий разговор о погоде и пустяках. Вести его — make small talk, без a.
+roommate|Делит с тобой жильё. Сосед по дому или улице — neighbor. В Британии — flatmate.
+neighborhood|Сосед — neighbor, а -hood делает «место, круг». «По соседству» — in the neighborhood.
+relative|Родственник. Родители — parents, не путай. Как прилагательное — «относительный».
+childhood|Child + -hood — «время, когда ты ребёнок». В детстве — in my childhood или as a child.
+generation|Поколение. Разница поколений — generation gap. Молодое поколение — the younger generation.
+go on a date|С кем — with. Date — ещё и число на календаре. Встречаться постоянно — date someone.
+couple|Пара людей. Пара вещей — pair: a pair of shoes. A couple of days — пара дней.
+wedding|Сам праздник. Брак — marriage. Пожениться — get married.
+apology|Глагол — apologize. Принять извинения — accept an apology. Множественное — apologies.
+trust issues|Issue — «проблема», мягче, чем problem. Доверять — trust, без предлога.
+invitation|Глагол — invite. Куда — to: an invitation to the party. An, потому что начинается с гласной.
+keep a secret|Выдать секрет — tell a secret, проболтаться — let it slip. Keep — «держать».`,
+"Работа и карьера": `employee|-ee — тот, кого наняли. -er — тот, кто нанял: employer. Every employee gets — единственное.
+employer|-er — тот, кто нанимает. Сотрудник — employee. Безработный — unemployed.
+department|Отдел в компании. Department store — универмаг. «В отделе» — in the department.
+write a resume|Resume читается «рЕзюмэй». В Британии — CV. Глагол resume — «возобновить».
+job offer|Принять — accept an offer, отказаться — turn down или decline an offer.
+candidate|На какую должность — for: a candidate for this job. Ударение на первый слог.
+internship|Стажёр — intern. Проходить — do an internship.
+training|Не считается, без a: training for new employees. Тренировка в зале — workout.
+part-time|Полный день — full-time. Как наречие тоже: I work part-time.
+night shift|Shift — смена. Работать в ночь — work the night shift или work nights.
+work from home|Дома — at home, но работать из дома — from home. Удалённая работа — remote work.
+overtime|Work overtime — без a и без предлога. Плата за это — overtime pay.
+responsibility|От responsible. Обязанности — responsibilities. Взять на себя — take responsibility.
+teamwork|Team + work. Не считается, без a. Товарищ по команде — teammate.
+promotion|Глагол — get promoted. Ещё promotion — реклама, акция в магазине.
+get a raise|Raise — в США, в Британии — pay rise. Попросить — ask for a raise.
+income|То, что «приходит»: in + come. Налог на доход — income tax. Расходы — expenses.
+budget|Уложиться — stay within budget. On a budget — экономно.
+business trip|В командировке — on a business trip или away on business.
+take time off|Взять один выходной — take a day off. Off тут «не на работе».
+sick leave|Leave тут существительное — «отпуск». Быть на больничном — be on sick leave.
+run a business|Run — «управлять», а не бежать. Открыть своё дело — start a business.`,
+"Технологии и интернет": `device|Любое устройство. Глагол devise пишется с s. Читается «дивАйс».
+battery life|Сколько держит заряд. Телефон садится — My battery is low.
+headphones|Большие накладные. Вставные — earbuds или earphones. Всегда множественное.
+remote control|В разговоре просто remote: Where's the remote? Remote — «удалённый».
+signal|Нет связи — no signal, в США ещё no service. Связь пропадает — You're breaking up.
+download|Скачать к себе. Наоборот — upload. Откуда — from: download from the website.
+upload|Загрузить в сеть. Выложить пост — post. Прошедшее — uploaded.
+install|Установить программу. Удалить её — uninstall или delete. Две l: install.
+update|И глагол, и существительное. Улучшить до более дорогой версии — upgrade.
+delete|Удалить файл, сообщение, фото. Вычеркнуть из списка — remove. Вернуть — undo, restore.
+settings|В настройках — in the settings. Почти всегда множественное.
+log in|Глагол раздельно: log in. Куда — log in to my account. Выйти — log out.
+search|Search for — искать что-то. Search my bag — обыскать сумку. Проще — look for.
+link|На что — to: a link to the video. Нажать — click the link.
+attachment|Глагол — attach: I've attached the file. Вложенный — attached.
+notification|Глагол — notify. Отключить — turn off notifications.
+social media|Глагол бывает и is, и are. «В соцсетях» — on social media.
+video call|Созвониться по видео — have a video call. Обычный звонок — phone call.
+subscription|На что — to: a subscription to the app. Подписаться — subscribe, отменить — cancel.
+privacy|От private — «личный». Наедине, без посторонних — in private.`,
+"Спорт и тело": `warm up|Разминка — a warm-up, через дефис. Остыть после тренировки — cool down.
+stretch|Растяжка — stretching. Потянуться — тоже stretch. Потянуть одежду — тоже stretch.
+go for a run|Так же: go for a walk — прогуляться, go for a swim — поплавать.
+stay in shape|Shape — «форма». Не в форме — out of shape. Прийти в форму — get in shape.
+lose weight|Без артикля: lose weight. Набрать — gain weight или put on weight.
+muscle|Буква c не читается: «масл». Мышцы — muscles. Накачать — build muscle.
+strength|От strong, как length от long. Сильные стороны — strengths.
+balance|Потерять равновесие — lose my balance. Баланс карты — тоже balance.
+knee|Первая k не читается: «ни». Встать на колени — kneel. Локоть — elbow.
+shoulder|Пожать плечами — shrug. Читается «шОулдэр». Спина — back.
+bruise|Читается «бруз». Синяк под глазом — black eye. Порез — cut, царапина — scratch.
+sore|Болит от нагрузки или простуды: sore muscles, sore throat. О боли вообще — hurt: My leg hurts.
+heart rate|Rate — «частота, темп». Пульс ещё называют pulse.
+coach|Тренер команды. В зале личный тренер — personal trainer. В Британии coach — ещё и автобус.
+athlete|Любой спортсмен, не только лёгкая атлетика. Спортивный — athletic.
+opponent|Соперник в игре или споре. Команда-соперник — the other team. Две p.
+race|Участвовать — run a race, выиграть — win a race. Race — ещё и «раса».`,
+"Новости и общество": `article|О чём — about или on. В грамматике article — артикль: a, the.
+weather forecast|Forecast — «прогноз», от fore- «вперёд». Короче — the forecast. Звучит «фОркаст».
+flood|Читается «флад», oo тут как «а», как в blood. Затопило — was flooded.
+earthquake|Earth — земля, quake — трястись. Случилось — hit: An earthquake hit the city.
+power outage|Power — «электричество». Света нет — The power is out. В Британии — power cut.
+accident|Авария на машине — car accident. Случайно — by accident. Нарочно — on purpose.
+traffic jam|Стоять в пробке — be stuck in traffic. Jam — ещё и «варенье».
+public transportation|В Британии — public transport. «На общественном транспорте» — by public transportation.
+population|О стране или городе. О людях, которых много, говорят large population, а не «many».
+cost of living|The cost of + чего: the cost of housing. Высокая — high, а не expensive.
+crime|Совершить — commit a crime. Преступник — criminal. Вообще преступность — без a.
+environment|Обычно с the: protect the environment. Первая n слышна: «энвАйрэнмэнт».
+pollution|Глагол — pollute. Не считается, без a. Загрязнённый — polluted.
+recycle|Re- — «снова», cycle — «круг». Переработка — recycling. Повторно использовать — reuse.
+community|Сообщество людей с общим местом или интересом. Множественное — communities.
+volunteer|Глагол тоже volunteer — «вызваться помочь». Ударение на последний слог: «волэнтИэр».
+charity|Отдать на благотворительность — give to charity, без the. Организация — a charity.
+survey|Пройти опрос — take a survey. Существительное с ударением на первый слог: «сЁрвэй».
+discovery|Сделать открытие — make a discovery. Глагол — discover. Изобретение — invention.`,
+"Мысли и идеи": `purpose|Зачем что-то нужно. Нарочно — on purpose. Цель, к которой идёшь, — goal.
+goal|Поставить цель — set a goal, достичь — reach или achieve. Гол в футболе — тоже goal.
+effort|Прилагать усилия — make an effort. Без труда — effortlessly. Две f.
+advantage|Чего — of, перед кем — over. Минус — disadvantage. Воспользоваться — take advantage of.
+habit|Завести привычку — get into a habit, бросить — break a habit. Вредная — bad habit.
+truth|Сказать правду — tell the truth, с the. Прилагательное — true. Ложь — lie.
+imagination|Глагол — imagine. Включи воображение — Use your imagination.
+challenge|Трудная, но интересная задача. Бросить вызов — challenge someone. Трудный — challenging.
+progress|Не считается: make progress, без a. Ударение в существительном на первый слог.
+memory|И память, и воспоминание: happy memories. Память телефона — тоже memory.
+evidence|Не считается: some evidence, а не «an evidence». Одно — a piece of evidence. Чего — of.
+consequence|Обычно во множественном: consequences. Чего — of. В результате — as a result.
+impression|Произвести — make a good impression. Впечатлить — impress. Две s.
+influence|На кого — on: influence on me. Глагол тоже influence, но без on: influence me.
+courage|Смелый — brave. Набраться смелости — find the courage. Ободрить — encourage.
+excuse|Существительное — «экскьЮс», глагол — «экскьЮз»: Excuse me. Искать отговорки — make excuses.
+coincidence|By coincidence — по совпадению. Читается «коУинсидэнс». Глагол — coincide.
+failure|Глагол — fail. Наоборот — success. Потерпеть неудачу — fail.
+misunderstanding|Mis- — «неправильно»: misunderstand — понять не так. Прошедшее — misunderstood.
+attempt|На второй раз — on the second attempt. Проще — try. Попытка сделать — attempt to.
+common sense|Common — «общий, обычный», sense — «чувство, смысл». Без a и the.
+curiosity|Прилагательное — curious: I'm curious — мне любопытно. Out of — «из» чувства.
+expectation|Оправдать — meet expectations, превзойти — exceed. Глагол — expect.
+approach|К чему — to: an approach to the problem. Глагол approach — «приближаться», без to.`,
+"Фразы-3": `no big deal|Полностью — It's no big deal. Big deal! с иронией — «подумаешь!».
+it's worth it|С действием — -ing: It's worth trying. Не стоит — It's not worth it.
+to be honest|Вводит честное мнение, часто неприятное. В переписке tbh. То же — honestly.
+as far as I know|Знаю, но не ручаюсь. В переписке afaik. As far as — «насколько».
+no way!|И удивление «не может быть!», и твёрдое «ни за что!» — решает интонация.
+I have no idea|Сильнее, чем I don't know. Дальше прямой порядок: where my keys are.
+not really|Мягкое «нет», вежливее прямого No.
+I'm just looking|Ответ продавцу, если помощь не нужна. Вежливо добавить thanks.
+do me a favor|Favor — «услуга», в Британии favour. Именно do, а не make.
+that's very kind of you|Kind тут — «добрый». Of you, а не «from you».
+sorry to bother you|Вежливое начало просьбы к незнакомому. Bother — «беспокоить».
+change your mind|Mind — «ум»: сменить решение. My, your, his — по тому, кто передумал.
+why don't we…?|Это предложение, а не вопрос о причине. То же — Let's или How about + -ing.
+get well soon|Пожелание больному, пишут и на открытках. Well — «здоров», soon — «скоро».
+it happens|Утешаем: со всеми случается. Глагол с -s, потому что it.
+sooner or later|Сравнение от soon и late. Дословно «скорее или позже».
+just in case|Случай не назван. Если назвать: in case it rains — на случай дождя.
+make sure|Дальше that (можно опустить) и настоящее время: make sure the door is closed.
+on purpose|Случайно — by accident. Purpose — «цель», то есть «с целью».
+what do you mean?|Просим объяснить. Нужен do: не «What you mean?». Я имею в виду — I mean….
+it's a long story|Вежливо уходим от объяснений. Короче говоря — long story short.
+would you mind…?|Дальше -ing. Если согласен, отвечай No, not at all — «нет, не против».
+be about to|Действие начнётся через миг. Дальше глагол: about to leave. Позже — going to.
+you'd better|Это you had better, дальше глагол без to. Совет строгий, почти предупреждение.
+it's about time|Часто с упрёком: «ну наконец-то». Дальше прошедшее: It's about time you called.
+that's not the point|Point — «суть». Переходи к сути — Get to the point.
+there's no point|Дальше in + -ing: no point in waiting. Какой смысл? — What's the point?
+don't get me wrong|Get тут — «понять». Дальше обычно идёт but или похвала, чтобы смягчить.
+no wonder|Полностью — It's no wonder that…. Wonder — «чудо», то есть «ничего удивительного».
+easier said than done|Сказано — said, сделано — done. Ответ на слишком простой совет.
+so far so good|So far — «до сих пор». Говорят, когда дело ещё не закончено.
+I can't help it|Help тут не «помогать», а «удержаться». С действием: I can't help laughing.
+speak for yourself|Не согласен, что сказано за всех. Звучит резковато, лучше с улыбкой.
+if you say so|Соглашаемся, но сомневаемся. Тон решает: может звучать с иронией.
+I owe you one|One — «одну услугу». Долг деньгами — I owe you ten dollars.
+it's on me|О счёте в кафе: плачу я. За счёт заведения — on the house.
+piece of cake|Дословно «кусок торта». То же — It was easy. Говорят без the.
+fingers crossed|Полностью — I'll keep my fingers crossed. Скрещивают пальцы на удачу.
+get on my nerves|На нервы — on nerves, чьи — my, his, her. То же — annoy me.
+I doubt it|Буква b не читается: «даут». Мягкое «вряд ли». То же — Probably not.
+the sooner the better|The + сравнение, the + сравнение: The more, the better — чем больше, тем лучше.`,
+"Глаголы-5": `assume|Считать верным без проверки. Предположение — assumption. Let's assume — допустим.
+appreciate|Вежливое спасибо: I appreciate it. Без to: appreciate your help.
+rely|На кого — on: rely on me. Прошедшее — relied. Надёжный — reliable.
+hesitate|Don't hesitate to ask — не стесняйся спросить. Колебание — hesitation.
+exaggerate|Две g. Преувеличение — exaggeration. Читается «игзЭджэрэйт».
+regret|Дальше -ing или предмет: regret buying it. Прошедшее — regretted, две t.
+oversleep (overslept)|Проспать случайно. Поспать подольше нарочно — sleep in. Over- — «слишком».
+owe|Кому — сразу после глагола: owe me twenty dollars. Читается «оу», как буква O.
+cope|С чем — with. Справиться с делом — manage, с проблемой — deal with.
+spill|Пролить случайно. Налить — pour. Прошедшее — spilled, в Британии spilt.
+predict|Pre- — «заранее». Предсказание — prediction. О погоде — forecast.
+ensure|Сделать так, чтобы точно было. В разговоре — make sure. Застраховать — insure.
+react|На что — to: react to the news. Реакция — reaction.
+overcome (overcame, overcome)|Как come: overcome – overcame – overcome. Преодолеть страх, трудность.
+distract|От чего — from: distract me from work. Отвлечённый — distracted.
+struggle|С чем — with, сделать что — to: struggle to understand. Борьба — тоже struggle.
+resist|Дальше -ing или предмет: can't resist buying. Неотразимый — irresistible.
+postpone|Перенести на потом. Дальше -ing. Отменить совсем — cancel. Проще — put off.
+impress|Чем — with: impress her with my English. Впечатление — impression.
+risk|Дальше -ing: risk losing. Пойти на риск — take a risk. Рискованный — risky.
+underestimate|Under- — «ниже, чем надо». Переоценить — overestimate.
+recover|От чего — from: recover from the flu. Выздоровление — recovery.
+involve|Кого во что — in: involve me in this. Быть связанным — be involved in.
+ruin|Испортить совсем. Руины — ruins. Немного повредить — damage.
+convince|В чём — of, сделать что — to: convinced me to go. Убедительный — convincing.
+admire|За что — for: admire you for your courage. Восхищение — admiration.
+stare|На кого — at: stare at me. Просто смотреть — look at. Звучит как stair — ступенька.
+adapt|К чему — to: adapt to a new job. Adopt — «усыновить», не путай.
+deny|Дальше -ing: deny taking it. Прошедшее — denied. Отрицание — denial.
+grab|Схватить быстро. Grab a coffee — перехватить кофе. Прошедшее — grabbed.
+suffer|От чего — from: suffer from back pain. Страдание — suffering.
+inspire|На что — to: inspired me to start. Вдохновение — inspiration.
+tend|Дальше to + глагол: tend to worry. Склонность — tendency.
+reveal|Раскрыть тайну. Скрыть — hide. Кому — to: reveal it to anyone.
+criticize|За что — for. Критика — criticism, критик — critic. В Британии — criticise.
+beg|Прошедшее — begged, две g. О чём — for. I beg your pardon? — «простите, что?».
+judge|По чему — by. Судья — тоже judge. «Не суди книгу по обложке» — by its cover.
+contribute|Во что — to: contribute to our success. Вклад — contribution.
+suspect|Кого в чём — of: suspect him of lying. Подозреваемый — тоже suspect, ударение на первый слог.
+reject|Отклонить идею или заявку. Отказаться делать — refuse. Наоборот — accept.
+participate|В чём — in. Проще — take part in. Участник — participant.
+imply|Намекать, не говоря прямо. Прошедшее — implied. Понять намёк — infer.`
+};
+const TIP = new Map();
+for (const [b, txt] of Object.entries(TIPS_RAW)) for (const l of txt.split('\n')) { const i = l.indexOf('|'); TIP.set(b + ':' + l.slice(0, i), l.slice(i + 1)); }
+// Одна карточка на экране: ответил — варианты растворились, на их месте объяснение и «Следующий вопрос».
+// По умолчанию следующий вопрос ждёт нажатия; можно включить, чтобы листалось само.
+const QS = { sp: 'hand', v: 2 };
+try { const o = JSON.parse(localStorage.getItem('core-qt') || 'null'); if (o && o.v === 2) QS.sp = o.sp; } catch (e) {}
+// Время на чтение: начало и добавка за каждую букву объяснения, мс.
+const QSP = { fast: [1500, 14], norm: [2500, 26], slow: [4000, 42] };
+if (!Object.prototype.hasOwnProperty.call(QSP, QS.sp)) QS.sp = 'hand';
+let qt = null, qTimer = 0, qPh = 0, qBusy = false, qAt = 0, qAnsAt = 0, qW = 0;
 const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const qCard = () => $('qtFeed').querySelector('.qt');
 function cardHtml(t) {
-  const q = t.sent ? esc(t.q).replace('\u0000', '<span class="gap" aria-label="пропуск"></span>') : esc(t.q);
+  let q = esc(t.q);
+  if (t.gap) q = q.replace('\u0000', '<span class="gap" aria-label="пропуск">&nbsp;</span>');
+  else if (t.u) q = esc(t.q.slice(0, t.u[0])) + '<u>' + esc(t.q.slice(t.u[0], t.u[1])) + '</u>' + esc(t.q.slice(t.u[1]));
   return `<article class="qt" tabindex="-1" aria-label="${esc(t.k)}">
     <div class="qtk">${esc(t.k)}</div>
     <div class="qtq${t.sent ? ' qts' : ''}"${t.en ? ' lang="en"' : ''}>${q}</div>
     ${t.sub ? `<div class="qtsub">${esc(t.sub)}</div>` : ''}
     <div class="qto${t.opts.every(o => o.length <= 16) ? ' two' : ''}">${t.opts.map((o, i) => `<button type="button" data-qo="${i}"${t.oen ? ' lang="en"' : ''}>${esc(o)}</button>`).join('')}</div>
-    <div class="qtr" role="status"></div>
+    <div class="qtx" role="status"></div>
     <button type="button" class="qtgo" data-qgo><i></i><span>Не знаю</span></button>
   </article>`;
 }
@@ -3453,42 +4707,92 @@ function qStop() {
 }
 function qNext() {
   if (!qt || qt.ans == null || qBusy) return;
-  qStop(); qBusy = true;
+  qStop(); clearTimeout(qPh); qBusy = true;
   const c = qCard();
   if (!c || !c.animate || still()) { qDraw(); return; }
   c.animate([{ transform: 'none', opacity: 1 }, { transform: 'translateX(110%) rotate(5deg)', opacity: .4 }], { duration: 260, easing: 'ease-in', fill: 'forwards' });
   setTimeout(qDraw, 250);
 }
-function qRun(good, len) {
+function qRun(len) {
   if (QS.sp === 'hand') return;
-  const [a, b, per] = QSP[QS.sp], ms = good ? a : Math.min(b * 2.2, b + len * per);
-  const go = $('qtFeed').querySelector('.qtgo');
+  const [a, per] = QSP[QS.sp], ms = Math.min(20000, a + len * per), go = $('qtFeed').querySelector('.qtgo');
   go.style.setProperty('--t', ms + 'ms'); go.classList.add('run');
   qTimer = setTimeout(qNext, ms);
+}
+// Почему выбранный вариант не подошёл — по самому варианту, а не общими словами.
+function qMine(t, v) {
+  const b = t.ru ? `Ты выбрал «${esc(v)}»` : `Ты выбрал <b lang="en">${esc(v)}</b>`;
+  if (t.f) {
+    const f = t.f, say3 = v === f.b + 's' || v === sForm(f.b);
+    if (v === f.b) return `${b} — это начальная форма, для настоящего.`;
+    if (say3) return `${b} — это настоящее время для he, she, it.`;
+    if (t.third && v === f.p) return `${b} — это вторая форма, для простого прошедшего.`;
+    if (!t.third && v === f.pp) return `${b} — это третья форма, она нужна после have.`;
+    return `${b} — так не говорят: глагол неправильный, -ed к нему не добавляют.`;
+  }
+  if (t.tn) { const d = Object.values(TIDEA).find(d => d[0] === v); return d ? `${b} — это про другое: «${esc(d[1])}».` : ''; }
+  const y = t.from.get(v.toLowerCase()); if (!y) return '';
+  return t.ru ? `${b} — по-английски это <b lang="en">${esc(head(y.w))}</b>.` : `${b} — это «${esc(y.tr)}».`;
+}
+// We're flying tomorrow: форма настоящего, а речь о будущем.
+const plan = t => t.tn === 'pc' && /о будущем/.test(t.more);
+function qWhy(t) {
+  const x = t.x, tip = x.note || TIP.get(x.id) || '', en = w => `<span lang="en">${esc(w)}</span>`;
+  if (t.f) {
+    const f = t.f;
+    const a = f.b === f.p && f.p === f.pp ? 'Все три формы одинаковые. Что это прошлое, понятно по словам рядом: yesterday, last week.'
+      : t.third ? `После have нужна третья форма: ${en('have ' + f.pp)}. ${f.b === f.pp ? 'Она совпадает с первой, а' : 'А'} просто прошедшее — ${en(f.p)}.`
+      : `Глагол неправильный, вместо -ed у него своя форма: ${en(f.p)}. После have — ${f.pp === f.p ? 'она же' : 'третья'}: ${en('have ' + f.pp)}.`;
+    return `<p class="why">${a}</p>`;
+  }
+  if (t.tn) return `<p class="why">${tmd(t.more, true)}.</p><p class="why">${plan(t) ? 'Так говорят о будущем, когда всё уже решено: есть билеты, время, договорённость.' : tmd(TIDEA[t.tn][2])}</p>`;
+  return tip ? `<p class="why">${esc(tip)}</p>` : '';
+}
+function qExplain(t, i) {
+  const x = t.x, good = i >= 0 && t.opts[i] === t.right;
+  const ans = t.f ? `<b lang="en">${esc([t.f.b, t.f.p, t.f.pp].join(' – '))}</b>${x.tr ? ` — ${esc(x.tr)}` : ''}`
+    : t.tn ? `<b lang="en">${esc(t.right)}</b> — ${plan(t) ? 'здесь это план на будущее' : esc(TIDEA[t.tn][1])}`
+    : `<b lang="en">${esc(x.w)}</b> — ${esc(x.tr)}`;
+  const mine = i >= 0 && !good ? qMine(t, t.opts[i]) : '';
+  const say = x.en ? `<button type="button" class="sayl" data-qsay="${esc(x.en)}" aria-label="Послушать предложение">Послушать</button>` : '';
+  return `<div class="v ${good ? 'ok' : i < 0 ? '' : 'bad'}">${good ? '✓ Верно!' : i < 0 ? 'Вот ответ' : '✗ Неверно'}</div>
+    <div class="qta">${ans}</div>
+    ${mine ? `<p class="mine">${mine}</p>` : ''}${qWhy(t)}
+    ${x.en && !t.sent ? `<div class="ex"><span lang="en">${esc(x.en)}</span>${x.ru ? `<i>${esc(x.ru)}</i>` : ''}${say}</div>` : say ? `<div>${say}</div>` : ''}
+    ${t.tn ? `<button type="button" class="tnl" data-tg="${t.tn}">Подробнее: ${esc(t.right)}&nbsp;›</button>` : ''}`;
+}
+// Варианты растворяются по одному, верный — последним; потом на их месте всплывает объяснение.
+function qSwap(i) {
+  const c = qCard(), t = qt, box = c && c.querySelector('.qto'); if (!box) return;
+  const put = () => {
+    c.style.minHeight = c.offsetHeight + 'px';
+    const r = c.querySelector('.qtx');
+    box.remove(); r.innerHTML = qExplain(t, i);
+    if (r.animate && !still()) [...r.children].forEach((e, k) => e.animate([{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 320, delay: k * 70, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'backwards' }));
+    qHold(); qShow(); qRun(r.textContent.replace(/\s+/g, ' ').length);
+  };
+  const bs = [...box.children];
+  if (!c.animate || still()) { put(); return; }
+  bs.sort((a, b) => a.classList.contains('ok') - b.classList.contains('ok')).forEach((b, k) =>
+    b.animate([{ opacity: getComputedStyle(b).opacity, transform: 'none', filter: 'blur(0px)' }, { opacity: 0, transform: 'translateY(-16px) scale(.92)', filter: 'blur(6px)' }],
+      { duration: 260, delay: k * 60, easing: 'ease-in', fill: 'forwards' }));
+  qPh = setTimeout(put, 260 + 60 * (bs.length - 1));
 }
 function qAnswer(i, kb) {
   const t = qt, c = qCard(); if (!t || t.ans != null || qBusy) return;
   t.ans = i; qAnsAt = Date.now();
-  const good = t.opts[i] === t.right;
+  const good = i >= 0 && t.opts[i] === t.right;
   QT.done++; if (good) QT.ok++;
   c.querySelectorAll('[data-qo]').forEach(o => {
     o.disabled = true;
     if (t.opts[+o.dataset.qo] === t.right) o.classList.add('ok');
     else if (+o.dataset.qo === i) o.classList.add('bad');
   });
-  const x = t.x;
-  const more = t.more ? (t.md ? tmd(t.more, true) : t.mru ? esc(t.more) : `<span lang="en">${esc(t.more)}</span>`) : '';
   const gap = c.querySelector('.gap'); if (gap) { gap.textContent = t.right; gap.removeAttribute('aria-label'); }
-  const ex = x.en && !t.sent ? `<span class="ex"><span lang="en">${esc(x.en)}</span> <i>— ${esc(x.ru)}</i><button type="button" class="sayl" data-qsay="${esc(x.en)}" aria-label="Послушать пример">Послушать</button></span>` : '';
-  const exS = t.sent ? `<button type="button" class="sayl" data-qsay="${esc(x.en)}" aria-label="Послушать предложение">Послушать</button>` : '';
-  const r = c.querySelector('.qtr');
-  r.innerHTML = (good ? '<span class="v ok">✓ Верно</span>' : `<span class="v bad">${i < 0 ? 'Правильно:' : '✗ Неверно. Правильно:'}</span><b${t.oen ? ' lang="en"' : ''}>${esc(t.right)}</b>`)
-    + (more ? ` <span>${more}</span>` : '') + exS + ex;
-  const go = c.querySelector('.qtgo'); go.classList.add('on'); go.lastElementChild.textContent = 'Дальше →';
+  const go = c.querySelector('.qtgo'); go.classList.add('on'); go.lastElementChild.textContent = 'Следующий вопрос →';
   $('qtScore').textContent = `Верно ${QT.ok} из ${QT.done}`;
-  qHold(); qShow();
   if (kb) go.focus({ preventScroll: true });
-  qRun(good, r.textContent.length);
+  qPh = setTimeout(() => qSwap(i), good ? 450 : 750);   // успеть увидеть цвет
 }
 $('qtFeed').addEventListener('click', e => {
   if (qBusy || !qt) return;
@@ -3499,8 +4803,9 @@ $('qtFeed').addEventListener('click', e => {
   const b = e.target.closest('[data-qo]');
   if (b) { if (!b.disabled) qAnswer(+b.dataset.qo, e.detail === 0); return; }
   if (qt.ans == null) { if (e.target.closest('[data-qgo]')) qAnswer(-1, e.detail === 0); return; }
-  if (Date.now() - qAnsAt < 350 || String(getSelection())) return;
-  if (e.target.closest('.qt')) qNext();
+  const tg = e.target.closest('[data-tg]');
+  if (tg) { qStop(); if (window.CORE_TN) window.CORE_TN(tg.dataset.tg, tg); return; }
+  if (Date.now() - qAnsAt >= 350 && e.target.closest('[data-qgo]')) qNext();
 });
 $('qtSp').value = QS.sp;
 $('qtSp').onchange = e => {
