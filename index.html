@@ -4687,7 +4687,9 @@ function qShow() {
   const r = c.getBoundingClientRect();
   if (r.bottom <= innerHeight && r.top >= 0) return;
   if (r.bottom < 0 || r.top > innerHeight) return;
-  c.scrollIntoView({ block: r.height > innerHeight ? 'start' : 'nearest', behavior: still() ? 'auto' : 'smooth' });
+  // Не scrollIntoView: в Safari он не учитывает нижнюю панель, и кнопка остаётся под ней.
+  const top = r.top < 0 || r.height > innerHeight ? r.top : Math.min(r.top, r.bottom - innerHeight + 8);
+  scrollBy({ top, behavior: still() ? 'auto' : 'smooth' });
 }
 function qDraw() {
   const f = $('qtFeed'), had = f.contains(document.activeElement);
