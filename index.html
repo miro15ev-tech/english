@@ -486,45 +486,66 @@ section[id]{scroll-margin-top:var(--top)}
 .qzin{margin:4px 0 0;font-size:16px;line-height:1.45}
 #zAns{display:block;width:100%;margin-top:12px;min-height:84px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:inherit;padding:12px 14px;font:inherit;font-size:20px;resize:vertical}
 #zAns:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-/* Быстрая проверка: по одной карточке внизу главной */
-#quick{overflow:hidden}
-.qtbar{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:680px;margin-top:12px}
-.qtscore{margin:0;font-size:16px;font-weight:600}
-.qtfeed{max-width:680px;margin-top:10px}
-.qt{background:var(--card);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;border:1px solid var(--line);min-height:430px;scroll-margin:calc(var(--top) + 12px) 0 16px}
+/* Быстрая проверка: один вопрос ровно на экран. Размер не меняется, объяснение подгоняется под него */
+#quick{overflow:hidden;padding:0;scroll-margin-top:0}
+#quick .wrap{display:flex;flex-direction:column;gap:10px;height:calc(100vh - 91px);min-height:440px;padding-top:calc(var(--top) + 10px);padding-bottom:max(12px,env(safe-area-inset-bottom))}
+@supports (height:100svh){#quick .wrap{height:calc(100svh - 1px)}}
+@media (min-width:700px){#quick .wrap{max-height:760px}}
+.qtbar{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;max-width:680px}
+.qtbar div{min-width:0}
+.qtbar h2{margin:0;font-size:clamp(15px,4.5vw,22px);line-height:1.25}
+.qtbar select{flex:none;font-size:14px;padding:0 6px}
+.qtscore{margin:2px 0 0;font-size:15px;line-height:1.3;color:var(--mut);white-space:nowrap}
+.qtfeed{flex:1;min-height:0;width:100%;max-width:680px}
+.qt{height:100%;background:var(--card);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;border:1px solid var(--line);overflow:hidden}
 .qt:focus{outline:none}
-.qt .qtk{font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mut)}
+.qt>*{flex:none}
+.qt .qtk{font-size:13px;line-height:1.3;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mut)}
 .qt .qtq{font:600 clamp(22px,5vw,28px)/1.25 Rubik,sans-serif;overflow-wrap:anywhere}
+.qt .qtq.big{font-size:clamp(26px,7.5vw,34px)}
 .qt .qtq.qts{font-size:clamp(19px,4.4vw,23px);font-weight:500}
 .qt .qtq .gap{display:inline-block;min-width:4ch;border-bottom:3px solid var(--red);margin:0 3px}
-.qt .qtsub{font-size:15px;color:var(--mut)}
-.qto{display:grid;grid-template-columns:1fr;gap:8px}
-.qto.two{grid-template-columns:1fr 1fr}
-.qto button{min-height:52px;padding:8px 12px;text-align:left;line-height:1.25;font-size:16px;border-radius:12px;background:var(--bg)}
+.qtq u{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:3px;text-underline-offset:5px}
+.qt .qtsub{font-size:15px;line-height:1.4;color:var(--mut)}
+/* Варианты стоят внизу, под большим пальцем; объяснение занимает то же место */
+.qt .qto{flex:1;min-height:0;display:grid;grid-template-columns:1fr;grid-auto-rows:minmax(min-content,68px);align-content:end;gap:8px}
+.qto button{min-height:calc(48px*var(--k,1));padding:6px 14px;text-align:left;line-height:1.25;font-size:calc(17px*var(--k,1));border-radius:12px;background:var(--bg);overflow-wrap:anywhere}
 .qto button.ok{background:var(--ok);border-color:var(--ok);color:var(--bg)}
 .qto button.bad{background:var(--red);border-color:var(--red);color:#fff}
 .qto button:disabled{cursor:default}
 .qto button:disabled:not(.ok):not(.bad){opacity:.55}
-.qtq u{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:3px;text-underline-offset:5px}
-.qtx{display:flex;flex-direction:column;align-items:flex-start;gap:8px;font-size:16px;line-height:1.45}
-.qtx:empty{display:none}
+.qt .qtx{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;gap:.5em;font-size:calc(17px*var(--k,1));line-height:1.42}
+.qtx.more{overflow-y:auto;-webkit-overflow-scrolling:touch}
+.qt .qtx:empty{display:none}
+.qtx>*{flex:none;max-width:100%;overflow-wrap:anywhere}
 .qtx p{margin:0}
-.qtx .v{font:700 22px/1.2 Rubik,sans-serif}
+.qtx .v{font:700 1.3em/1.2 Rubik,sans-serif}
 .qtx .v.ok{color:var(--ok)}.qtx .v.bad{color:var(--red)}
-.qtx .qta{font-size:18px;overflow-wrap:anywhere}
+.qtx .qta{font-size:1.1em;line-height:1.35}
 .qtx .mine{color:var(--mut)}.qtx .mine b{color:var(--ink)}
 .qtx .ex{border-left:3px solid var(--line);padding-left:12px}
 .qtx .ex i{display:block;font-style:normal;color:var(--mut)}
-.qtx .sayl{min-height:36px;padding:0 12px;margin-top:6px;font-size:15px}
-.qtx .tnl{min-height:40px;margin:0;padding:0;font-size:15px;color:var(--red)}
+.qtx .acts{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;margin-top:auto}
+.qtx .sayl{min-height:44px;padding:0 14px;margin:0;font-size:15px}
+.qtx .tnl{min-height:44px;margin:0;padding:0;font-size:15px;color:var(--red)}
 .qtx .tnl:focus-visible{outline-color:var(--red)}
-.qtgo{position:relative;overflow:hidden;flex:none;min-height:52px;width:100%;margin-top:auto;border-radius:12px;background:var(--bg);font-weight:600}
+.qtgo{position:relative;overflow:hidden;min-height:52px;width:100%;border-radius:12px;background:var(--bg);font-weight:600}
 .qtgo.on{background:var(--blue);border-color:var(--blue);color:#fff}
 .qtgo span{position:relative}
 .qtgo i{position:absolute;inset:0;background:#fff;opacity:.22;transform:scaleX(0);transform-origin:0 50%}
 .qtgo.run i{animation:qtgo var(--t,1s) linear forwards}
 @keyframes qtgo{to{transform:scaleX(1)}}
-@media (min-width:600px){.qto{grid-template-columns:1fr 1fr}}
+@media (min-width:600px){.qt .qto{grid-template-columns:1fr 1fr}}
+.qtx.tight .gen{display:none}
+/* Телефон на боку: вопрос слева, варианты и объяснение справа */
+@media (max-height:500px) and (min-width:560px){
+#quick .wrap{min-height:310px;gap:6px;padding-top:calc(var(--top) + 6px);padding-bottom:max(8px,env(safe-area-inset-bottom))}
+.qtbar,.qtfeed{max-width:none}
+.qt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);grid-template-rows:auto auto minmax(0,1fr) auto;gap:6px 20px;padding:12px 16px}
+.qt .qto,.qt .qtx{grid-column:2;grid-row:1/-1}
+.qt .qto{align-content:center}
+.qt .qtgo{grid-column:1;grid-row:4}
+}
 .undo{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding:4px 4px 4px 14px;border:1px solid var(--line);border-radius:12px;font-size:15px}
 .undo button{min-height:44px;font-weight:600}
 /* Сегодня: цель, серия, повторение */
@@ -730,9 +751,7 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 
 
 <section id="quick"><div class="wrap">
-<h2>Быстрая проверка</h2>
-<p class="lead">Короткие вопросы по одному. Чаще — про слова, которые ты уже проходил.</p>
-<div class="qtbar"><p class="qtscore" id="qtScore" role="status"></p><select id="qtSp" aria-label="Как листать карточки"><option value="hand">Листать самому</option><option value="fast">Само, быстро</option><option value="norm">Само, обычно</option><option value="slow">Само, медленно</option></select></div>
+<div class="qtbar"><div><h2>Быстрая проверка</h2><p class="qtscore" id="qtScore" role="status">Чаще — пройденные слова</p></div><select id="qtSp" aria-label="Как листать карточки"><option value="hand">Листать самому</option><option value="fast">Само, быстро</option><option value="norm">Само, обычно</option><option value="slow">Само, медленно</option></select></div>
 <div class="qtfeed" id="qtFeed"></div>
 </div></section>
 
@@ -4660,7 +4679,7 @@ try { const o = JSON.parse(localStorage.getItem('core-qt') || 'null'); if (o && 
 // Время на чтение: начало и добавка за каждую букву объяснения, мс.
 const QSP = { fast: [1500, 14], norm: [2500, 26], slow: [4000, 42] };
 if (!Object.prototype.hasOwnProperty.call(QSP, QS.sp)) QS.sp = 'hand';
-let qt = null, qTimer = 0, qPh = 0, qBusy = false, qAt = 0, qAnsAt = 0, qW = 0;
+let qt = null, qTimer = 0, qPh = 0, qBusy = false, qAt = 0, qAnsAt = 0;
 const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const qCard = () => $('qtFeed').querySelector('.qt');
 function cardHtml(t) {
@@ -4669,27 +4688,29 @@ function cardHtml(t) {
   else if (t.u) q = esc(t.q.slice(0, t.u[0])) + '<u>' + esc(t.q.slice(t.u[0], t.u[1])) + '</u>' + esc(t.q.slice(t.u[1]));
   return `<article class="qt" tabindex="-1" aria-label="${esc(t.k)}">
     <div class="qtk">${esc(t.k)}</div>
-    <div class="qtq${t.sent ? ' qts' : ''}"${t.en ? ' lang="en"' : ''}>${q}</div>
+    <div class="qtq${t.sent ? ' qts' : t.q.length < 15 ? ' big' : ''}"${t.en ? ' lang="en"' : ''}>${q}</div>
     ${t.sub ? `<div class="qtsub">${esc(t.sub)}</div>` : ''}
-    <div class="qto${t.opts.every(o => o.length <= 16) ? ' two' : ''}">${t.opts.map((o, i) => `<button type="button" data-qo="${i}"${t.oen ? ' lang="en"' : ''}>${esc(o)}</button>`).join('')}</div>
+    <div class="qto">${t.opts.map((o, i) => `<button type="button" data-qo="${i}"${t.oen ? ' lang="en"' : ''}>${esc(o)}</button>`).join('')}</div>
     <div class="qtx" role="status"></div>
     <button type="button" class="qtgo" data-qgo><i></i><span>Не знаю</span></button>
   </article>`;
 }
-// Место под карточку не уменьшается, чтобы страница не прыгала от вопроса к вопросу.
-function qHold() {
-  const f = $('qtFeed'), c = qCard(); if (!c) return;
-  if (qW !== f.offsetWidth) { qW = f.offsetWidth; f.style.minHeight = ''; }
-  f.style.minHeight = Math.max(parseFloat(f.style.minHeight) || 0, c.offsetHeight) + 'px';
+// Карточка всегда одного размера: если варианты или объяснение не влезают, текст становится чуть мельче.
+function qFit() {
+  const c = qCard(), b = c && (c.querySelector('.qto') || c.querySelector('.qtx')); if (!b) return;
+  b.classList.remove('more', 'tight');
+  const fits = ks => ks.some(k => { b.style.setProperty('--k', k); return b.scrollHeight <= b.clientHeight + 1; });
+  if (fits([1, .97, .94, .91, .88, .85])) return;
+  b.classList.add('tight');   // общая мысль про время есть и в «Подробнее» — тут её можно убрать
+  if (fits([1, .97, .94, .91, .88, .85, .82, .79, .76])) return;
+  b.classList.add('more');   // совсем маленький экран — объяснение можно прокрутить пальцем
 }
+// Вся проверка — ровно один экран; если страница стоит неровно, докручиваем.
 function qShow() {
-  const c = qCard(); if (!c) return;
-  const r = c.getBoundingClientRect();
-  if (r.bottom <= innerHeight && r.top >= 0) return;
-  if (r.bottom < 0 || r.top > innerHeight) return;
+  const r = $('quick').getBoundingClientRect();
+  if ((r.top >= -1 && r.bottom <= innerHeight + 1) || r.bottom < 0 || r.top > innerHeight) return;
   // Не scrollIntoView: в Safari он не учитывает нижнюю панель, и кнопка остаётся под ней.
-  const top = r.top < 0 || r.height > innerHeight ? r.top : Math.min(r.top, r.bottom - innerHeight + 8);
-  scrollBy({ top, behavior: still() ? 'auto' : 'smooth' });
+  scrollBy({ top: r.height > innerHeight + 1 ? r.bottom - innerHeight : r.top, behavior: still() ? 'auto' : 'smooth' });
 }
 function qDraw() {
   const f = $('qtFeed'), had = f.contains(document.activeElement);
@@ -4698,7 +4719,7 @@ function qDraw() {
   if (!t) { f.innerHTML = '<p class="small">Пока не из чего собрать вопрос.</p>'; return; }
   f.innerHTML = cardHtml(t);
   const c = qCard();
-  qHold();
+  qFit();
   if (had) c.focus({ preventScroll: true });
   if (QT.done && c.animate && !still()) c.animate([{ opacity: 0, transform: 'translateX(-28px) scale(.97)' }, { opacity: 1, transform: 'none' }], { duration: 240, easing: 'ease-out' });
   if (QT.done) qShow();
@@ -4734,7 +4755,7 @@ function qMine(t, v) {
   }
   if (t.tn) { const d = Object.values(TIDEA).find(d => d[0] === v); return d ? `${b} — это про другое: «${esc(d[1])}».` : ''; }
   const y = t.from.get(v.toLowerCase()); if (!y) return '';
-  return t.ru ? `${b} — по-английски это <b lang="en">${esc(head(y.w))}</b>.` : `${b} — это «${esc(y.tr)}».`;
+  return t.ru ? `${b} — <span style="white-space:nowrap">по-английски</span> это <b lang="en">${esc(head(y.w))}</b>.` : `${b} — это «${esc(y.tr)}».`;
 }
 // We're flying tomorrow: форма настоящего, а речь о будущем.
 const plan = t => t.tn === 'pc' && /о будущем/.test(t.more);
@@ -4747,7 +4768,7 @@ function qWhy(t) {
       : `Глагол неправильный, вместо -ed у него своя форма: ${en(f.p)}. После have — ${f.pp === f.p ? 'она же' : 'третья'}: ${en('have ' + f.pp)}.`;
     return `<p class="why">${a}</p>`;
   }
-  if (t.tn) return `<p class="why">${tmd(t.more, true)}.</p><p class="why">${plan(t) ? 'Так говорят о будущем, когда всё уже решено: есть билеты, время, договорённость.' : tmd(TIDEA[t.tn][2])}</p>`;
+  if (t.tn) return `<p class="why">${tmd(t.more, true)}.</p><p class="why gen">${plan(t) ? 'Так говорят о будущем, когда всё уже решено: есть билеты, время, договорённость.' : tmd(TIDEA[t.tn][2])}</p>`;
   return tip ? `<p class="why">${esc(tip)}</p>` : '';
 }
 function qExplain(t, i) {
@@ -4760,18 +4781,17 @@ function qExplain(t, i) {
   return `<div class="v ${good ? 'ok' : i < 0 ? '' : 'bad'}">${good ? '✓ Верно!' : i < 0 ? 'Вот ответ' : '✗ Неверно'}</div>
     <div class="qta">${ans}</div>
     ${mine ? `<p class="mine">${mine}</p>` : ''}${qWhy(t)}
-    ${x.en && !t.sent ? `<div class="ex"><span lang="en">${esc(x.en)}</span>${x.ru ? `<i>${esc(x.ru)}</i>` : ''}${say}</div>` : say ? `<div>${say}</div>` : ''}
-    ${t.tn ? `<button type="button" class="tnl" data-tg="${t.tn}">Подробнее: ${esc(t.right)}&nbsp;›</button>` : ''}`;
+    ${x.en && !t.sent ? `<div class="ex"><span lang="en">${esc(x.en)}</span>${x.ru ? `<i>${esc(x.ru)}</i>` : ''}</div>` : ''}
+    ${say || t.tn ? `<div class="acts">${say}${t.tn ? `<button type="button" class="tnl" data-tg="${t.tn}">Подробнее о времени&nbsp;›</button>` : ''}</div>` : ''}`;
 }
 // Варианты растворяются по одному, верный — последним; потом на их месте всплывает объяснение.
 function qSwap(i) {
   const c = qCard(), t = qt, box = c && c.querySelector('.qto'); if (!box) return;
   const put = () => {
-    c.style.minHeight = c.offsetHeight + 'px';
     const r = c.querySelector('.qtx');
-    box.remove(); r.innerHTML = qExplain(t, i);
+    box.remove(); r.innerHTML = qExplain(t, i); qFit();
     if (r.animate && !still()) [...r.children].forEach((e, k) => e.animate([{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 320, delay: k * 70, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'backwards' }));
-    qHold(); qShow(); qRun(r.textContent.replace(/\s+/g, ' ').length);
+    qRun(r.textContent.replace(/\s+/g, ' ').length);
   };
   const bs = [...box.children];
   if (!c.animate || still()) { put(); return; }
@@ -4794,6 +4814,7 @@ function qAnswer(i, kb) {
   const go = c.querySelector('.qtgo'); go.classList.add('on'); go.lastElementChild.textContent = 'Следующий вопрос →';
   $('qtScore').textContent = `Верно ${QT.ok} из ${QT.done}`;
   if (kb) go.focus({ preventScroll: true });
+  qShow();
   qPh = setTimeout(() => qSwap(i), good ? 450 : 750);   // успеть увидеть цвет
 }
 $('qtFeed').addEventListener('click', e => {
@@ -4815,8 +4836,9 @@ $('qtSp').onchange = e => {
   try { localStorage.setItem('core-qt', JSON.stringify(QS)); } catch (er) {}
   if (QS.sp === 'hand') qStop();
 };
-addEventListener('resize', () => { if (qW !== $('qtFeed').offsetWidth) qHold(); });
+addEventListener('resize', qFit);
 qDraw();
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(qFit);
 }
 /* FEED-END */
 
