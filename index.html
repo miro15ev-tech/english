@@ -578,8 +578,8 @@ section[id]{scroll-margin-top:var(--top)}
 @media (min-width:760px){.today{grid-template-columns:1fr 1fr;align-items:center}.today .tdh,.today .tdset,.today .clinks{grid-column:1/-1}.tdb{grid-column:2}}
 .tdb{display:grid;gap:14px}
 @media (max-width:420px){.tdg{gap:10px}.today{padding-left:14px;padding-right:14px}}
-#words .starts{grid-template-columns:repeat(5,minmax(0,1fr))}
-@media (max-width:900px){#words .starts{grid-template-columns:1fr 1fr}#words .starts #mCard{grid-column:1/-1}}
+#words .starts{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:900px){#words .starts{grid-template-columns:1fr 1fr}#words .starts #mCard,#words .starts #mList{grid-column:1/-1}}
 #fs.m-rev #view{display:flex;flex-direction:column;overflow:hidden}
 .lbtns button small{display:block;font-size:13px;font-weight:400;line-height:1.2;opacity:.85}
 #toast{position:fixed;z-index:160;left:50%;top:calc(var(--top) + 72px);transform:translateX(-50%);width:max-content;max-width:min(440px,calc(100% - 32px));background:var(--ink);color:var(--bg);border-radius:14px;padding:12px 18px;font-weight:600;line-height:1.35;text-align:center;box-shadow:0 12px 30px rgba(0,0,0,.35);pointer-events:none}
@@ -609,6 +609,22 @@ section[id]{scroll-margin-top:var(--top)}
 .hfx{font-size:15px;color:var(--mut)}
 .hfx.ok{color:var(--ok);font-weight:600}
 .hfx.no{color:var(--red);font-weight:600}
+/* Вслух */
+.otm{display:flex;align-items:center;gap:12px;font-size:15px;color:#dfe6ff;margin-top:6px}
+.otm .track{flex:1;height:8px;background:#ffffff2e}
+.otm .track i{background:#fff;transition:width 1s linear}
+.otm span{flex:none;min-width:9ch;text-align:right;font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){.otm .track i{transition:none}}
+.oru{font-size:17px;line-height:1.4;color:#dfe6ff}
+.oalt{font-size:16px;line-height:1.4;color:#dfe6ff}
+.oalt span{display:block}
+.ohint{margin:14px 0 10px}
+.ohow{margin:0;padding-left:1.3em;display:grid;gap:6px;font-size:17px;line-height:1.4}
+#fs.m-say .lwide{font-size:18px;min-height:54px}
+#fs.m-say .lwide.lsm{font-size:16px;min-height:48px}
+#fs.m-say .res{margin-top:14px}
+#fs.m-say #fsTools select{min-width:0}
+@media (max-width:350px){#fs.m-say #fsTools select{padding:0 4px}#fs.m-say .lbtns .lno,#fs.m-say .lbtns .lyes{font-size:16px;padding:0 6px}}
 /* На слух */
 .eplay{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .eplay .sayb{width:72px;height:72px}
@@ -645,7 +661,7 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 <body>
 <header><div class="wrap">
 <h1>Ядро английского: <span id="cnt">1403 слов</span> в предложениях</h1>
-<p>Слова и фразы живой речи внутри простых предложений, по уровням A1–B2. Карточки, повторение по дням, практикум с проверкой, тренировка на слух, книги с переводом и все времена.</p>
+<p>Слова и фразы живой речи внутри простых предложений, по уровням A1–B2. Карточки, повторение по дням, практикум с проверкой, тренировка на слух и вслух, книги с переводом и все времена.</p>
 <nav><a href="#words">Слова</a><a href="#books">Книги</a><a href="#tenses">Времена</a><a href="#quick">Проверка</a></nav>
 </div></header>
 
@@ -660,6 +676,7 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 <button class="start" id="mLearn"><span class="sn">Заучивание</span><span class="ss" id="sLearn"></span></button>
 <button class="start" id="mPrac"><span class="sn">Практикум</span><span class="ss" id="sPrac"></span></button>
 <button class="start" id="mEar"><span class="sn">На слух</span><span class="ss" id="sEar"></span></button>
+<button class="start" id="mSay"><span class="sn">Вслух</span><span class="ss" id="sSay"></span></button>
 <button class="start" id="mList"><span class="sn">Список</span><span class="ss" id="sList"></span></button>
 </div>
 <div class="bar">
@@ -722,7 +739,7 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 </div>
 <div id="lSheet" hidden role="dialog" aria-label="Настройки заучивания"></div>
 <div id="fsTools">
-<span id="popts" hidden><select id="psize" aria-label="Сколько предложений в раунде"><option value="5">По 5 предложений</option><option value="10">По 10 предложений</option><option value="20">По 20 предложений</option></select><button id="pvoice">Озвучивать ответ</button></span>
+<span id="popts" hidden><select id="psize" aria-label="Сколько предложений в раунде"><option value="5">По 5 фраз</option><option value="10">По 10 фраз</option><option value="20">По 20 фраз</option></select><select id="oTime" aria-label="Время на ответ" hidden><option value="slow">Время: спокойно</option><option value="fast">Время: быстро</option><option value="off">Без времени</option></select><button id="pvoice">Озвучивать ответ</button></span>
 <input id="q" type="search" placeholder="Поиск: слово или перевод" aria-label="Поиск" hidden>
 </div>
 <div id="view"></div>
@@ -2912,6 +2929,7 @@ function renderStarts(total) {
   $('mHard').hidden = S.lv !== HARD || !total; $('sHard').textContent = hSub();
   const eLive = ER && ER.key === eKey() && ER.q.length && ER.q.length < ER.items.length;
   $('sEar').textContent = eLive ? `Продолжить: ${ER.items.length - ER.q.length} из ${ER.items.length}` : 'Слушаешь и пишешь';
+  $('sSay').textContent = oSub();
   const lLive = LR && LR.key === lKey() && LR.q.length && LR.q.length < LR.items.length;
   $('sLearn').textContent = lLive ? `Продолжить: ${LR.items.length - LR.q.length} из ${LR.items.length}` : `${LS.dir === 'ru' ? 'Русский → английский' : 'Английский → русский'}, по ${LS.size}`;
 }
@@ -2923,6 +2941,7 @@ function openFs(mode, from = '') {
   lFocus = mode === 'learn'; rvFocus = mode === 'rev'; eFocus = mode === 'ear';
   if (mode === 'rev') revOpen();
   if (mode === 'hard') { hOpen(); hFocus = true; }
+  if (mode === 'say') { if (OS.hi) oOpen(); oFocus = true; }
   saveUi(); pFocus = mode === 'prac'; render();
   $('view').scrollTop = 0;
   if (mode === 'card' || mode === 'list') $('fsBack').focus({ preventScroll: true });
@@ -2932,7 +2951,7 @@ function closeFs() {
   if (!S.full) return;
   S.full = false; saveUi(); render();
   stopVoice();
-  const b = (fsFrom && $(fsFrom)) || $('m' + { card: 'Card', prac: 'Prac', list: 'List', learn: 'Learn', ear: 'Ear', rev: 'Rev' }[S.mode]) || $('tdHard') || $('tdGoal') || $('mCard'), r = b.getBoundingClientRect();
+  const b = (fsFrom && $(fsFrom)) || $('m' + { card: 'Card', prac: 'Prac', list: 'List', learn: 'Learn', ear: 'Ear', say: 'Say', rev: 'Rev' }[S.mode]) || $('tdHard') || $('tdGoal') || $('mCard'), r = b.getBoundingClientRect();
   // Возвращаемся к папкам и большим кнопкам, даже если страница открылась сразу на карточках.
   if (r.top < 0 || r.bottom > innerHeight) b.scrollIntoView({ block: 'center' });
   b.focus({ preventScroll: true });
@@ -2963,17 +2982,18 @@ function render() {
   document.documentElement.classList.toggle('fs-open', S.full);
   if (!S.full) return;
   $('fs').className = 'm-' + S.mode;
-  $('fsTitle').textContent = S.mode === 'rev' ? 'Повторение' : { card: 'Карточки', prac: 'Практикум', list: 'Список', learn: 'Заучивание', ear: 'На слух', hard: 'Трудные слова' }[S.mode] + ' · ' + scopeName();
+  $('fsTitle').textContent = S.mode === 'rev' ? 'Повторение' : { card: 'Карточки', prac: 'Практикум', list: 'Список', learn: 'Заучивание', ear: 'На слух', say: 'Вслух', hard: 'Трудные слова' }[S.mode] + ' · ' + scopeName();
   $('fsSub').textContent = `Выучено ${k} из ${scope.length}`;
   $('fsBar').style.width = (scope.length ? k / scope.length * 100 : 0) + '%';
-  $('popts').hidden = !pr && S.mode !== 'ear'; $('pvoice').hidden = !pr; $('q').hidden = S.mode !== 'list'; $('fsTools').hidden = S.mode === 'card' || S.mode === 'learn' || S.mode === 'rev' || S.mode === 'hard';
+  $('popts').hidden = !pr && S.mode !== 'ear' && S.mode !== 'say'; $('pvoice').hidden = !pr; $('oTime').hidden = S.mode !== 'say'; $('oTime').value = OS.t; $('q').hidden = S.mode !== 'list'; $('fsTools').hidden = S.mode === 'card' || S.mode === 'learn' || S.mode === 'rev' || S.mode === 'hard';
   $('lSet').hidden = S.mode !== 'learn'; if (S.mode !== 'learn') { $('lSheet').hidden = true; $('lSet').setAttribute('aria-expanded', 'false'); }
-  $('psize').value = String((S.mode === 'ear' ? ES : PS).size); $('pvoice').classList.toggle('on', !!PS.voice);
+  $('psize').value = String((S.mode === 'ear' ? ES : S.mode === 'say' ? OS : PS).size); $('pvoice').classList.toggle('on', !!PS.voice);
   if (pr) { renderPrac(); savePR(); return; }
   if (S.mode === 'learn') { renderLearn(); return; }
   if (S.mode === 'rev') { renderRev(); return; }
   if (S.mode === 'hard') { renderHard(); return; }
   if (S.mode === 'ear') { renderEar(); saveER(); return; }
+  if (S.mode === 'say') { renderOral(); saveOR(); return; }
   if (S.mode === 'card' && qzRun()) { renderQuiz(); return; }
 
   const P = S.mode === 'card' ? cardDeck() : pool();
@@ -3031,7 +3051,7 @@ if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 addEventListener('popstate', () => { if (S.full && !(history.state && history.state.fs)) closeFs(); });
 if (S.full && !(history.state && history.state.fs)) history.pushState({ fs: 1 }, '');
 $('psize').onchange = e => {
-  if (S.mode === 'ear') { ES.size = +e.target.value; saveES(); } else { PS.size = +e.target.value; savePrac(); }
+  if (S.mode === 'ear') { ES.size = +e.target.value; saveES(); } else if (S.mode === 'say') { OS.size = +e.target.value; saveOS(); oFocus = true; } else { PS.size = +e.target.value; savePrac(); }
   pFocus = eFocus = true; render();
 };
 $('pvoice').onclick = () => { PS.voice = !PS.voice; savePrac(); render(); };
@@ -3063,6 +3083,8 @@ $('view').addEventListener('click', e => {
   if (ht) { hToggle(ht.dataset.ht); return; }
   const rv = e.target.closest('[data-rv]');
   if (rv) { revAct(rv.dataset.rv); return; }
+  const ov = e.target.closest('[data-ov]');
+  if (ov) { oAct(ov.dataset.ov); return; }
   const er = e.target.closest('[data-er]');
   if (er) { eAct(er.dataset.er); return; }
   if (S.mode === 'hard') { if (e.target.closest('.lcard') && HR && !HR.flip) hAct('flip'); return; }
@@ -4986,6 +5008,7 @@ function delOwn() {
   delete LS.stats[id]; saveLS();
   hdDrop(id); srsDrop(id); delete ES.stats[id]; delete ES.seen[id]; saveES();
   if (ER && ER.items.some(y => y.id === id)) { ER = null; saveER(); }
+  delete OS.stats[id]; delete OS.seen[id]; saveOS(); if (OR && OR.items.some(y => y.id === id)) { OR = null; saveOR(); }
   if (PR && PR.items.some(y => y.id === id)) { PR = null; savePR(); }
   if (LR && LR.items.includes(id)) { LR = null; saveLR(); }
   if (shuffled) saveOrder();
@@ -5699,7 +5722,7 @@ function renderToday() {
   $('today').innerHTML = `<div class="tdh"><h2>Сегодня</h2><span class="str${n ? '' : ' no'}">${n ? dayTxt(n) : done ? '' : 'Выполни цель — начнётся серия'}</span></div>
     <div class="tdg">${tile('tdCards', 'Карточки', c.ids.length, g[1], cGo)}${tile('tdSent', 'Фразы', c.s, g[2], sGo)}${hTile()}</div>
     <div class="tdb">${note}<div class="tdw">${week}</div></div>
-    ${tdSet ? `<div class="tdset"><p class="tdn" style="margin-bottom:8px">Карточки считаются в карточках, заучивании и повторении, фразы — в практикуме, проверочных и «На слух».</p><div class="lseg" role="group" aria-label="Цель на день">${GOALS.map((y, i) => `<button type="button" data-tg2="${i}"${i === DG.goal ? ' class="on"' : ''} aria-pressed="${i === DG.goal}">${i === DG.goal ? '✓ ' : ''}${y[0]}: ${y[1]} и ${y[2]}</button>`).join('')}</div></div>` : ''}
+    ${tdSet ? `<div class="tdset"><p class="tdn" style="margin-bottom:8px">Карточки считаются в карточках, заучивании и повторении, фразы — в практикуме, проверочных, «На слух» и «Вслух».</p><div class="lseg" role="group" aria-label="Цель на день">${GOALS.map((y, i) => `<button type="button" data-tg2="${i}"${i === DG.goal ? ' class="on"' : ''} aria-pressed="${i === DG.goal}">${i === DG.goal ? '✓ ' : ''}${y[0]}: ${y[1]} и ${y[2]}</button>`).join('')}</div></div>` : ''}
     <div class="clinks"><button type="button" class="linkbtn" id="tdGoal" aria-expanded="${tdSet}">${tdSet ? 'Готово' : 'Изменить цель'}</button>${remind ? '<button type="button" class="linkbtn" id="tdBak">Сохрани копию прогресса</button>' : ''}</div>`;
 }
 $('today').addEventListener('click', e => {
@@ -5833,9 +5856,160 @@ function renderEar() {
 }
 /* EAR-END */
 
+/* ORAL-BEGIN — «Вслух»: видишь русскую фразу, говоришь по-английски, сверяешься и сам отмечаешь. Микрофон не нужен */
+const OS = { stats: {}, seen: {}, rn: 2, size: 10, t: 'slow', hi: 0 };
+try { Object.assign(OS, JSON.parse(localStorage.getItem('core-oral') || '{}')); } catch (e) {}
+for (const k of ['stats', 'seen']) if (!OS[k] || typeof OS[k] !== 'object') OS[k] = {};
+const saveOS = () => { try { localStorage.setItem('core-oral', JSON.stringify(OS)); } catch (e) {} };
+const oKey = () => [S.blk, S.lv, !!S.unk, !!S.notes, OS.size].join('|');
+let OR = null, oFocus = false, oGo = false, oT = 0, oTk = 0, oLeft = 0, oAll = 0;
+try {
+  const o = JSON.parse(localStorage.getItem('core-oround') || 'null');
+  if (o) {
+    const m = new Map(W.map(x => [x.id, pv(x)])), items = o.items.map(id => m.get(id)), q = o.q.map(id => m.get(id));
+    if (items.every(Boolean) && q.every(Boolean)) OR = { items, q, first: o.first || {}, cnt: o.cnt || {}, open: !!o.open, late: !!o.late, hint: o.hint || 0, undo: null, key: o.key };
+  }
+} catch (e) {}
+const saveOR = () => { try { localStorage.setItem('core-oround', JSON.stringify(OR && { items: OR.items.map(x => x.id), q: OR.q.map(x => x.id), first: OR.first, cnt: OR.cnt, open: OR.open, late: OR.late, hint: OR.hint, key: OR.key })); } catch (e) {} };
+function oRound(list) {
+  if (!list) { const met = metIds(); list = roundItems(OS, x => met.has(x.id)); }   // сначала фразы со знакомыми словами
+  list = hMix(list.slice());
+  OR = { items: list, q: list.slice(), first: {}, cnt: {}, open: false, late: false, hint: 0, undo: null, key: oKey() };
+  oLeft = 0;
+}
+// Время на ответ зависит от длины фразы.
+const oSec = x => { const n = wordsN(x.en); return Math.round(OS.t === 'fast' ? 3 + n * .7 : 5 + n * 1.2); };
+const oTxt = () => `Осталось ${oLeft} с`;
+function oStop() { clearInterval(oTk); oTk = 0; }
+function oRun() {
+  oStop();
+  oTk = setInterval(() => {
+    // Открыты настройки голоса или приложение свёрнуто — время стоит.
+    if (document.hidden || !$('voice').hidden) return;
+    if (!S.full || S.mode !== 'say' || !OR || OR.open || !$('oLeft')) { oStop(); return; }
+    oLeft--;
+    if (oLeft <= 0) { oAct('time'); return; }
+    $('oBar').style.width = oLeft / oAll * 100 + '%'; $('oLeft').textContent = oTxt();
+  }, 1000);
+}
+// iPhone даёт включать звук без нажатия, только если этот же проигрыватель уже запускали касанием.
+function oUnlock() {
+  if (aUnlocked) return;
+  aUnlocked = true; AEL.src = SILENT; const pr = AEL.play(); if (pr) pr.catch(() => {});
+}
+// Экран открыли нажатием — можно запускать время и звук.
+function oOpen() { oGo = true; oUnlock(); oLeft = 0; oFocus = true; }
+function oPre() {
+  if (VS.src !== 'rec' || !OR) return;
+  if (!AIX) { loadAix().then(a => { if (a) oPre(); }); return; }
+  for (const x of OR.q.slice(0, 3)) { const e = AIX.t[akey(x.en)]; if (e) loadPack(e[0]).catch(() => {}); }
+}
+function oPlay(slow) { const x = OR && OR.q[0]; if (!x) return; if (!slow) vBtn = document.querySelector('#view [data-ov=play]'); say(x.en, slow ? .65 : 0); }
+function oAct(a) {
+  if (a === 'start') { OS.hi = 1; saveOS(); oOpen(); render(); return; }
+  if (!OR) return;
+  if (a !== 'time') oGo = true;
+  if (a === 'new' || a === 'redo') { oUnlock(); oRound(a === 'redo' ? OR.items.filter(y => OR.first[y.id] === false) : null); oFocus = true; render(); $('view').scrollTop = 0; return; }
+  if (a === 'undo') {
+    const u = OR.undo; if (!u) return;
+    OR.q = u.q; OR.first = u.first; OR.open = true; OR.late = u.late; OR.hint = u.hint; OR.undo = null;
+    if (u.st) OS.stats[u.id] = u.st; else delete OS.stats[u.id];
+    saveOS(); hdPut(u.h); stopVoice(); oT = Date.now(); oFocus = true; render(); return;
+  }
+  const x = OR.q[0]; if (!x) return;
+  if (a === 'play' || a === 'slow') { oPlay(a === 'slow'); return; }
+  if (a === 'hint') { oUnlock(); OR.hint = 1; oFocus = true; render(); return; }
+  if (a === 'show' || a === 'time') {
+    if (OR.open) return;
+    OR.open = true; OR.late = a === 'time'; oT = Date.now(); oLeft = 0; oFocus = true;
+    render(); $('view').scrollTop = 0; oPlay(false); return;
+  }
+  if (a !== 'yes' && a !== 'no') return;
+  // Ответ мог открыться прямо под пальцем: первое мгновение нажатия не считаем.
+  if (!OR.open || Date.now() - oT < 400) return;
+  const ok = a === 'yes', id = x.id;
+  OR.undo = { id, q: OR.q.slice(), first: Object.assign({}, OR.first), st: OS.stats[id] && OS.stats[id].slice(), h: hdSnap(id), late: OR.late, hint: OR.hint };
+  if (!(id in OR.first)) {
+    if (!Object.keys(OR.cnt).length) OS.rn++;
+    OS.seen[id] = OS.rn; OR.first[id] = ok;
+    const st = OS.stats[id] || [0, 0]; st[ok ? 0 : 1]++; OS.stats[id] = st; saveOS();
+    // Не вышло сказать фразу — дело не обязательно в слове, поэтому балл только один.
+    if (!ok) hdMiss(id, 1, 's'); else if (!OR.hint) hdOk(id);
+  }
+  if (!OR.cnt[id]) { OR.cnt[id] = 1; daySent(); }
+  OR.q.shift(); if (!ok) OR.q.push(x);
+  OR.open = OR.late = false; OR.hint = 0; oLeft = 0;
+  stopVoice(); oUnlock(); oFocus = true; render(); $('view').scrollTop = 0;
+}
+function renderOral() {
+  const V = $('view'), foc = s => { if (oFocus) { oFocus = false; const b = V.querySelector(s); if (b) b.focus({ preventScroll: true }); } };
+  if (!OR || OR.key !== oKey()) oRound();
+  const total = OR.items.length, done = total - OR.q.length;
+  $('fsSub').textContent = total ? `Раунд: ${done} из ${total}` : '';
+  $('fsBar').style.width = (total ? done / total * 100 : 0) + '%';
+  if (!total) { V.innerHTML = emptyHtml(); return; }
+  if (OS.hi && !oGo && OR.q.length && !OR.open) {
+    V.innerHTML = `<div class="pcard"><div class="meta">Пауза</div><div class="pru">${done ? `Пройдено ${done} из ${total}` : 'Готов говорить?'}</div><div class="hint">Время пойдёт, когда нажмёшь кнопку.</div></div>
+      <div class="cardbtns lbtns"><button data-ov="start" class="know lwide">${done ? 'Продолжить' : 'Начать'}</button></div>`;
+    foc('[data-ov=start]'); return;
+  }
+  if (!OS.hi) {
+    V.innerHTML = `<div class="pcard"><div class="meta">Как это работает</div><div class="pru">Говори вслух</div>
+      <ol class="ohow"><li>Прочитай фразу на русском.</li><li>Скажи её по-английски вслух, пока идёт время.</li><li>Послушай правильный вариант и повтори вслед.</li><li>Отметь сам, получилось или нет.</li></ol>
+      <div class="hint">Микрофон не включается: тебя никто не записывает.</div></div>
+      <div class="cardbtns lbtns"><button data-ov="start" class="know lwide">Начать</button></div>`;
+    foc('[data-ov=start]'); return;
+  }
+  const undo = OR.undo ? '<button data-ov="undo" class="linkbtn">← Вернуть предыдущую фразу</button>' : '';
+  if (!OR.q.length) {
+    const ok = OR.items.filter(x => OR.first[x.id]).length, miss = OR.items.filter(x => OR.first[x.id] === false);
+    V.innerHTML = `<div class="pcard"><div class="meta">Раунд пройден</div>
+      <div class="pru">Получилось сразу: ${ok} из ${total}</div>
+      <div class="hint">${miss.length ? 'Что не вышло — ниже. Послушай и повтори вслед пару раз.' : 'Всё сказал с первого раза!'}</div></div>
+      <div class="cardbtns"><button data-ov="new" class="know">Новый раунд</button>${miss.length ? `<button data-ov="redo">Ещё раз, что не вышло (${miss.length})</button>` : ''}</div>
+      ${miss.length ? '<div class="list">' + miss.map(x => `<div class="item"><span lang="en"><b>${esc(x.en)}</b></span><span class="ru">${esc(x.ru)}</span><div class="row"><button data-se="${esc(x.id)}" class="sayl" aria-label="Послушать предложение">${SPK}Послушать</button></div></div>`).join('') + '</div>' : ''}
+      ${undo ? `<div class="clinks">${undo}</div>` : ''}`;
+    foc('[data-ov=new]'); return;
+  }
+  const x = OR.q[0], word = ownBare(x) ? '' : `<div class="hint">Слово: <b lang="en">${esc(x.w)}</b> — ${esc(x.tr)}</div>`;
+  const links = `<div class="clinks">${undo}<button data-voice class="linkbtn">Голос озвучки</button></div>`;
+  if (!OR.open) {
+    const tm = OS.t !== 'off';
+    if (tm && oLeft <= 0) oLeft = oAll = oSec(x);
+    V.innerHTML = `<div class="pcard"><div class="meta">Скажи вслух по-английски${x.id in OR.first ? ' · ещё раз' : ''}</div>
+      <div class="pru" lang="ru">${esc(x.ru)}</div>${OR.hint ? word : ''}
+      ${tm ? `<div class="otm"><div class="track" aria-hidden="true"><i id="oBar" style="width:${oLeft / oAll * 100}%"></i></div><span id="oLeft">${oTxt()}</span></div>` : ''}</div>
+      <div class="cardbtns lbtns"><button data-ov="show" class="know lwide">Показать ответ</button>${!OR.hint && word ? '<button data-ov="hint" class="lsm lwide">Подсказать слово</button>' : ''}</div>${links}`;
+    foc('[data-ov=show]');
+    if (tm) oRun();
+  } else {
+    const al = ALTS[x.id] || [];
+    V.innerHTML = `<div class="pcard"><div class="meta">${OR.late ? 'Время вышло' : 'Сверься'}${x.id in OR.first ? ' · ещё раз' : ''}</div><div class="oru" lang="ru">${esc(x.ru)}</div>
+      <div class="pru" lang="en">${esc(x.en)}</div>
+      ${al.length ? `<div class="oalt">Так тоже верно: ${al.map(v => `<span lang="en">${esc(v)}</span>`).join(' ')}</div>` : ''}
+      <div class="eplay"><button type="button" class="sayb" data-ov="play" aria-label="Послушать">${SPK}</button><button type="button" class="eslow" data-ov="slow">Медленно</button></div></div>
+      <p class="small ohint">Повтори вслед за голосом. Сказал так же или почти так же?</p>
+      <div class="cardbtns lbtns"><button data-ov="no" class="lno">Не получилось<small>спрошу ещё раз</small></button><button data-ov="yes" class="lyes">Получилось<small>дальше</small></button></div>${tnRows(x).length ? `<div class="res">${tnHtml(x)}</div>` : ''}${links}`;
+    foc('[data-ov=play]');
+  }
+  oPre();
+}
+const oLive = () => OR && OR.key === oKey() && OR.q.length && OR.q.length < OR.items.length;
+$('mSay').onclick = () => openFs('say');
+const oSub = () => oLive() ? `Продолжить: ${OR.items.length - OR.q.length} из ${OR.items.length}` : 'Говоришь и сверяешься';
+$('oTime').onchange = e => { OS.t = e.target.value; saveOS(); oLeft = 0; oFocus = true; render(); };
+// Пробел — показать ответ, стрелки — отметить.
+document.addEventListener('keydown', e => {
+  if (!S.full || S.mode !== 'say' || !OR || !OS.hi || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || !$('voice').hidden || document.documentElement.classList.contains('tn-open')) return;
+  if (!OR.open && e.key === ' ' && !(e.target.closest && e.target.closest('button'))) { e.preventDefault(); oAct('show'); }
+  if (OR.open && e.key === 'ArrowRight') oAct('yes');
+  if (OR.open && e.key === 'ArrowLeft') oAct('no');
+});
+/* ORAL-END */
+
 /* BAK-BEGIN — копия прогресса: файл, из которого всё восстанавливается */
 const BK_KEYS = ['core-known', 'core-own', 'core-rep', 'core-pos', 'core-hist', 'core-quiz', 'core-prac', 'core-round', 'core-learn', 'core-lround', 'core-order', 'core-tnmet',
-  'core-srs', 'core-rev', 'core-day', 'core-ear', 'core-eround', 'core-hard', 'core-hround', 'core-qt', 'rd-pos', 'rd-fs', 'tn-alt', 'tn-ist', 'tn-res', 'tn-round'];
+  'core-srs', 'core-rev', 'core-day', 'core-ear', 'core-eround', 'core-oral', 'core-oround', 'core-hard', 'core-hround', 'core-qt', 'rd-pos', 'rd-fs', 'tn-alt', 'tn-ist', 'tn-res', 'tn-round'];
 const BK_APP = 'english-core';
 let bakFrom = null, bakIn = null;
 const bakAge = () => { const t = +(localStorage.getItem('core-bk') || 0); return t ? Math.floor((Date.now() - t) / 864e5) : null; };
