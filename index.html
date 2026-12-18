@@ -554,13 +554,16 @@ section[id]{scroll-margin-top:var(--top)}
 .tdh h2{margin:0;font-size:clamp(24px,4vw,30px)}
 .tdh .str{font:700 17px/1.2 Rubik,sans-serif;color:var(--red)}
 .tdh .str.no{color:var(--mut);font:400 15px/1.3 Inter,sans-serif}
-.tdg{display:grid;grid-template-columns:1fr 1fr;gap:12px 24px}
-.tdg .l{display:flex;justify-content:space-between;gap:8px;font-size:15px;margin-bottom:5px}
-.tdg .l b{font-weight:600}
-.tdg .l span{white-space:nowrap}
-.tdg .track{height:8px;background:var(--bg)}
-.tdg .full .track i{background:var(--ok)}
-.tdg .full .l span{color:var(--ok);font-weight:600}
+.tdg{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tdt{display:flex;flex-direction:column;align-items:stretch;gap:8px;min-width:0;min-height:0;padding:12px;border:1px solid var(--line);border-radius:16px;background:var(--bg);color:var(--ink);text-align:left;font-weight:400}
+.tdt .l{display:grid;gap:3px;font-size:15px;line-height:1.25}
+.tdt .l b{font:700 18px/1.2 Rubik,sans-serif}
+.tdt .l span{white-space:nowrap;color:var(--mut)}
+.tdt .track{flex:none;width:100%;height:8px;background:var(--card)}
+.tdt.full .track i{background:var(--ok)}
+.tdt.full .l span{color:var(--ok);font-weight:600}
+.tdt .go{margin-top:auto;display:flex;align-items:center;justify-content:center;min-height:48px;padding:6px 8px;border-radius:11px;background:var(--red);color:#fff;font:700 16px/1.2 Rubik,sans-serif;text-align:center}
+.tdt.full .go{background:var(--card);color:var(--ink)}
 .tdw{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;max-width:380px}
 .tdw>div{display:grid;justify-items:center;gap:4px;font-size:12px;line-height:1;color:var(--mut)}
 .tdw i{width:28px;height:28px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font:700 14px/1 Inter,sans-serif;color:transparent}
@@ -569,13 +572,12 @@ section[id]{scroll-margin-top:var(--top)}
 .tdw .now{color:var(--ink);font-weight:600}
 .today .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .today{position:relative}
-.tdr{min-height:56px;border-radius:14px;background:var(--red);border-color:var(--red);color:#fff;font:700 18px/1.2 Rubik,sans-serif;text-align:left;padding:10px 18px;width:100%}
-.tdr::after{content:'\00a0→'}
 .tdn{margin:0;font-size:15px;line-height:1.45;color:var(--mut)}
 .today .clinks{margin:-8px 0 -6px}
 .today .lseg{margin:0}
 @media (min-width:760px){.today{grid-template-columns:1fr 1fr;align-items:center}.today .tdh,.today .tdset,.today .clinks{grid-column:1/-1}.tdb{grid-column:2}}
-@media (max-width:420px){.tdg{gap:10px 16px}}
+.tdb{display:grid;gap:14px}
+@media (max-width:420px){.tdg{gap:10px}.today{padding-left:14px;padding-right:14px}}
 #words .starts{grid-template-columns:repeat(5,minmax(0,1fr))}
 @media (max-width:900px){#words .starts{grid-template-columns:1fr 1fr}#words .starts #mCard{grid-column:1/-1}}
 #fs.m-rev #view{display:flex;flex-direction:column;overflow:hidden}
@@ -2878,8 +2880,9 @@ function renderStarts(total) {
   $('sLearn').textContent = lLive ? `Продолжить: ${LR.items.length - LR.q.length} из ${LR.items.length}` : `${LS.dir === 'ru' ? 'Русский → английский' : 'Английский → русский'}, по ${LS.size}`;
 }
 
-function openFs(mode) {
-  S.mode = mode;
+let fsFrom = '';
+function openFs(mode, from = '') {
+  S.mode = mode; fsFrom = from;
   if (!S.full) { S.full = true; history.pushState({ fs: 1 }, ''); }
   lFocus = mode === 'learn'; rvFocus = mode === 'rev'; eFocus = mode === 'ear';
   if (mode === 'rev') revOpen();
@@ -2892,7 +2895,7 @@ function closeFs() {
   if (!S.full) return;
   S.full = false; saveUi(); render();
   stopVoice();
-  const b = $('m' + { card: 'Card', prac: 'Prac', list: 'List', learn: 'Learn', ear: 'Ear', rev: 'Rev' }[S.mode]) || $('tdGoal') || $('mCard'), r = b.getBoundingClientRect();
+  const b = (fsFrom && $(fsFrom)) || $('m' + { card: 'Card', prac: 'Prac', list: 'List', learn: 'Learn', ear: 'Ear', rev: 'Rev' }[S.mode]) || $('tdGoal') || $('mCard'), r = b.getBoundingClientRect();
   // Возвращаемся к папкам и большим кнопкам, даже если страница открылась сразу на карточках.
   if (r.top < 0 || r.bottom > innerHeight) b.scrollIntoView({ block: 'center' });
   b.focus({ preventScroll: true });
@@ -5191,11 +5194,11 @@ function renderRev() {
   $('fsSub').textContent = RV.q.length ? `${done} из ${total}` : 'Готово';
   $('fsBar').style.width = done / total * 100 + '%';
   if (!RV.q.length) {
-    const ok = RV.items.filter(id => RV.first[id]).length, miss = RV.items.filter(id => RV.first[id] === false).map(byId).filter(Boolean), left = revDue().length;
+    const ok = RV.items.filter(id => RV.first[id]).length, miss = RV.items.filter(id => RV.first[id] === false).map(byId).filter(Boolean), left = revDue().length, sn = dayCur().s, sg = GOALS[DG.goal][2];
     V.innerHTML = `<div class="passend"><div class="pcard"><div class="meta">Повторение</div>
       <div class="pru">Вспомнил сразу: ${ok} из ${total}</div>
       <div class="hint">${miss.length ? 'Что забылось — ниже. Эти слова вернутся завтра.' : 'Всё вспомнил с первого раза!'}${left ? '' : ' ' + revNextTxt()}</div></div>
-      <div class="cardbtns">${left ? `<button data-rv="more" class="know">Ещё ${Math.min(left, REV_N)} ${plural(Math.min(left, REV_N))}</button>` : ''}<button data-rv="close"${left ? '' : ' class="know"'}>${left ? 'На сегодня хватит' : 'К папкам'}</button></div>
+      <div class="cardbtns">${left ? `<button data-rv="more" class="know">Ещё ${Math.min(left, REV_N)} ${plural(Math.min(left, REV_N))}</button>` : ''}${sn < sg ? `<button data-rv="sent"${left ? '' : ' class="know"'}>Теперь фразы: ${sn} из ${sg}</button>` : ''}<button data-rv="close"${left || sn < sg ? '' : ' class="know"'}>${left ? 'На сегодня хватит' : 'К папкам'}</button></div>
       ${miss.length ? '<div class="list">' + miss.map(x => `<div class="item"><b lang="en">${esc(x.w)}</b>${heHtml(x)}<span class="tr">${esc(x.tr)}</span>${x.en ? `<span lang="en">${esc(x.en)}</span><span class="ru">${esc(x.ru)}</span>` : ''}</div>`).join('') + '</div>' : ''}
       ${RV.undo ? '<div class="clinks"><button data-rv="undo" class="linkbtn">← Вернуть последнее слово</button></div>' : ''}</div>`;
     if (rvFocus) { rvFocus = false; V.querySelector('[data-rv]').focus({ preventScroll: true }); }
@@ -5217,6 +5220,7 @@ function revAct(a) {
   if (lBusy) return;
   if (a === 'close') { $('fsBack').click(); return; }
   if (a === 'more') { revStart(); rvFocus = true; render(); return; }
+  if (a === 'sent') { sentOpen('tdSent'); return; }
   if (!RV) return;
   if (a === 'flip') {
     if (RV.flip || !RV.q.length) return;
@@ -5290,28 +5294,46 @@ function toast(t) {
   clearTimeout(toastT); toastT = setTimeout(() => { el.hidden = true; el.textContent = ''; }, 4500);
 }
 const WD = ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'];
+// Слова, которые уже встречались в карточках.
+function metIds() {
+  const met = new Set([...known, ...dayCur().ids]);
+  for (const r of Object.values(REPS)) for (const id in r.marks) met.add(id);
+  for (const q of Object.values(QZ)) for (const id of q.seen || []) met.add(id);
+  return met;
+}
+// Фразы на сегодня — раунд практикума из выбранной папки: сначала с теми словами, которые уже встречались в карточках.
+function sentOpen(from) {
+  if (!PR || PR.key !== pKey() || !PR.q.length) {
+    // В папке пусто (например, «Только невыученные», а выучено всё) — берём фразы из всех слов.
+    if (!pPool().length) { S.unk = S.notes = false; if (!pPool().length) { S.lv = 'Все'; S.blk = 'Все'; } }
+    const met = metIds();
+    newRound(roundItems(PS, x => met.has(x.id)));
+  }
+  openFs('prac', from);
+}
 function renderToday() {
   const c = dayCur(), g = GOALS[DG.goal], n = streak(), done = dayDone(c.d);
-  const row = (l, v, m) => `<div${v >= m ? ' class="full"' : ''}><div class="l"><b>${l}</b><span>${v >= m ? '✓ ' : ''}${v} из ${m}</span></div><div class="track"><i style="width:${Math.min(100, v / m * 100)}%"></i></div></div>`;
+  const tile = (id, l, v, m, go) => `<button type="button" class="tdt${v >= m ? ' full' : ''}" id="${id}"><span class="l"><b>${l}</b><span>${v >= m ? '✓ ' : ''}${v} из ${m}</span></span><span class="track" aria-hidden="true"><i style="width:${Math.min(100, v / m * 100)}%"></i></span><span class="go">${go}</span></button>`;
   let week = '';
   for (let d = c.d - 6; d <= c.d; d++) {
     const r = DG.days[d], ok = dayDone(d), some = !ok && r && (r[0] || r[1]);
     week += `<div class="${ok ? 'done' : some ? 'some' : ''}${d === c.d ? ' now' : ''}"><i aria-hidden="true">✓</i><span aria-hidden="true">${WD[new Date(d * 864e5).getUTCDay()]}</span><span class="vh">${WD[new Date(d * 864e5).getUTCDay()]}: ${ok ? 'цель выполнена' : some ? 'занимался, цель не выполнена' : 'не занимался'}</span></div>`;
   }
   const due = revDue().length, live = revLive(), nx = revNextTxt();
-  const rev = live ? `<button type="button" class="tdr" id="mRev">Повторение: ${RV.items.length - RV.q.length} из ${RV.items.length}</button>`
-    : due ? `<button type="button" class="tdr" id="mRev">Повторить ${due} ${plural(due)}</button>`
-    : `<p class="tdn">${nx ? `Повторять сегодня нечего. ${nx}` : 'Слова с отметкой «Знаю» будут приходить сюда на повторение: через день, потом всё реже.'}</p>`;
+  const cGo = live ? `Продолжить: ${RV.items.length - RV.q.length} из ${RV.items.length}` : due ? `Повторить ${due}` : qzRun() && !qzRun().done ? 'Проверочная' : 'Новые слова';
+  const pOn = PR && PR.key === pKey() && PR.q.length && PR.q.length < PR.items.length;
+  const sGo = pOn ? `Продолжить: ${PR.items.length - PR.q.length} из ${PR.items.length}` : c.s >= g[2] ? 'Ещё фразы' : 'Переводить';
+  const note = live || due ? '' : `<p class="tdn">${nx ? `Повторять сегодня нечего. ${nx}` : 'Слова с отметкой «Знаю» будут приходить сюда на повторение: через день, потом всё реже.'}</p>`;
   const bk = bakAge(), remind = known.size >= 30 && (bk == null || bk >= 30);
   $('today').innerHTML = `<div class="tdh"><h2>Сегодня</h2><span class="str${n ? '' : ' no'}">${n ? dayTxt(n) : done ? '' : 'Выполни цель — начнётся серия'}</span></div>
-    <div class="tdg">${row('Карточки', c.ids.length, g[1])}${row('Фразы', c.s, g[2])}</div>
-    <div class="tdb">${rev}</div>
-    <div class="tdw">${week}</div>
+    <div class="tdg">${tile('tdCards', 'Карточки', c.ids.length, g[1], cGo)}${tile('tdSent', 'Фразы', c.s, g[2], sGo)}</div>
+    <div class="tdb">${note}<div class="tdw">${week}</div></div>
     ${tdSet ? `<div class="tdset"><p class="tdn" style="margin-bottom:8px">Карточки считаются в карточках, заучивании и повторении, фразы — в практикуме, проверочных и «На слух».</p><div class="lseg" role="group" aria-label="Цель на день">${GOALS.map((y, i) => `<button type="button" data-tg2="${i}"${i === DG.goal ? ' class="on"' : ''} aria-pressed="${i === DG.goal}">${i === DG.goal ? '✓ ' : ''}${y[0]}: ${y[1]} и ${y[2]}</button>`).join('')}</div></div>` : ''}
     <div class="clinks"><button type="button" class="linkbtn" id="tdGoal" aria-expanded="${tdSet}">${tdSet ? 'Готово' : 'Изменить цель'}</button>${remind ? '<button type="button" class="linkbtn" id="tdBak">Сохрани копию прогресса</button>' : ''}</div>`;
 }
 $('today').addEventListener('click', e => {
-  if (e.target.closest('#mRev')) { openFs('rev'); return; }
+  if (e.target.closest('#tdCards')) { openFs(revLive() || revDue().length ? 'rev' : 'card', 'tdCards'); return; }
+  if (e.target.closest('#tdSent')) { sentOpen('tdSent'); return; }
   if (e.target.closest('#tdBak')) { bakShow(e.target.closest('#tdBak')); return; }
   if (e.target.closest('#tdGoal')) { tdSet = !tdSet; renderToday(); $('tdGoal').focus({ preventScroll: true }); return; }
   const b = e.target.closest('[data-tg2]'); if (!b) return;
@@ -5341,9 +5363,7 @@ const saveER = () => { try { localStorage.setItem('core-eround', JSON.stringify(
 function eRound(list) {
   if (!list) {
     // Сначала предложения со словами, которые уже встречались в карточках: незнакомое на слух не разобрать.
-    const met = new Set(known);
-    for (const r of Object.values(REPS)) for (const id in r.marks) met.add(id);
-    for (const q of Object.values(QZ)) for (const id of q.seen || []) met.add(id);
+    const met = metIds();
     list = roundItems(ES, x => met.has(x.id));
   }
   list = list.slice();
