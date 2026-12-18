@@ -338,11 +338,11 @@ textarea#tnAns{min-height:84px;resize:vertical}
 /* Мои слова */
 .fold.own .fic{fill:var(--red)}
 .fold.own.on .fic{fill:#fff}
-.addown{grid-column:2/-1;min-height:68px;border:2px dashed var(--line);background:transparent;border-radius:14px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;padding:10px 16px;text-align:left}
+.addown{grid-column:4/-1;min-height:68px;border:2px dashed var(--line);background:transparent;border-radius:14px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;padding:10px 16px;text-align:left}
 .addown b{font:700 18px/1.2 Rubik,sans-serif;color:var(--red)}
 .addown span{font-size:13px;line-height:1.3;color:var(--mut)}
 .addown:hover{border-color:var(--red)}
-@media (max-width:900px){.addown{grid-column:auto;padding:10px 12px}.addown b{font-size:17px}}
+@media (max-width:900px){.addown{grid-column:1/-1;padding:10px 12px}.addown b{font-size:17px}}
 .clinks{flex:none;display:flex;flex-wrap:wrap;gap:0 18px}
 .ownempty{background:var(--card);border-radius:14px;padding:18px;margin-top:12px}
 .ownempty p{margin:0 0 12px}
@@ -584,6 +584,31 @@ section[id]{scroll-margin-top:var(--top)}
 .lbtns button small{display:block;font-size:13px;font-weight:400;line-height:1.2;opacity:.85}
 #toast{position:fixed;z-index:160;left:50%;top:calc(var(--top) + 72px);transform:translateX(-50%);width:max-content;max-width:min(440px,calc(100% - 32px));background:var(--ink);color:var(--bg);border-radius:14px;padding:12px 18px;font-weight:600;line-height:1.35;text-align:center;box-shadow:0 12px 30px rgba(0,0,0,.35);pointer-events:none}
 #toast[hidden]{display:none}
+/* Трудные слова */
+.tdt.tdx{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between;gap:12px}
+.tdt.tdx .go{flex:none;min-width:46%;margin:0;padding:6px 14px}
+@media (max-width:350px){.tdt .go{font-size:13px;padding:6px 4px}.tdt.tdx .go{padding:6px 10px}}
+.fold.hard .fic{fill:light-dark(#b46a00,#ffb43d)}
+.fold.hard.on .fic{fill:#fff}
+@media (min-width:901px){.fold.hard{grid-column:2/4}}
+.start[hidden]{display:none}
+#words .starts #mHard{grid-column:1/-1;min-height:76px;background:var(--red);border-color:var(--red);color:#fff}
+#mHard .ss{color:#fff}
+#words .starts #mHard:not([hidden])~#mCard{background:var(--card);border-color:var(--line);color:var(--ink)}
+#words .starts #mHard:not([hidden])~#mCard .ss{color:var(--mut)}
+#fs.m-hard.h0 #view{display:flex;flex-direction:column;overflow:hidden}
+#hAns{display:block;width:100%;margin-top:12px;min-height:84px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:inherit;padding:12px 14px;font:inherit;font-size:20px;resize:vertical}
+#hAns[rows="1"]{min-height:56px;resize:none}
+#hAns:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.hru{font-size:18px;line-height:1.4;color:#dfe6ff}
+.hmsg{color:var(--red);margin:12px 0 0;font-weight:600}
+.hdots{letter-spacing:2px;white-space:nowrap}
+.hrow{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.hrow .hdots{color:var(--ok);font-size:18px}
+.hlist{margin-top:14px}
+.hfx{font-size:15px;color:var(--mut)}
+.hfx.ok{color:var(--ok);font-weight:600}
+.hfx.no{color:var(--red);font-weight:600}
 /* На слух */
 .eplay{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .eplay .sayb{width:72px;height:72px}
@@ -630,6 +655,7 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 <div class="folders" id="levels" role="group" aria-label="Папки по уровням"></div>
 <div class="bar" id="blocks"></div>
 <div class="starts">
+<button class="start" id="mHard" hidden><span class="sn">Тренировка</span><span class="ss" id="sHard"></span></button>
 <button class="start" id="mCard"><span class="sn">Карточки</span><span class="ss" id="sCard"></span></button>
 <button class="start" id="mLearn"><span class="sn">Заучивание</span><span class="ss" id="sLearn"></span></button>
 <button class="start" id="mPrac"><span class="sn">Практикум</span><span class="ss" id="sPrac"></span></button>
@@ -2494,12 +2520,21 @@ let posFor = null;
 const $ = id => document.getElementById(id);
 const blocks = ['Все', ...Object.keys(RAW), OWN_BLK];
 const LEVELS = ['A1', 'A2', 'B1', 'B2'];
-const LVSUB = { 'Все': 'все уровни сразу', A1: 'начало', A2: 'базовый', B1: 'средний', B2: 'выше среднего', 'Мои': 'свои карточки' };
+const LVSUB = { 'Все': 'все уровни сразу', A1: 'начало', A2: 'базовый', B1: 'средний', B2: 'выше среднего', 'Мои': 'свои карточки', 'Трудные': 'где ошибаешься' };
 const plural = n => n % 10 === 1 && n % 100 !== 11 ? 'слово' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'слова' : 'слов';
 const FOLDER = '<svg class="fic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 6A1.5 1.5 0 0 1 4 4.5h5l2 2.2h9A1.5 1.5 0 0 1 21.5 8.2v10.3a1.5 1.5 0 0 1-1.5 1.5H4a1.5 1.5 0 0 1-1.5-1.5z"/></svg>';
-const inLv = x => S.lv === 'Все' || x.lv === S.lv;
+// «Трудные слова»: папка собирается сама. Ошибка в слове даёт 2 балла, намёк на ошибку — 1, верный ответ снимает 1; на четырёх слово попадает в папку.
+// HD.w: { id: { t — когда попало, s — сколько дней подряд верно, d — день последней тренировки, n — ошибок } }, HD.p: { id: [баллы, день и источник] }.
+const HARD = 'Трудные', HD_DAYS = 3, HD_N = 6, HD_IN = 4;
+let HD = null;
+try { HD = JSON.parse(localStorage.getItem('core-hard') || 'null'); } catch (e) {}
+const hdNew = !(HD && HD.w && typeof HD.w === 'object');
+if (hdNew) HD = { w: {}, p: {}, out: 0 };
+if (!HD.p || typeof HD.p !== 'object') HD.p = {};
+const saveHD = () => { try { localStorage.setItem('core-hard', JSON.stringify(HD)); } catch (e) {} };
+const inLv = x => S.lv === 'Все' || (S.lv === HARD ? !!HD.w[x.id] : x.lv === S.lv);
 const inBlk = x => S.blk === 'Все' || x.blk === S.blk;
-if (S.lv !== 'Все' && S.lv !== 'Мои' && !LEVELS.includes(S.lv)) S.lv = 'Все';
+if (S.lv !== 'Все' && S.lv !== 'Мои' && S.lv !== HARD && !LEVELS.includes(S.lv)) S.lv = 'Все';
 
 /* VOICE-BEGIN — озвучка: записи естественного голоса, если есть; иначе лучший голос устройства */
 const VS = { src: 'rec', voice: '', speed: 1 };
@@ -2767,7 +2802,7 @@ function pCheck(skip) {
     if (!Object.keys(PR.first).length) PS.rn++;
     PS.seen[x.id] = PS.rn;
     PR.first[x.id] = r.ok; r.firstTry = true;
-    const s = PS.stats[x.id] || [0, 0]; s[r.ok ? 0 : 1]++; PS.stats[x.id] = s; savePrac();
+    const s = PS.stats[x.id] || [0, 0]; s[r.ok ? 0 : 1]++; PS.stats[x.id] = s; savePrac(); hdSent(x, r, 2, 'p');
     if (!skip) daySent();
   }
   PR.res = r; PR.t = Date.now(); pFocus = true;
@@ -2780,7 +2815,7 @@ function pNext(over) {
   if (!x || !PR.res || Date.now() - PR.t < 300) return;
   if (over && !PR.res.ok && !PR.res.skip) {
     // «Я ответил правильно»: засчитываем и запоминаем этот вариант на будущее.
-    if (PR.res.firstTry) { PR.first[x.id] = true; const s = PS.stats[x.id]; s[1]--; s[0]++; }
+    if (PR.res.firstTry) { hdBack(x.id); PR.first[x.id] = true; const s = PS.stats[x.id]; s[1]--; s[0]++; }
     const a = PS.alt[x.id] || [];
     if (PR.res.key && !a.includes(PR.res.key)) a.push(PR.res.key);
     PS.alt[x.id] = a; savePrac();
@@ -2864,7 +2899,7 @@ function fitCard() {
 }
 addEventListener('resize', fitCard);
 
-const scopeName = () => (S.lv === 'Все' ? 'Все слова' : S.lv === 'Мои' ? 'Мои слова' : S.lv) + (S.blk === 'Все' ? '' : ' · ' + S.blk);
+const scopeName = () => (S.lv === 'Все' ? 'Все слова' : S.lv === 'Мои' ? 'Мои слова' : S.lv === HARD ? 'Трудные слова' : S.lv) + (S.blk === 'Все' ? '' : ' · ' + S.blk);
 
 // Подписи на больших кнопках главной: где остановился, как идёт раунд.
 function renderStarts(total) {
@@ -2874,6 +2909,7 @@ function renderStarts(total) {
   const live = PR && PR.key === pKey() && PR.q.length && PR.q.length < PR.items.length;
   $('sPrac').textContent = live ? `Продолжить раунд: ${PR.items.length - PR.q.length} из ${PR.items.length}` : `Переводишь фразы, по ${PS.size}`;
   $('sList').textContent = `${total} ${plural(total)} одним списком`;
+  $('mHard').hidden = S.lv !== HARD || !total; $('sHard').textContent = hSub();
   const eLive = ER && ER.key === eKey() && ER.q.length && ER.q.length < ER.items.length;
   $('sEar').textContent = eLive ? `Продолжить: ${ER.items.length - ER.q.length} из ${ER.items.length}` : 'Слушаешь и пишешь';
   const lLive = LR && LR.key === lKey() && LR.q.length && LR.q.length < LR.items.length;
@@ -2886,6 +2922,7 @@ function openFs(mode, from = '') {
   if (!S.full) { S.full = true; history.pushState({ fs: 1 }, ''); }
   lFocus = mode === 'learn'; rvFocus = mode === 'rev'; eFocus = mode === 'ear';
   if (mode === 'rev') revOpen();
+  if (mode === 'hard') { hOpen(); hFocus = true; }
   saveUi(); pFocus = mode === 'prac'; render();
   $('view').scrollTop = 0;
   if (mode === 'card' || mode === 'list') $('fsBack').focus({ preventScroll: true });
@@ -2895,16 +2932,16 @@ function closeFs() {
   if (!S.full) return;
   S.full = false; saveUi(); render();
   stopVoice();
-  const b = (fsFrom && $(fsFrom)) || $('m' + { card: 'Card', prac: 'Prac', list: 'List', learn: 'Learn', ear: 'Ear', rev: 'Rev' }[S.mode]) || $('tdGoal') || $('mCard'), r = b.getBoundingClientRect();
+  const b = (fsFrom && $(fsFrom)) || $('m' + { card: 'Card', prac: 'Prac', list: 'List', learn: 'Learn', ear: 'Ear', rev: 'Rev' }[S.mode]) || $('tdHard') || $('tdGoal') || $('mCard'), r = b.getBoundingClientRect();
   // Возвращаемся к папкам и большим кнопкам, даже если страница открылась сразу на карточках.
   if (r.top < 0 || r.bottom > innerHeight) b.scrollIntoView({ block: 'center' });
   b.focus({ preventScroll: true });
 }
 
 function render() {
-  $('levels').innerHTML = ['Все', ...LEVELS, 'Мои'].map(l => {
-    const n = W.filter(x => l === 'Все' || x.lv === l).length;
-    return `<button data-l="${l}" class="fold${l === S.lv ? ' on' : ''}${l === 'Мои' ? ' own' : ''}" aria-pressed="${l === S.lv}">${FOLDER}<span class="fn">${l === 'Все' ? 'Все слова' : l === 'Мои' ? 'Мои слова' : l}</span><span class="fc" aria-label="${n} ${plural(n)}">${n}</span><span class="fs">${l === 'Мои' && !n ? 'пока пусто' : LVSUB[l]}</span></button>`;
+  $('levels').innerHTML = ['Все', ...LEVELS, 'Мои', HARD].map(l => {
+    const n = W.filter(x => l === 'Все' || (l === HARD ? HD.w[x.id] : x.lv === l)).length;
+    return `<button data-l="${l}" class="fold${l === S.lv ? ' on' : ''}${l === 'Мои' ? ' own' : l === HARD ? ' hard' : ''}" aria-pressed="${l === S.lv}">${FOLDER}<span class="fn">${l === 'Все' ? 'Все слова' : l === 'Мои' ? 'Мои слова' : l === HARD ? 'Трудные слова' : l}</span><span class="fc" aria-label="${n} ${plural(n)}">${n}</span><span class="fs">${(l === 'Мои' || l === HARD) && !n ? 'пока пусто' : LVSUB[l]}</span></button>`;
   }).join('') + '<button data-add class="addown"><b>+ Своя карточка</b><span>добавь слово, которое хочешь выучить</span></button>';
   $('blocks').innerHTML = blocks.map(b => {
     const n = W.filter(x => inLv(x) && (b === 'Все' || x.blk === b)).length;
@@ -2926,15 +2963,16 @@ function render() {
   document.documentElement.classList.toggle('fs-open', S.full);
   if (!S.full) return;
   $('fs').className = 'm-' + S.mode;
-  $('fsTitle').textContent = S.mode === 'rev' ? 'Повторение' : { card: 'Карточки', prac: 'Практикум', list: 'Список', learn: 'Заучивание', ear: 'На слух' }[S.mode] + ' · ' + scopeName();
+  $('fsTitle').textContent = S.mode === 'rev' ? 'Повторение' : { card: 'Карточки', prac: 'Практикум', list: 'Список', learn: 'Заучивание', ear: 'На слух', hard: 'Трудные слова' }[S.mode] + ' · ' + scopeName();
   $('fsSub').textContent = `Выучено ${k} из ${scope.length}`;
   $('fsBar').style.width = (scope.length ? k / scope.length * 100 : 0) + '%';
-  $('popts').hidden = !pr && S.mode !== 'ear'; $('pvoice').hidden = !pr; $('q').hidden = S.mode !== 'list'; $('fsTools').hidden = S.mode === 'card' || S.mode === 'learn' || S.mode === 'rev';
+  $('popts').hidden = !pr && S.mode !== 'ear'; $('pvoice').hidden = !pr; $('q').hidden = S.mode !== 'list'; $('fsTools').hidden = S.mode === 'card' || S.mode === 'learn' || S.mode === 'rev' || S.mode === 'hard';
   $('lSet').hidden = S.mode !== 'learn'; if (S.mode !== 'learn') { $('lSheet').hidden = true; $('lSet').setAttribute('aria-expanded', 'false'); }
   $('psize').value = String((S.mode === 'ear' ? ES : PS).size); $('pvoice').classList.toggle('on', !!PS.voice);
   if (pr) { renderPrac(); savePR(); return; }
   if (S.mode === 'learn') { renderLearn(); return; }
   if (S.mode === 'rev') { renderRev(); return; }
+  if (S.mode === 'hard') { renderHard(); return; }
   if (S.mode === 'ear') { renderEar(); saveER(); return; }
   if (S.mode === 'card' && qzRun()) { renderQuiz(); return; }
 
@@ -2969,13 +3007,13 @@ function render() {
       <button data-a="know" class="know">Знаю</button>
       <button data-a="next">Дальше →</button>
       <button data-a="shuf">Перемешать</button>
-    </div><div class="clinks">${shuffled ? '<button data-a="order" class="linkbtn">Вернуть обычный порядок</button>' : ''}${x.own ? `<button data-edit="${esc(x.id)}" class="linkbtn">Изменить карточку</button>` : ''}${S.lv === 'Мои' ? '<button data-add class="linkbtn">+ Своя карточка</button>' : ''}<button data-voice class="linkbtn">Голос озвучки</button></div>`;
+    </div><div class="clinks">${shuffled ? '<button data-a="order" class="linkbtn">Вернуть обычный порядок</button>' : ''}${x.own ? `<button data-edit="${esc(x.id)}" class="linkbtn">Изменить</button>` : ''}${S.lv === 'Мои' ? '<button data-add class="linkbtn">+ Своя карточка</button>' : ''}<button data-ht="${esc(x.id)}" class="linkbtn" aria-pressed="${!!HD.w[x.id]}">${!HD.w[x.id] ? 'В трудные' : S.lv === HARD ? 'Убрать из трудных' : '✓ В трудных'}</button><button data-voice class="linkbtn">Голос</button></div>`;
     fitCard(); prefetchView();
   } else {
     $('view').innerHTML = '<div class="list">' + P.map(x => `<div class="item${known.has(x.id) ? ' k' : ''}">
       <b>${esc(x.w)}</b>${heHtml(x)}<span class="tr${h}" data-r>${esc(x.tr)}</span>${x.note ? `<span class="note${h}" data-r>${esc(x.note)}</span>` : ''}
       <span>${esc(x.en)}</span><span class="ru${h}" data-r>${esc(x.ru)}</span>
-      <div class="row"><button data-sw="${esc(x.id)}" class="sayl" aria-label="Послушать слово">${SPK}Слово</button>${x.en ? `<button data-se="${esc(x.id)}" class="sayl" aria-label="Послушать пример">${SPK}Пример</button>` : ''}<button data-k="${esc(x.id)}">${known.has(x.id) ? 'Не знаю' : 'Знаю'}</button>${x.own ? `<button data-edit="${esc(x.id)}">Изменить</button>` : ''}</div>
+      <div class="row"><button data-sw="${esc(x.id)}" class="sayl" aria-label="Послушать слово">${SPK}Слово</button>${x.en ? `<button data-se="${esc(x.id)}" class="sayl" aria-label="Послушать пример">${SPK}Пример</button>` : ''}<button data-k="${esc(x.id)}">${known.has(x.id) ? 'Не знаю' : 'Знаю'}</button>${x.own ? `<button data-edit="${esc(x.id)}">Изменить</button>` : ''}${S.lv === HARD ? `<button data-ht="${esc(x.id)}">Убрать</button>` : ''}</div>
     </div>`).join('') + '</div>' + (S.lv === 'Мои' ? '<button data-add class="linkbtn">+ Своя карточка</button>' : '');
   }
 }
@@ -3019,10 +3057,15 @@ $('view').addEventListener('click', e => {
   if (tg) { if (window.CORE_TN) window.CORE_TN(tg.dataset.tg, tg); return; }
   const za = e.target.closest('[data-z]');
   if (za) { zAct(za.dataset.z); return; }
+  const hb = e.target.closest('[data-hd]');
+  if (hb) { hAct(hb.dataset.hd); return; }
+  const ht = e.target.closest('[data-ht]');
+  if (ht) { hToggle(ht.dataset.ht); return; }
   const rv = e.target.closest('[data-rv]');
   if (rv) { revAct(rv.dataset.rv); return; }
   const er = e.target.closest('[data-er]');
   if (er) { eAct(er.dataset.er); return; }
+  if (S.mode === 'hard') { if (e.target.closest('.lcard') && HR && !HR.flip) hAct('flip'); return; }
   if (S.mode === 'rev') { if (e.target.closest('.lcard') && RV && !RV.flip) revAct('flip'); return; }
   if (S.mode === 'learn') { if (e.target.closest('.lcard') && LR && !LR.flip) lFlip(); return; }
   const pa = e.target.closest('[data-p]');
@@ -3048,12 +3091,14 @@ $('view').addEventListener('click', e => {
 
 $('view').addEventListener('input', e => {
   if (e.target.id === 'ans') PR.ans = e.target.value;
+  if (e.target.id === 'hAns' && HR) { HR.ans = e.target.value; saveHR(); }
   if (e.target.id === 'eAns' && ER) { ER.ans = e.target.value; saveER(); }
   if (e.target.id === 'zAns') { const run = qzRun(); if (run) { run.ans = e.target.value; saveQz(); } }
 });
 $('view').addEventListener('keydown', e => {
   if (e.target.id === 'ans' && e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); pCheck(false); }
   if (e.target.id === 'zAns' && e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); zAct('check'); }
+  if (e.target.id === 'hAns' && e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); hAct('check'); }
   if (e.target.id === 'eAns' && e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); eAct('check'); }
 });
 
@@ -3125,6 +3170,9 @@ function cardMove(P, act) {
   if (h.ids[h.ids.length - 1] !== x.id) h.ids.push(x.id);
   if (h.ids.length > 100) h.ids.shift();
   h.pin = null; saveHist(); dayCard(x.id);
+  // «Повторить» в первом круге — слово просто новое, дальше — уже не запоминается.
+  if (act === 'rep' && r.marks[x.id] !== 'r' && !HD.w[x.id]) hdMiss(x.id, r.pass > 1 ? 2 : 1, 'c' + r.pass);
+  if (act === 'know') hdOk(x.id);
   if (act === 'know') { r.marks[x.id] = 'k'; known.add(x.id); save(); }
   if (act === 'rep') { r.marks[x.id] = 'r'; known.delete(x.id); save(); }
   const next = P[S.i + 1];
@@ -3253,7 +3301,7 @@ function zAct(a) {
       r.ans = ans;
       if (!(x.id in run.first)) {
         run.first[x.id] = r.ok; r.firstTry = true;
-        const st = PS.stats[x.id] || [0, 0]; st[r.ok ? 0 : 1]++; PS.stats[x.id] = st; savePrac();
+        const st = PS.stats[x.id] || [0, 0]; st[r.ok ? 0 : 1]++; PS.stats[x.id] = st; savePrac(); hdSent(x, r, 2, 'z');
         if (a === 'check') daySent();
       }
       run.res = r; run.t = Date.now();
@@ -3263,7 +3311,7 @@ function zAct(a) {
     if (!run.res || Date.now() - (run.t || 0) < 300) return;
     if (a === 'over' && x && !run.res.ok && !run.res.skip) {
       // «Я ответил правильно»: засчитываем и запоминаем вариант — как в практикуме.
-      if (run.res.firstTry) { run.first[x.id] = true; const st = PS.stats[x.id]; if (st) { st[1]--; st[0]++; } }
+      if (run.res.firstTry) { hdBack(x.id); run.first[x.id] = true; const st = PS.stats[x.id]; if (st) { st[1]--; st[0]++; } }
       const al = PS.alt[x.id] || [];
       if (run.res.key && !al.includes(run.res.key)) al.push(run.res.key);
       PS.alt[x.id] = al; savePrac();
@@ -3358,6 +3406,8 @@ function pools() {
   return { all, lvl, met: all.filter(x => met.has(x.id)) };
 }
 function choose(P, ok) {
+  // Примерно каждый третий вопрос — из «Трудных слов».
+  if (Math.random() < 0.3) { const hd = P.all.filter(y => HD.w[y.id] && ok(y) && !QT.recent.includes(y.id)); if (hd.length) return pick(hd); }
   const src = P.met.length >= 8 && Math.random() < 0.75 ? P.met : P.lvl;
   for (let t = 0; t < 30; t++) { const x = pick(src); if (ok(x) && !QT.recent.includes(x.id)) return x; }
   let best = null, at = Infinity;
@@ -4808,6 +4858,12 @@ function qAnswer(i, kb) {
   t.ans = i; qAnsAt = Date.now();
   const good = i >= 0 && t.opts[i] === t.right;
   QT.done++; if (good) QT.ok++;
+  if (!t.tn) {
+    const id = t.x.id, had = !!HD.w[id];
+    if (good) hdOk(id); else hdMiss(id, metIds().has(id) ? 2 : 1, 'q');
+    // Папка и «Сегодня» выше по странице: обновляем их так, чтобы вопрос не сдвинулся.
+    if (!S.full && (!had && HD.w[id])) { const y = c.getBoundingClientRect().top; render(); scrollBy({ top: c.getBoundingClientRect().top - y, behavior: 'instant' }); }
+  }
   c.querySelectorAll('[data-qo]').forEach(o => {
     o.disabled = true;
     if (t.opts[+o.dataset.qo] === t.right) o.classList.add('ok');
@@ -4854,6 +4910,7 @@ function heHtml(x) {
 }
 
 function emptyHtml() {
+  if (S.lv === HARD && !hdList().length) return hEmpty();
   if (S.lv === 'Мои' && !OWN.length) return `<div class="ownempty"><p><b>Своих карточек пока нет.</b> Добавь слово, фразу или целое предложение с переводом — и учи их здесь, в заучивании и практикуме.</p><button data-add class="bigadd">+ Добавить карточку</button></div>`;
   return '<p>Здесь пусто — всё выучено или ничего не найдено.</p>' + (S.lv === 'Мои' ? '<button data-add class="linkbtn">+ Своя карточка</button>' : '');
 }
@@ -4927,7 +4984,7 @@ function delOwn() {
   known.delete(id); save();
   delete PS.stats[id]; delete PS.alt[id]; delete PS.seen[id]; savePrac();
   delete LS.stats[id]; saveLS();
-  srsDrop(id); delete ES.stats[id]; delete ES.seen[id]; saveES();
+  hdDrop(id); srsDrop(id); delete ES.stats[id]; delete ES.seen[id]; saveES();
   if (ER && ER.items.some(y => y.id === id)) { ER = null; saveER(); }
   if (PR && PR.items.some(y => y.id === id)) { PR = null; savePR(); }
   if (LR && LR.items.includes(id)) { LR = null; saveLR(); }
@@ -5076,7 +5133,7 @@ function learnAct(a) {
     if (!LR.flip || lBusy || !LR.q.length || Date.now() - lT < 300) return;
     const id = LR.q.shift(), ok = a !== 'no';
     dayCard(id);
-    if (!(id in LR.first)) { LR.first[id] = ok; const st = LS.stats[id] || [0, 0]; st[ok ? 0 : 1]++; LS.stats[id] = st; saveLS(); }
+    if (!(id in LR.first)) { LR.first[id] = ok; const st = LS.stats[id] || [0, 0]; st[ok ? 0 : 1]++; LS.stats[id] = st; saveLS(); ok ? hdOk(id) : hdMiss(id, 2, 'l'); }
     if (a === 'known') { known.add(id); save(); }
     if (!ok) LR.q.splice(Math.min(3, LR.q.length), 0, id);
     LR.flip = false;
@@ -5234,14 +5291,15 @@ function revAct(a) {
     RV.q = u.q; RV.first = u.first; RV.flip = false; RV.undo = null;
     if (u.e && SR.w[u.id]) { SR.w[u.id] = u.e; saveSR(); }
     if (!u.k && known.has(u.id)) { known.delete(u.id); save(); }
+    hdPut(u.h);
   }
   if (a === 'yes' || a === 'no') {
     if (!RV.flip || !RV.q.length || Date.now() - rvT < 300) return;
     const id = RV.q[0], ok = a === 'yes';
-    RV.undo = { id, q: RV.q.slice(), first: Object.assign({}, RV.first), e: SR.w[id] && SR.w[id].slice(), k: known.has(id) };
+    RV.undo = { id, q: RV.q.slice(), first: Object.assign({}, RV.first), e: SR.w[id] && SR.w[id].slice(), k: known.has(id), h: hdSnap(id) };
     RV.q.shift(); dayCard(id);
     // Считается только первый ответ: повтор в том же занятии ступень не поднимает.
-    if (!(id in RV.first)) { RV.first[id] = ok; srsMark(id, ok); }
+    if (!(id in RV.first)) { RV.first[id] = ok; srsMark(id, ok); ok ? hdOk(id) : hdMiss(id, 2, 'r'); }
     if (!ok) RV.q.splice(Math.min(3, RV.q.length), 0, id);
     RV.flip = false;
   }
@@ -5261,6 +5319,319 @@ document.addEventListener('keydown', e => {
   if (RV.flip && e.key === 'ArrowLeft') revAct('no');
 });
 /* SRS-END */
+
+/* HARD-BEGIN — «Трудные слова»: слова с ошибками и тренировка «карточка → пропуск → фраза» */
+// Где в примере стоит само слово карточки, в любой форме: [[начало, конец], …] или null.
+// Кусков два, если фразовый глагол разорван: pick you up.
+const HIRR = { be: 'am is are was were been being', have: 'has had having', do: 'does did done doing', go: 'goes went gone going', can: 'could', will: 'would', shall: 'should', man: 'men', woman: 'women', child: 'children', good: 'better best', bad: 'worse worst', far: 'further furthest', lie: 'lay lain lying', die: 'died dying', wake: 'woke woken', hang: 'hung' };
+const HANY = /^(someone|somebody|something|sb|sth|one|your|my|his|her|their|our|you|me|him|them|it|us|the|a|an|i|myself|yourself|himself|herself|ourselves|themselves)$/;
+let HFORM = null;
+function hdForms(b) {
+  if (!HFORM) {
+    HFORM = new Map();
+    const put = (k, l) => HFORM.set(k, new Set([...(HFORM.get(k) || []), ...l]));
+    for (const k in HIRR) put(k, HIRR[k].split(' '));
+    for (const x of W) { const m = /^([a-z]+) \(([a-z]+)(?:, ([a-z]+))?\)$/.exec(x.w); if (m) put(m[1], [m[2], m[3]].filter(Boolean)); }
+  }
+  const s = new Set([b, b + 's', b + 'es', b + 'ed', b + 'd', b + 'ing', b + 'er', b + 'est', b + 'r', b + 'st', b + 'ly', ...(HFORM.get(b) || [])]), c = b.slice(0, -1), z = b.slice(-1);
+  if (z === 'e') s.add(c + 'ing');
+  if (z === 'y') for (const e of ['ies', 'ied', 'ier', 'iest', 'ily']) s.add(c + e);
+  if (z === 'f') s.add(c + 'ves');
+  if (b.endsWith('fe')) s.add(b.slice(0, -2) + 'ves');
+  if (/[^aeiou][aeiou][^aeiouwxy]$/.test(b)) for (const e of ['ed', 'ing', 'er', 'est']) s.add(b + z + e);
+  return s;
+}
+const HTOK = /[\p{L}\p{N}]+(?:['’][\p{L}\p{N}]+)*/gu;
+const hdNorm = t => t.toLowerCase().replace(/’/g, "'");
+function hdGap(x) {
+  if (!x.en) return null;
+  const T = [...x.en.matchAll(HTOK)].map(m => ({ t: hdNorm(m[0]), a: m.index, b: m.index + m[0].length }));
+  const par = /\((.*?)\)/.exec(x.w), base = x.w.replace(/\s*\(.*?\)\s*/g, ' ').replace(/[?!.,]/g, ' ').trim(), vars = [];
+  for (const v of base.split(/\s*[\/;]\s*/)) if (v) vars.push(v);
+  if (par && vars.length === 1 && /^[a-z' ,\/-]+$/i.test(par[1])) for (const v of par[1].split(/\s*[,\/]\s*/)) if (v) { vars.push(v); if (/^(of|to|for|in|on|at|with|from|about|up|out|off|that)$/.test(v)) vars.unshift(base + ' ' + v); }
+  for (const v of vars.slice()) if (/^be /i.test(v)) vars.push(v.slice(3));
+  const hit = (p, t, exact, many) => t === p || (!exact && (hdForms(p).has(t) || (many && HANY.test(p) && (HANY.test(t) || /'s$/.test(t)))));
+  // I'm, it's: само слово — до апострофа.
+  const cut = (p, o) => o.t !== p && o.t.replace(/'(s|re|m|ve|ll|d)$/, '') === p ? o.a + p.length : 0;
+  for (const exact of [true, false]) for (const v of vars) {
+    // «either … or»: берём самый длинный кусок.
+    const part = v.split(/\s*(?:…|\.\.\.)\s*/).filter(Boolean).sort((a, b) => b.length - a.length)[0] || '';
+    const P = [...part.matchAll(HTOK)].map(m => hdNorm(m[0])), n = P.length;
+    if (!n) continue;
+    for (let i = 0; i + n <= T.length; i++) {
+      if (P.every((p, j) => hit(p, T[i + j].t, exact, n > 1))) return [[T[i].a, T[i + n - 1].b]];
+      if (!exact && n === 1 && cut(P[0], T[i])) return [[T[i].a, cut(P[0], T[i])]];
+    }
+    if (exact || n !== 2) continue;
+    for (let i = 0; i < T.length; i++) if (hit(P[0], T[i].t)) for (let k = i + 2; k < Math.min(T.length, i + 4); k++) if (T[k].t === P[1]) return [[T[i].a, T[i].b], [T[k].a, T[k].b]];
+  }
+  return null;
+}
+// Снимок слова — чтобы «Я ответил правильно» и «Вернуть слово» отменяли и ошибку.
+const hdSnap = id => ({ id, w: HD.w[id] ? Object.assign({}, HD.w[id]) : null, p: HD.p[id] ? HD.p[id].slice() : null });
+let hdLast = null;
+function hdPut(o) {
+  if (!o) return;
+  if (o.w) HD.w[o.id] = o.w; else delete HD.w[o.id];
+  if (o.p) HD.p[o.id] = o.p; else delete HD.p[o.id];
+  saveHD();
+}
+function hdBack(id) { if (hdLast && hdLast.id === id) hdPut(hdLast); hdLast = null; }
+// Одно занятие за день считается один раз: две ошибки подряд в одном раунде слово трудным не делают.
+function hdMiss(id, pts, src) {
+  hdLast = hdSnap(id);
+  const e = HD.w[id], key = dayNo() + src;
+  if (e) { e.n = (e.n || 0) + 1; if (pts > 1) e.s = 0; }
+  else {
+    const p = HD.p[id] || [0, ''];
+    if (p[1] === key) return;
+    if (p[0] + pts >= HD_IN) hdAdd(id, 2); else HD.p[id] = [p[0] + pts, key];
+  }
+  saveHD();
+}
+function hdOk(id) {
+  hdLast = hdSnap(id);
+  const p = HD.p[id]; if (!p || HD.w[id]) return;
+  if (--p[0] <= 0) delete HD.p[id];
+  saveHD();
+}
+function hdAdd(id, n) { HD.w[id] = { t: dayNo(), s: 0, d: 0, n: n || 0 }; delete HD.p[id]; }
+function hdDrop(id) {
+  delete HD.w[id]; delete HD.p[id]; saveHD();
+  if (HR) { HR.items = HR.items.filter(y => y !== id); HR.q = HR.q.filter(y => y !== id); HR.res = null; HR.ans = ''; HR.flip = false; hGo(); saveHR(); }
+}
+// Ошибка в предложении — в самом слове или в другом месте? 1 — слово верное, 0 — ошибка в нём, −1 — не понять.
+function hdWordIn(x, r) {
+  if (r.ok) return 1;
+  if (r.skip) return 0;
+  const g = hdGap(x); if (!g || !r.R) return -1;
+  return r.badR.some(i => { const w = r.R[i]; return w && g.some(([a, b]) => w.at < b && w.at + w.len > a); }) ? 0 : 1;
+}
+function hdSent(x, r, pts, src) { if (r.ok) hdOk(x.id); else { hdLast = hdSnap(x.id); if (hdWordIn(x, r) === 0) hdMiss(x.id, pts, src); } }
+// Первый запуск: собираем папку из ошибок, которые уже записаны.
+function hdSeed() {
+  const sc = {};
+  for (const [o, k] of [[PS.stats, 2], [LS.stats, 2], [ES.stats, 1]]) for (const id in o || {}) { const s = o[id]; if (Array.isArray(s)) sc[id] = (sc[id] || 0) + k * (+s[1] || 0) - (+s[0] || 0); }
+  for (const r of Object.values(REPS)) for (const id in (r && r.marks) || {}) if (r.marks[id] === 'r') sc[id] = (sc[id] || 0) + (r.pass > 1 ? 2 : 1);
+  const ids = new Set(W.map(x => x.id));
+  Object.keys(sc).filter(id => sc[id] >= HD_IN && ids.has(id)).sort((a, b) => sc[b] - sc[a]).slice(0, 60).forEach(id => hdAdd(id, Math.round(sc[id] / 2)));
+  saveHD();
+}
+
+let HR = null, hFocus = false, hT = 0;
+try { HR = JSON.parse(localStorage.getItem('core-hround') || 'null'); } catch (e) {}
+if (HR && !(Array.isArray(HR.items) && Array.isArray(HR.q) && HR.f && HR.fx)) HR = null;
+const saveHR = () => { try { localStorage.setItem('core-hround', JSON.stringify(HR)); } catch (e) {} };
+const hMix = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const hdList = () => W.filter(x => HD.w[x.id]);
+const hLive = () => !!(HR && HR.d === dayNo() && HR.st < 3 && HR.q.length);
+// Кого тренировать сегодня: сначала начатые слова, потом те, где ошибок больше.
+function hDue() {
+  const t = dayNo();
+  return hdList().filter(x => HD.w[x.id].d !== t).map(x => x.id).sort((a, b) => {
+    const A = HD.w[a], B = HD.w[b];
+    return (B.d > 0) - (A.d > 0) || A.d - B.d || (B.n || 0) - (A.n || 0);
+  });
+}
+const hSkipGap = x => ownBare(x) || !hdGap(x);
+function hStart(free) {
+  const ids = (free ? hMix(hdList().map(x => x.id)) : hDue()).slice(0, HD_N);
+  HR = ids.length ? { d: dayNo(), items: ids, st: 0, q: ids.slice(), f: {}, fx: {}, flip: false, res: null, ans: '', hint: 0, near: '', free: !!free } : null;
+  saveHR();
+}
+function hGo() {
+  while (HR.st < 3 && !HR.q.length) {
+    HR.st++;
+    if (HR.st < 3) HR.q = hMix(HR.items.filter(id => { const x = byId(id); return x && HD.w[id] && (HR.st === 2 || !hSkipGap(pv(x))); }));
+  }
+}
+function hOpen() {
+  if (HR) { HR.q = HR.q.filter(id => HD.w[id] && byId(id)); HR.items = HR.items.filter(id => byId(id) && (HD.w[id] || HR.fx[id])); if (HR.d === dayNo() && HR.st < 3) hGo(); }
+  if (!hLive()) hStart();
+}
+const hWant = x => hdGap(x).map(([a, b]) => x.en.slice(a, b)).join(' ');
+// Слово то, а форма не та (go вместо went), или верный синоним: подскажем и дадим ответить ещё раз.
+function hNear(x, ans, want) {
+  if (CK.check(ans, want).ok) return 'syn';
+  const a = [...ans.matchAll(HTOK)].map(m => hdNorm(m[0])), w = [...want.matchAll(HTOK)].map(m => hdNorm(m[0]));
+  const b = [...x.w.replace(/\s*\(.*?\)\s*/g, ' ').split(/\s*\/\s*/)[0].matchAll(HTOK)].map(m => hdNorm(m[0]));
+  if (a.length === w.length && b.length === w.length && a.every((t, i) => t === w[i] || hdForms(b[i]).has(t) || t === b[i])) return 'form';
+  return x.w.split(/\s*\/\s*/).length > 1 && x.w.split(/\s*\/\s*/).some(v => CK.check(ans, v, null, true).ok) ? 'syn' : '';
+}
+// Итог по слову: верно и в пропуске, и во фразе — день засчитан.
+function hApply(id) {
+  const e = HD.w[id], f = HR.f[id] || {}; if (!e || HR.fx[id]) return;
+  const g = Math.min(f[1] == null ? 2 : f[1], f[2] == null ? 2 : f[2]);
+  let k;
+  if (HR.free || e.d === dayNo()) k = 'free';
+  else {
+    e.d = dayNo();
+    if (g === 2) { e.s = (e.s || 0) + 1; k = e.s >= HD_DAYS ? 'out' : 'up'; }
+    else if (g === 1) k = 'soft';
+    else { e.s = 0; e.n = (e.n || 0) + 1; k = 'miss'; }
+  }
+  HR.fx[id] = [k, e.s || 0, g];
+  if (k === 'out') { delete HD.w[id]; HD.out = (HD.out || 0) + 1; if (!known.has(id)) { known.add(id); save(); } }
+  saveHD();
+}
+function hAct(a) {
+  if (lBusy) return;
+  if (a === 'close') { $('fsBack').click(); return; }
+  if (a === 'more' || a === 'free') { hStart(a === 'free'); hFocus = true; render(); $('view').scrollTop = 0; return; }
+  if (!HR || !HR.q.length) return;
+  const id = HR.q[0], x0 = byId(id); if (!x0) return;
+  const x = pv(x0);
+  if (a === 'say') { say(x.en); return; }
+  if (a === 'drop') { hdDrop(id); toast(`«${x0.w}» — больше не в трудных.`); if (!HR.items.length) hStart(); }
+  else if (HR.st === 0) {
+    if (a === 'flip') {
+      if (HR.flip) return;
+      HR.flip = true; hT = Date.now(); saveHR(); hFocus = true;
+      if (LS.voice) x0.own ? say(x0.w) : sayWord(x0.w);
+      flipAnim(renderHard); return;
+    }
+    if (a !== 'next' || !HR.flip || Date.now() - hT < 300) return;
+    HR.q.shift(); HR.flip = false; dayCard(id); hGo();
+  } else if (a === 'check' || a === 'skip') {
+    if (HR.res) return;
+    const ans = (HR.ans || '').trim(), gap = HR.st === 1, skip = a === 'skip';
+    if (!skip && !ans) { hFocus = true; render(); return; }
+    HR.warn = !skip && /[а-яё]/i.test(ans) && !/[а-яё]/i.test(x.en);
+    if (!HR.warn) {
+      const want = gap ? hWant(x) : '';
+      const r = skip ? { ok: false, skip: true } : gap ? CK.check(ans, want, null, true) : ckCard(ans, x);
+      if (gap && !skip && !r.ok && CK.check(ans, x.en, null, true).ok) r.ok = true;   // написал всё предложение
+      const near = gap && !skip && !r.ok && !HR.near ? hNear(x, ans, want) : '';
+      if (near) HR.near = near;
+      else {
+        r.ans = ans;
+        const f = HR.f[id] || (HR.f[id] = {});
+        if (!(HR.st in f)) {
+          r.firstTry = true;
+          const w = gap ? (r.ok ? 1 : 0) : hdWordIn(x, r);
+          f[HR.st] = w === 0 ? 0 : w < 0 || HR.hint ? 1 : 2;
+          if (!gap) {
+            const st = PS.stats[id] || [0, 0]; st[r.ok ? 0 : 1]++; PS.stats[id] = st; savePrac();
+            if (!skip) daySent();
+          }
+        }
+        HR.res = r; hT = Date.now();
+        if (PS.voice) say(x.en);
+      }
+    }
+  } else if (a === 'next' || a === 'over') {
+    if (!HR.res || Date.now() - hT < 300) return;
+    const r = HR.res;
+    if (a === 'over' && HR.st === 2 && !r.ok && !r.skip) {
+      if (r.firstTry) { HR.f[id][2] = HR.hint ? 1 : 2; const st = PS.stats[id]; if (st) { st[1]--; st[0]++; } }
+      const al = PS.alt[id] || []; if (r.key && !al.includes(r.key)) al.push(r.key);
+      PS.alt[id] = al; savePrac(); r.ok = true;
+    }
+    HR.q.shift();
+    if (!r.ok) HR.q.push(id);
+    if (HR.st === 2) hApply(id);
+    HR.res = null; HR.ans = ''; HR.hint = 0; HR.near = ''; HR.warn = false; hGo();
+  } else if (a === 'hint') HR.hint = ownBare(x) ? 2 : Math.min(2, HR.hint + 1);
+  else return;
+  saveHR(); hFocus = true; render();
+  if (a === 'next' || a === 'over' || a === 'drop') $('view').scrollTop = 0;
+}
+const hDots = s => `<span class="hdots" role="img" aria-label="Верно дней: ${s} из ${HD_DAYS}">${'●'.repeat(s)}${'○'.repeat(Math.max(0, HD_DAYS - s))}</span>`;
+const hDayN = n => n === 1 ? 'Остался 1 день' : `Осталось ${n} дня`;
+const HFX = {
+  out: () => 'Выучено — вышло из трудных', up: s => `Засчитано. ${hDayN(HD_DAYS - s)}`, soft: () => 'С подсказкой — счёт не изменился',
+  miss: () => 'Была ошибка — счёт сначала', free: (s, g) => g === 2 ? 'Верно' : g === 1 ? 'С подсказкой' : 'Была ошибка'
+};
+// Предложение с пропусками; после ответа на их месте — подчёркнутое слово.
+function hGapHtml(x, fill) {
+  let h = '', p = 0;
+  for (const [a, b] of hdGap(x)) { h += esc(x.en.slice(p, a)) + (fill ? `<b class="tk">${esc(x.en.slice(a, b))}</b>` : '<span class="gap" role="img" aria-label="пропуск">&nbsp;</span>'); p = b; }
+  return h + esc(x.en.slice(p));
+}
+function renderHard() {
+  const V = $('view'), foc = s => { if (hFocus) { hFocus = false; const b = V.querySelector(s); if (b) b.focus({ preventScroll: true }); } };
+  if (HR && HR.st < 3 && (HR.d !== dayNo() || !HR.q.length || !HD.w[HR.q[0]] || !byId(HR.q[0]))) hOpen();
+  $('fsTitle').textContent = 'Трудные слова';
+  $('fs').className = 'm-hard h' + (HR ? HR.st : 'x');
+  const all = hdList().length, due = hDue().length;
+  if (!HR) {
+    $('fsSub').textContent = all ? `${all} ${plural(all)}` : ''; $('fsBar').style.width = '0%';
+    V.innerHTML = all ? `<div class="pcard"><div class="meta">Трудные слова</div><div class="pru">На сегодня всё</div><div class="hint">Слово уходит из папки, когда ты верно ответил на него в ${HD_DAYS} разных дня. Приходи завтра.</div></div>
+      <div class="cardbtns"><button data-hd="close" class="know">К папкам</button><button data-hd="free">Ещё раз, без счёта</button></div>` : hEmpty() + '<div class="cardbtns"><button data-hd="close" class="know">К папкам</button></div>';
+    foc('[data-hd]'); return;
+  }
+  const total = HR.items.length;
+  if (HR.st > 2) {
+    const R = HR.items.map(id => [byId(id), HR.fx[id]]).filter(a => a[0] && a[1]), good = R.filter(a => a[1][2] === 2).length, out = R.filter(a => a[1][0] === 'out').length;
+    $('fsSub').textContent = 'Итоги'; $('fsBar').style.width = '100%';
+    const next = HR.free ? 0 : Math.min(due, HD_N);
+    V.innerHTML = `<div class="pcard"><div class="meta">Тренировка пройдена</div><div class="pru">${HR.free ? 'Без ошибок' : 'Засчитано'}: ${good} из ${R.length}</div>
+      <div class="hint">${out ? `Из трудных ${out === 1 ? 'вышло' : 'вышли'} ${out} ${plural(out)}: ${out === 1 ? 'оно отмечено «Знаю» и придёт' : 'они отмечены «Знаю» и придут'} на повторение.` : HR.free ? 'Это была тренировка без счёта.' : `Слово уходит из папки после ${HD_DAYS} засчитанных дней. Ошибка начинает счёт сначала.`}</div></div>
+      <div class="cardbtns">${next ? `<button data-hd="more" class="know">Ещё ${next} ${plural(next)}</button>` : ''}<button data-hd="close"${next ? '' : ' class="know"'}>${next ? 'На сегодня хватит' : 'К папкам'}</button></div>
+      <div class="list hlist">${R.map(([x, [k, s, g]]) => `<div class="item"><div class="hrow"><b lang="en">${esc(x.w)}</b>${k === 'free' ? '' : hDots(s)}</div><span class="tr">${esc(x.tr)}</span><span class="hfx ${g === 2 ? 'ok' : g ? '' : 'no'}">${HFX[k](s, g)}</span></div>`).join('')}</div>`;
+    foc('[data-hd]'); return;
+  }
+  const id = HR.q[0], x0 = byId(id), x = pv(x0), r = HR.res, gap = HR.st === 1;
+  const size = HR.st === 1 ? HR.items.filter(y => byId(y) && !hSkipGap(pv(byId(y)))).length : total, done = Math.max(0, size - HR.q.length);
+  const again = HR.st > 0 && HR.f[id] && HR.st in HR.f[id] && !r;
+  $('fsSub').textContent = `Шаг ${HR.st + 1} из 3 · ${['карточки', 'пропуски', 'фразы'][HR.st]}: ${done + 1} из ${size}`;
+  $('fsBar').style.width = (HR.st + (done + (r && r.ok ? 1 : 0)) / Math.max(1, size)) / 3 * 100 + '%';
+  if (HR.st === 0) {
+    const fl = HR.flip, ru = LS.dir === 'ru';
+    V.innerHTML = `<div class="lcard${fl ? ' back' : ''}"><div class="meta">Вспомни слово · верных дней ${hDots(HD.w[id].s || 0)}</div>${lFace(x0, fl, ru)}</div>
+      <div class="cardbtns lbtns">${fl ? '<button data-hd="next" class="know lflip">Дальше →</button>' : `<button data-hd="flip" class="know lflip">${ru ? 'Показать английский' : 'Показать перевод'}</button>`}</div>
+      <div class="clinks"><button data-hd="drop" class="linkbtn">Убрать из трудных</button><button data-voice class="linkbtn">Голос озвучки</button></div>`;
+    prefetchView(); foc(fl ? '[data-hd=next]' : '[data-hd=flip]'); return;
+  }
+  const word = `<div class="hint">Слово: <b lang="en">${esc(x.w)}</b> — ${esc(x.tr)}</div>`;
+  let h = `<div class="pcard"><div class="meta">${gap ? 'Вставь слово' : 'Переведи на английский'}${again ? ' · ещё раз' : ''}</div>
+    ${gap ? `<div class="pru" lang="en">${hGapHtml(x, !!r)}</div><div class="hru" lang="ru">${esc(x.ru)}</div>${r ? '' : `<div class="hint">Слово: ${esc(x.tr)}</div>`}`
+      : `<div class="pru" lang="ru">${esc(x.ru)}</div>`}
+    ${(!gap && HR.hint) || r ? (ownBare(x) ? '' : word) : ''}
+    ${!r && HR.hint > (gap ? 0 : 1) ? `<div class="mask" aria-label="Первые буквы">${esc(CK.mask(gap ? hWant(x) : x.en))}</div>` : ''}</div>`;
+  if (!r) {
+    const most = gap ? 1 : 2, hn = gap && !/\s/.test(hWant(x)) ? 'Первая буква' : gap || HR.hint || ownBare(x) ? 'Первые буквы' : 'Подсказка';
+    h += `${HR.warn ? '<p class="small hmsg" role="alert">Похоже, включена русская раскладка — переключи на английскую.</p>' : HR.near ? `<p class="small hmsg" role="alert">${HR.near === 'form' ? 'Слово верное, но здесь нужна другая форма. Попробуй ещё раз.' : 'Так тоже говорят, но сейчас учим другое слово. Попробуй ещё раз.'}</p>` : ''}
+      <textarea id="hAns" rows="${gap ? 1 : 2}" placeholder="${gap ? (hdGap(x).length > 1 ? 'Впиши оба слова' : 'Впиши слово') : 'Напиши перевод на английском и нажми Enter'}" aria-label="${gap ? 'Пропущенное слово' : 'Перевод на английском'}" lang="en" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done"></textarea>
+      <div class="cardbtns"><button data-hd="check" class="know">Проверить</button>${HR.hint < most ? `<button data-hd="hint">${hn}</button>` : ''}<button data-hd="skip">Не знаю</button></div>`;
+  } else {
+    const wordOk = !gap && !r.ok && !r.skip && hdWordIn(x, r) === 1;
+    const verdict = r.ok ? '✓ Верно!' : r.skip ? 'Вот правильный ответ' : wordOk ? '✗ Почти: само слово верное' : '✗ Неверно';
+    h += `<div class="res${r.ok ? '' : ' bad'}" role="status"><div class="verdict">${verdict}</div>
+      ${!r.ok && !r.skip ? `<div class="line"><span class="lbl">Твой ответ</span><span lang="en">${gap ? esc(r.ans) : CK.mark(r.ans, r.U, r.badU, 'x')}</span></div>` : ''}
+      <div class="line"><span class="lbl">Правильно</span><span lang="en">${gap ? `<b>${esc(hWant(x))}</b>` : r.R && !r.ok ? CK.mark(x.en, r.R, r.badR, 'm') : esc(x.en)}</span><button class="say" data-hd="say">Послушать</button></div>
+      ${!r.ok || !gap ? tnHtml(x) : ''}
+      ${r.ok && r.fixes && r.fixes.length ? `<div class="small">Засчитано, но не забудь апостроф: ${r.fixes.map(esc).join(', ')}</div>` : ''}
+      ${r.alt || r.also ? '<div class="small">Так тоже верно. В карточке — вариант выше.</div>' : ''}
+      ${!r.ok && x.note ? `<div class="note"><b>Как понимать:</b> ${esc(x.note)}</div>` : ''}
+      ${wordOk ? '<div class="small">Слово засчитано: ошибка в другом месте фразы.</div>' : ''}
+      ${!gap && !r.ok && !r.skip ? '<div class="small">Если перевёл верно, но другими словами, — жми «Я ответил правильно».</div>' : ''}</div>
+      <div class="cardbtns"><button data-hd="next" class="know">Дальше →</button>${!gap && !r.ok && !r.skip ? '<button data-hd="over">Я ответил правильно</button>' : ''}</div>`;
+  }
+  V.innerHTML = h;
+  if ($('hAns')) $('hAns').value = HR.ans || '';
+  foc(r ? '[data-hd=next]' : '#hAns');
+}
+const hEmpty = () => `<div class="ownempty"><p><b>Трудных слов пока нет.</b> Слово попадёт сюда само, если ошибёшься в нём дважды — в практикуме, заучивании, повторении или быстрой проверке. А на любой карточке есть кнопка «В трудные».</p></div>`;
+// Кнопка на карточке и в списке: добавить слово самому или убрать.
+function hToggle(id) {
+  const x = byId(id); if (!x) return;
+  if (HD.w[id]) hdDrop(id); else { hdAdd(id); saveHD(); }
+  render();
+  const b = document.querySelector('#view [data-ht]'); if (b) b.focus({ preventScroll: true });
+}
+const hSub = () => hLive() ? `Продолжить: шаг ${HR.st + 1} из 3` : hDue().length ? 'Карточка → пропуск → фраза' : HD && hdList().length ? 'На сегодня всё' : 'Пока пусто';
+function hTile() {
+  const n = hdList().length; if (!n) return '';
+  const due = hDue().length, live = hLive(), fin = !due && !live;
+  return `<button type="button" class="tdt tdx${fin ? ' full' : ''}" id="tdHard"><span class="l"><b>Трудные слова</b><span>${fin ? '✓ на сегодня всё' : live ? `шаг ${HR.st + 1} из 3` : `${n} ${plural(n)}`}</span></span><span class="go">${live ? 'Продолжить' : due ? 'Тренировать' : 'Ещё раз'}</span></button>`;
+}
+$('mHard').onclick = () => openFs('hard', 'mHard');
+document.addEventListener('keydown', e => {
+  if (!S.full || S.mode !== 'hard' || !HR || HR.st || HR.flip || e.key !== ' ' || (e.target.closest && e.target.closest('button,input,textarea,select'))) return;
+  e.preventDefault(); hAct('flip');
+});
+/* HARD-END */
 
 /* DAY-BEGIN — цель на день и серия */
 const GOALS = [['Лёгкая', 10, 5], ['Обычная', 20, 10], ['Плотная', 40, 20]];
@@ -5326,12 +5697,13 @@ function renderToday() {
   const note = live || due ? '' : `<p class="tdn">${nx ? `Повторять сегодня нечего. ${nx}` : 'Слова с отметкой «Знаю» будут приходить сюда на повторение: через день, потом всё реже.'}</p>`;
   const bk = bakAge(), remind = known.size >= 30 && (bk == null || bk >= 30);
   $('today').innerHTML = `<div class="tdh"><h2>Сегодня</h2><span class="str${n ? '' : ' no'}">${n ? dayTxt(n) : done ? '' : 'Выполни цель — начнётся серия'}</span></div>
-    <div class="tdg">${tile('tdCards', 'Карточки', c.ids.length, g[1], cGo)}${tile('tdSent', 'Фразы', c.s, g[2], sGo)}</div>
+    <div class="tdg">${tile('tdCards', 'Карточки', c.ids.length, g[1], cGo)}${tile('tdSent', 'Фразы', c.s, g[2], sGo)}${hTile()}</div>
     <div class="tdb">${note}<div class="tdw">${week}</div></div>
     ${tdSet ? `<div class="tdset"><p class="tdn" style="margin-bottom:8px">Карточки считаются в карточках, заучивании и повторении, фразы — в практикуме, проверочных и «На слух».</p><div class="lseg" role="group" aria-label="Цель на день">${GOALS.map((y, i) => `<button type="button" data-tg2="${i}"${i === DG.goal ? ' class="on"' : ''} aria-pressed="${i === DG.goal}">${i === DG.goal ? '✓ ' : ''}${y[0]}: ${y[1]} и ${y[2]}</button>`).join('')}</div></div>` : ''}
     <div class="clinks"><button type="button" class="linkbtn" id="tdGoal" aria-expanded="${tdSet}">${tdSet ? 'Готово' : 'Изменить цель'}</button>${remind ? '<button type="button" class="linkbtn" id="tdBak">Сохрани копию прогресса</button>' : ''}</div>`;
 }
 $('today').addEventListener('click', e => {
+  if (e.target.closest('#tdHard')) { if (!hLive() && !hDue().length) hStart(true); openFs('hard', 'tdHard'); return; }
   if (e.target.closest('#tdCards')) { openFs(revLive() || revDue().length ? 'rev' : 'card', 'tdCards'); return; }
   if (e.target.closest('#tdSent')) { sentOpen('tdSent'); return; }
   if (e.target.closest('#tdBak')) { bakShow(e.target.closest('#tdBak')); return; }
@@ -5393,7 +5765,7 @@ function eAct(a) {
       if (!(x.id in ER.first)) {
         if (!Object.keys(ER.first).length) ES.rn++;
         ES.seen[x.id] = ES.rn; ER.first[x.id] = r.ok; r.firstTry = true;
-        const st = ES.stats[x.id] || [0, 0]; st[r.ok ? 0 : 1]++; ES.stats[x.id] = st; saveES();
+        const st = ES.stats[x.id] || [0, 0]; st[r.ok ? 0 : 1]++; ES.stats[x.id] = st; saveES(); hdSent(x, r, 1, 'e');
         if (a === 'check') daySent();
       }
       ER.res = r; ER.t = Date.now(); stopVoice();
@@ -5401,7 +5773,7 @@ function eAct(a) {
   } else if (a === 'next' || a === 'over') {
     if (!x || !ER.res || Date.now() - ER.t < 300) return;
     if (a === 'over' && !ER.res.ok && !ER.res.skip) {
-      if (ER.res.firstTry) { ER.first[x.id] = true; const st = ES.stats[x.id]; if (st) { st[1]--; st[0]++; } saveES(); }
+      if (ER.res.firstTry) { hdBack(x.id); ER.first[x.id] = true; const st = ES.stats[x.id]; if (st) { st[1]--; st[0]++; } saveES(); }
       ER.res.ok = true;
     }
     ER.q.shift();
@@ -5463,7 +5835,7 @@ function renderEar() {
 
 /* BAK-BEGIN — копия прогресса: файл, из которого всё восстанавливается */
 const BK_KEYS = ['core-known', 'core-own', 'core-rep', 'core-pos', 'core-hist', 'core-quiz', 'core-prac', 'core-round', 'core-learn', 'core-lround', 'core-order', 'core-tnmet',
-  'core-srs', 'core-rev', 'core-day', 'core-ear', 'core-eround', 'core-qt', 'rd-pos', 'rd-fs', 'tn-alt', 'tn-ist', 'tn-res', 'tn-round'];
+  'core-srs', 'core-rev', 'core-day', 'core-ear', 'core-eround', 'core-hard', 'core-hround', 'core-qt', 'rd-pos', 'rd-fs', 'tn-alt', 'tn-ist', 'tn-res', 'tn-round'];
 const BK_APP = 'english-core';
 let bakFrom = null, bakIn = null;
 const bakAge = () => { const t = +(localStorage.getItem('core-bk') || 0); return t ? Math.floor((Date.now() - t) / 864e5) : null; };
@@ -5603,6 +5975,7 @@ window.CORE_OWN = {
   del(id) { OF.id = id; OF.del = true; delOwn(); OF.id = null; }
 };
 srsSync();
+if (hdNew) hdSeed();
 
 
 { const n = W.filter(x => !x.own).length; $('cnt').textContent = `${n} ${plural(n)}`; }

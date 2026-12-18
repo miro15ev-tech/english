@@ -1,6 +1,6 @@
 // Работа без интернета: всё приложение лежит в кэше телефона.
 // Версия меняется при каждой сборке — тогда телефон сам скачает обновление.
-const CACHE = 'english-core-c8fb52042e';
+const CACHE = 'english-core-cd34aa0d1f';
 const FONTS = 'fonts-v1';
 const BOOKS = 'books-c49c1e9abd';
 const AUDIO = 'audio-ccdabcc74e';
