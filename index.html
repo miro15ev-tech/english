@@ -182,6 +182,46 @@ html.lib-open,html.lib-open body{overflow:hidden}
 #rdText p{margin:0 0 .9em}
 #rdText .rdmeta{font:15px/1.4 Inter,sans-serif;color:var(--mut);margin:8px 0 0}
 #rdText .rderr{font-family:Inter,sans-serif;color:var(--red)}
+.gw{margin:0 0 20px;padding:0;border:1px solid var(--line);border-radius:14px;background:var(--card);font:16px/1.4 Inter,sans-serif}
+.gw[hidden]{display:none}
+.gwh{display:flex;align-items:center;gap:10px;width:100%;min-height:50px;border:0;background:none;padding:0 14px;text-align:left;border-radius:14px}
+.gwh b{font:700 17px/1.2 Rubik,sans-serif}
+.gwh span{margin-left:auto;font-size:14px;color:var(--mut);white-space:nowrap}
+.gwh svg{flex:none;width:20px;height:20px;transition:transform .2s}
+.gw.open .gwh svg{transform:rotate(180deg)}
+.gwb{padding:0 14px 14px}
+#rdText .gw p{margin:0 0 8px}
+.gw ul{list-style:none;margin:0 0 12px;padding:0}
+.gw li{display:flex;align-items:center;gap:12px;padding:7px 0;border-top:1px solid var(--line)}
+.gw li>div{flex:1;min-width:0;display:flex;flex-direction:column;overflow-wrap:anywhere}
+.gw li b{font:600 18px/1.25 Literata,Georgia,serif}
+.gw li i{font-size:13px;color:var(--mut);font-style:normal}
+.gw li.k div{opacity:.5}
+.gws{flex:none;width:44px;height:44px;min-height:0;padding:0;border-radius:50%;display:grid;place-items:center;background:var(--bg)}
+.gws svg{width:21px;height:21px}
+.gws.playing{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.gwk{flex:none;min-height:44px;padding:0 12px;font-size:14px;background:var(--bg)}
+.gwk[aria-pressed=true]{color:var(--ok);border-color:var(--ok);font-weight:600}
+.gwa{display:flex;flex-wrap:wrap;gap:8px}
+.gwa button{flex:1 1 auto;min-height:48px;background:var(--bg)}
+.gwa .pri{background:var(--red);border-color:var(--red);color:#fff;font-weight:600}
+.gw .linkbtn{min-height:44px;margin:0 0 8px}
+.gwn{font-size:14px;color:var(--mut)}
+/* Проверка: вопрос и объяснение занимают одно место, страница не прыгает */
+.gwq{display:flex;flex-direction:column;gap:10px;min-height:352px;border-top:1px solid var(--line);padding-top:12px}
+.gwc{font-size:14px;color:var(--mut)}
+.gww{display:flex;align-items:center;gap:12px}
+.gww b{font:600 27px/1.15 Literata,Georgia,serif;overflow-wrap:anywhere}
+.gwo{display:grid;gap:8px;margin-top:auto}
+.gwo button{min-height:52px;padding:7px 14px;text-align:left;line-height:1.25;background:var(--bg);overflow-wrap:anywhere}
+.gwq .gwa{margin-top:auto}
+.gwq .v{font:700 21px/1.2 Rubik,sans-serif;margin:0 0 8px}
+.gwq .v.ok{color:var(--ok)}.gwq .v.bad{color:var(--red)}
+.gwe{font:17px/1.5 Literata,Georgia,serif}
+.gwe b{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:4px}
+.gwm2 li{display:block}
+.gwm{text-decoration:underline dotted 2px;text-decoration-color:var(--mut);text-underline-offset:.28em}
+@media (max-width:360px){.gw li{gap:8px}.gwk{padding:0 8px}.gwh{gap:6px;padding:0 10px}.gwb{padding:0 10px 12px}}
 ::highlight(rdw){background-color:#ffe27a;color:#111}
 .rdnav{max-width:68ch;margin:22px auto 0;padding:0 20px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .rdnav .next{background:var(--red);border-color:var(--red);color:#fff;margin-left:auto}
@@ -721,7 +761,7 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 
 <section id="books"><div class="wrap">
 <h2>Книги с переводом</h2>
-<p class="lead">26 книг по уровням — от простого пересказа «Волшебника страны Оз» до «Острова сокровищ», «Дракулы» и «Шерлока Холмса». Нажми на слово — увидишь перевод, а кнопка «В мои слова» сделает из него карточку. Выдели фразу или предложение — переведётся целиком. Место, где ты остановился, запоминается.</p>
+<p class="lead">26 книг по уровням — от простого пересказа «Волшебника страны Оз» до «Острова сокровищ», «Дракулы» и «Шерлока Холмса». Нажми на слово — увидишь перевод, а кнопка «В мои слова» сделает из него карточку. Выдели фразу или предложение — переведётся целиком. Перед главой приложение покажет незнакомые слова из неё. Место, где ты остановился, запоминается.</p>
 <div class="bkstrip" id="bkStrip" aria-label="Книги"></div>
 <button class="start" id="openLib"><span class="sn">Открыть библиотеку</span><span class="ss">Полки A1–C1 и свои книги в PDF</span></button>
 </div></section>
@@ -4351,7 +4391,7 @@ function recUrl(k) {
 }
 // Кнопка-динамик подсвечена, пока звучит (и пока скачивается запись).
 let vBtn = null, vCur = null;
-document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('.sayb, .sayl, .eslow, #vTest'); if (b) vBtn = b; }, true);
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('.sayb, .sayl, .eslow, .gws, #vTest'); if (b) vBtn = b; }, true);
 function vMark(b) { if (vCur && vCur !== b) vCur.classList.remove('playing'); vCur = b || null; if (b) b.classList.add('playing'); }
 function vDone(tok) { if (tok === aTok && vCur) { vCur.classList.remove('playing'); vCur = null; } }
 AEL.addEventListener('ended', () => vDone(aTok));
@@ -7961,7 +8001,7 @@ $('mCol').onclick = () => openFs('col', 'mCol');
 /* COL-END */
 /* BAK-BEGIN — копия прогресса: файл, из которого всё восстанавливается */
 const BK_KEYS = ['core-known', 'core-own', 'core-rep', 'core-pos', 'core-hist', 'core-quiz', 'core-prac', 'core-round', 'core-learn', 'core-lround', 'core-order', 'core-tnmet',
-  'core-srs', 'core-rev', 'core-day', 'core-ear', 'core-eround', 'core-oral', 'core-oround', 'core-hard', 'core-hround', 'core-col', 'core-cround', 'core-qt', 'rd-pos', 'rd-fs', 'tn-alt', 'tn-ist', 'tn-res', 'tn-round'];
+  'core-srs', 'core-rev', 'core-day', 'core-ear', 'core-eround', 'core-oral', 'core-oround', 'core-hard', 'core-hround', 'core-col', 'core-cround', 'core-qt', 'rd-pos', 'rd-fs', 'rd-gw', 'tn-alt', 'tn-ist', 'tn-res', 'tn-round'];
 const BK_APP = 'english-core';
 let bakFrom = null, bakIn = null;
 const bakAge = () => { const t = +(localStorage.getItem('core-bk') || 0); return t ? Math.floor((Date.now() - t) / 864e5) : null; };
@@ -7988,7 +8028,7 @@ function bakParse(txt) {
     const v = b.data[k];
     if (['core-known', 'core-order', 'core-tnmet'].includes(k) ? strs(v)
       : k === 'core-own' ? Array.isArray(v) && v.every(o => obj(o) && typeof o.id === 'string' && typeof o.w === 'string' && typeof o.tr === 'string')
-      : k === 'rd-fs' ? typeof v === 'number' : k.startsWith('core-') || k === 'rd-pos' ? v === null || obj(v) : true) out[k] = v;
+      : k === 'rd-fs' ? typeof v === 'number' : k.startsWith('core-') || k === 'rd-pos' || k === 'rd-gw' ? v === null || obj(v) : true) out[k] = v;
   }
   return out['core-known'] || out['core-own'] ? { app: BK_APP, v: 1, t: +b.t || 0, data: out } : null;
 }
@@ -8180,6 +8220,284 @@ document.addEventListener('click', e => {
   if (b && (b.closest('#bkStrip') || b.closest('#libView'))) openBook(b.dataset.b);
 });
 
+/* GW-BEGIN — слова перед главой: незнакомые слова, короткая проверка, подчёркивание в тексте */
+// words.json: { книга: { глава: [[слово, перевод, формы в тексте, абзац, место в нём, второе чтение]] } }
+let gwD = null, gwP = null;
+const gwLoad = () => gwP || (gwP = fetch('words.json').then(r => r.ok ? r.json() : null).then(j => gwD = j && j.b ? j.b : null).catch(() => { gwP = null; return null; }));
+// off — выключено в настройках, k — слова с отметкой «Знаю», d — главы, где слова уже посмотрели.
+const GW = (() => {
+  const g = store.get('rd-gw', {}), o = g && typeof g === 'object' && !Array.isArray(g) ? g : {}, d = {};
+  if (o.d && typeof o.d === 'object') for (const b in o.d) if (Array.isArray(o.d[b])) d[b] = o.d[b].filter(Number.isInteger);
+  return { off: !!o.off, k: Array.isArray(o.k) ? o.k.filter(x => typeof x === 'string') : [], d };
+})();
+const gwSave = () => store.set('rd-gw', GW);
+let gw = null; // { b, c, own, all, hid, open, full, q, add }
+const GWSPK = $('tpSay').innerHTML;
+const gwWord = n => n % 10 === 1 && n % 100 !== 11 ? 'слово' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'слова' : 'слов';
+const gwKnown = w => GW.k.includes(w);
+const gwSay = x => { if (window.CORE_SAY) window.CORE_SAY(x.w + (x.v ? '..' : '.')); };
+const gwItems = a => (a || []).map(([w, tr, f, p, o, v]) => ({ w, tr, f: f.split('|'), p, o, v }));
+const gwTitle = () => R.data && R.data.chapters.length < 2 ? 'Слова перед чтением' : ({ 'Глава': 'Слова перед главой', 'Рассказ': 'Слова перед рассказом', 'Басня': 'Слова перед басней', 'Сказка': 'Слова перед сказкой', 'Часть': 'Слова перед частью' }[R.book.u] || 'Слова перед чтением');
+// Форма, по которой слово сразу не узнать: bore у bear, mice у mouse.
+const gwForm = x => { if (/ /.test(x.w)) return ''; const f = x.f[0].toLowerCase(), w = x.w.toLowerCase(); return f !== w && !f.startsWith(w.slice(0, Math.max(3, w.length - 1))) ? x.f[0] : ''; };
+
+/* Свои книги: слова, которые чаще всего повторяются в разделе и которых нет в тренажёре */
+const GW_STOP = new Set('into down upon such shall himself though going round till herself against along rather whole cannot indeed perhaps among amongst used least whom towards yourself themselves ourselves myself either able certainly within hardly added itself longer none several nearly outside inside beside besides ought neither toward beyond below further whatever usual likely everybody anybody somebody thus third above fact present certain forward case point large less other others another each every both many much more most some than then them they there these those this that with without from have been being were which while would could should might must will also only very just over under about after again because before between during until where when what your yours their theirs ours mine does doing done made make making same here even ever never always often however therefore although whereas whether onto upward downward following followed follows using uses based including included includes per etc'.split(' '));
+// Неправильные формы вне списков: сервис без начальной формы переводит их плохо.
+const GW_IRR = new Set('struck sprang sprung rose risen arose shook shaken swung flung clung hung laid lain bent bound wound sank sunk drawn drew torn tore worn wore sworn swore woke crept slid bore borne spun dug fled lit swept leapt knelt sought strode strove stole stolen trod wove woven wept dealt burnt spilt split shed spread thrust shrank withdrew overcame'.split(' '));
+// Готовые переводы из всех книг библиотеки: форма → слово с самым частым переводом.
+let gwI = null;
+function gwAny(f) {
+  if (!gwD) return null;
+  if (!gwI) {
+    const n = new Map(); gwI = new Map();
+    for (const b in gwD) for (const c in gwD[b]) for (const x of gwItems(gwD[b][c])) {
+      if (/ /.test(x.w) || /просторечие|старое значение|о снастях|о ветре/.test(x.tr)) continue;
+      const k = x.w + '|' + x.tr, e = n.get(k) || { w: x.w, tr: x.tr, v: x.v, n: 0, f: new Set([x.w]) };
+      e.n++; for (const y of x.f) e.f.add(y.toLowerCase()); n.set(k, e);
+    }
+    for (const e of n.values()) for (const y of e.f) { const o = gwI.get(y), s = e.n + (e.w === y ? 1000 : 0); if (!o || s > o.s) gwI.set(y, { w: e.w, tr: e.tr, v: e.v, s }); }
+  }
+  return gwI.get(f) || null;
+}
+let gwO = { id: '', seen: null, lists: [] };
+const gwLook = new Map(), gwTest = w => { if (!gwLook.has(w)) gwLook.set(w, GW_STOP.has(w) || !!dictLook(w) || (GW_IRR.has(w) && !gwAny(w))); return gwLook.get(w); };
+function gwOwn(c) {
+  if (gwO.id !== R.book.id) gwO = { id: R.book.id, seen: new Set(), lists: [] };
+  for (let i = gwO.lists.length; i <= c; i++) {
+    const ch = R.data.chapters[i], cnt = new Map(); let n = 0;
+    (Array.isArray(ch && ch.p) ? ch.p : []).forEach((t, p) => {
+      for (const m of String(t).matchAll(/[A-Za-z][A-Za-z'’-]*/g)) {
+        n++;
+        // Только строчные: имена, сокращения и обрывки через дефис не берём.
+        if (m[0].length < 4 || /[^a-z]/.test(m[0]) || gwTest(m[0])) continue;
+        const e = cnt.get(m[0]); if (e) e.n++; else cnt.set(m[0], { n: 1, p, o: m.index });
+      }
+    });
+    const by = new Map();
+    for (const [w, e] of cnt) {
+      let a = gwAny(w), b = a && a.w;
+      if (!a) {
+        const c = [/ies$/.test(w) && w.slice(0, -3) + 'y', /(s|sh|ch|x|z)es$/.test(w) && w.slice(0, -2), /[^s]s$/.test(w) && w.slice(0, -1), /ied$/.test(w) && w.slice(0, -3) + 'y',
+          /([b-df-hj-np-tv-z])\1ed$/.test(w) && w.slice(0, -3), /ed$/.test(w) && w.slice(0, -2), /ed$/.test(w) && w.slice(0, -1),
+          /([b-df-hj-np-tv-z])\1ing$/.test(w) && w.slice(0, -4), /ing$/.test(w) && w.slice(0, -3), /ing$/.test(w) && w.slice(0, -3) + 'e'].filter(Boolean);
+        if (c.some(x => GW_STOP.has(x))) continue;
+        const k = c.find(x => cnt.has(x) || gwAny(x)); a = k && gwAny(k); b = a ? a.w : k || w;
+        // Начальной формы нигде нет — перевод такой формы получится плохим.
+        if (!k && /(ed|ing)$/.test(w)) continue;
+      }
+      const g = by.get(b) || { w: b, tr: a ? a.tr : '', v: a && a.v, f: [], n: 0, p: e.p, o: e.o };
+      if (e.p < g.p || (e.p === g.p && e.o <= g.o)) { g.p = e.p; g.o = e.o; g.f.unshift(w); } else g.f.push(w);
+      g.n += e.n; by.set(b, g);
+    }
+    const take = n < 250 ? 3 : n < 450 ? 4 : n < 800 ? 5 : n < 1200 ? 6 : 8;
+    const L = [...by.values()].filter(g => g.n > 1 && !gwO.seen.has(g.w)).sort((a, b) => b.n - a.n).slice(0, take).sort((a, b) => a.p - b.p || a.o - b.o);
+    for (const g of L) gwO.seen.add(g.w);
+    gwO.lists.push(L);
+  }
+  return gwO.lists[c];
+}
+// Переводы для своей книги приходят по одному, как при нажатии на слово.
+async function gwFetch() {
+  const my = gw; if (!my || !my.own || my.ld) return;
+  my.ld = true; let i = 0; const L = my.all.filter(x => !x.tr);
+  for (const x of L) x.er = '';
+  const run = async () => {
+    while (i < L.length) {
+      const x = L[i++];
+      try { const v = (await viaMyMemory(x.w)).trim().replace(/[.]$/, ''); x.tr = /^[А-ЯЁ]{2}/.test(v) ? v : v.charAt(0).toLowerCase() + v.slice(1); }
+      catch (e) { x.er = MM_ERR[e && e.code] || MM_ERR.net; }
+      if (gw === my && !my.q) gwPaint();
+    }
+  };
+  await Promise.all([run(), run(), run()]);
+  my.ld = false; if (gw === my && !my.q) gwPaint();
+}
+
+/* ---------- блок под заголовком ---------- */
+function gwInit(c) {
+  const b = R.book, own = !!b.own;
+  const all = own ? (inClaude() ? [] : gwOwn(c)) : gwItems(gwD && gwD[b.id] && gwD[b.id][c]);
+  gw = { b: b.id, c, own, all, hid: all.filter(x => gwKnown(x.w)).map(x => x.w), open: false, full: false, q: null, add: 0 };
+}
+const gwDone = () => (GW.d[gw.b] || []).includes(gw.c);
+const gwLive = () => gw.all.filter(x => !gwKnown(x.w));
+function gwSeen() { if (gwDone()) return; (GW.d[gw.b] = GW.d[gw.b] || []).push(gw.c); gwSave(); }
+function gwPaint() {
+  const el = $('gw'); if (!el || !gw) return;
+  el.hidden = GW.off || !gw.all.length;
+  if (el.hidden) { el.innerHTML = ''; return; }
+  const n = gwLive().length, t = gwTitle();
+  const head = `<button type="button" class="gwh" data-gw="tog" aria-expanded="${gw.open}"><b>${t}</b><span>${n ? `${n} ${gwWord(n)}` : 'все знаешь'}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`;
+  el.className = 'gw' + (gw.open ? ' open' : '');
+  el.innerHTML = head + (gw.open ? `<div class="gwb">${gw.q ? gwAsk() : gwList()}</div>` : '');
+}
+function gwList() {
+  const L = gw.full ? gw.all : gw.all.filter(x => !gw.hid.includes(x.w)), h = gw.all.length - L.length, er = gw.all.find(x => x.er && !x.tr);
+  return (L.length ? `<ul>${L.map(x => {
+    const k = gwKnown(x.w), f = gwForm(x);
+    return `<li${k ? ' class="k"' : ''}><button type="button" class="gws" data-gwp="${esc(x.w)}" aria-label="Послушать ${esc(x.w)}">${GWSPK}</button><div><b lang="en">${esc(x.w)}</b>${f ? `<i>в тексте: <span lang="en">${esc(f)}</span></i>` : ''}<span class="gwt">${x.tr ? esc(x.tr) : x.er ? '—' : 'перевожу…'}</span></div><button type="button" class="gwk" data-gwk="${esc(x.w)}" aria-pressed="${k}" aria-label="Знаю слово ${esc(x.w)}">${k ? '✓ Знаю' : 'Знаю'}</button></li>`;
+  }).join('')}</ul>` : '') +
+    (h ? `<button type="button" class="linkbtn" data-gw="full">Уже знаешь: ${h} — показать</button>` : '') +
+    (er && !gw.ld ? `<p class="gwn">${esc(er.er)} <button type="button" class="linkbtn" data-gw="again">Ещё раз</button></p>` : '') +
+    `<div class="gwa">${gwLive().filter(x => x.tr).length > 1 ? '<button type="button" class="pri" data-gw="quiz">Проверить себя</button>' : ''}<button type="button" data-gw="read">Читать</button></div>`;
+}
+
+/* ---------- короткая проверка: слово → четыре перевода ---------- */
+// Из подписи берём только русскую часть: «to be fond of — любить» → «любить».
+function gwRu(tr) {
+  const a = tr.replace(/\s*\([^)]*[A-Za-z][^)]*\)/g, '').split(';').map(p => (/[A-Za-z]/.test(p) ? p.split('—').slice(1).join('—') : p).trim()).filter(Boolean);
+  return a.join('; ') || tr;
+}
+// Слова с близким смыслом не попадают в варианты друг к другу.
+const GWSYN = ["startle frighten alarm frightened","horrible horrid hideous dreadful awful frightful fearful monstrous horribly dreadfully","swift rapid quick prompt swiftly rapidly quickly hastily speedily hasten haste rush","immediately instantly presently suddenly sudden immediate","enormous huge immense vast mighty","odd queer peculiar singular curious remarkable unusual mysterious weird","merry jolly cheerful gay hearty","weep sob moan groan howl","yell scream shriek howl roar exclaim growl snarl","sorrow grief misery woe melancholy despair distress grieve wretched miserable unfortunate","foolish silly stupid dull absurd fool","gaze peer peep glare behold glimpse perceive","murmur mutter grumble","anger rage fury indignation resentment fierce","terror dread fright fear","creep crawl prowl slide","leap bound hop skip","tremble shiver shudder quiver shake flutter twitch stagger sway rock","wood jungle thicket","hut cottage cabin inn tavern","seize grasp snatch clutch cling snap","fling toss cast scatter","pistol gun musket shot","path track trail lane passage corridor","implore plead pray request urge induce","astonish surprise astonishment astonished amazement puzzle puzzled","delightful charming pleasant pleasing splendid handsome agreeable glorious","branch stalk trunk","robe cloak","bold brave","cruel savage fierce wicked evil violent","weary faint","vanish fade","desire inclination","thief robber pirate","boat skiff raft launch","sack bundle parcel trunk basket purse","spade shovel rake tool","hollow hole cave valley","gentle tender soft delicate gently softly","inquire inquiry demand","foe enemy rival","lane avenue","deceive trick humbug","scarce scarcely","guard shelter preserve","conceal bury secret secrecy","collect gather mass heap pile","vex tease trouble provoke disturb offend torture abuse","sword spear","grave tomb bury funeral","dine supper meal feast","comprehend grasp","gratitude thankful","satisfaction pleasure delight joy enjoyment content satisfied","pride vanity","beast creature monster","dead perish","stream pond pool lagoon","cliff rock peak mount slope","ray gleam glow shine glitter twinkle flash","whip lash beat stroke slap blow punish thrust tap thump bang","grieve weep","destroy crush spoil mar","quarrel fight dispute battle war","obtain receive gain","relate inform remark declare announce pronounce utter","tale romance","owner host possess possession property","polite civil politeness civility politely","clever wise smart cunning wit intelligence","reflect recollect recall reflection recollection","scent sniff","cease linger","fat plump stout thick","lean thin","evident plain plainly visible","occasionally seldom","nod bow bend stoop lean kneel","aid assist assistance","injure wound harm mischief","damp wet","twilight dawn sunset sunrise gloom shade shadow","flame blaze burn torch lantern candle","rug carpet","sailor seaman crew","drag haul jerk","bloom blossom","command obey","piece lump patch rag strip","bell ring","fault sin","companion mate fellow comrade partner","deed act","delighted cheerful","adore worship","dislike despise contempt scornfully disgust","eager eagerly keen keenly impatient impatiently impatience","shore coast","rope string thread chain","pole stick stake post pillar club","roast boil","nurse nursery maid servant housekeeper","accompany attend","notion principle theory","marsh meadow plain","resolve resolution determined","submit yield","honest sincere","solemn solemnly gravely grave","stroll straggle","intention intend","fate fortune","amount sum","trade profession"].map(x => x.split(' '));
+const gwStems = t => gwRu(t).toLowerCase().split(/[^а-яё]+/).filter(x => x.length > 3).map(x => x.slice(0, 5));
+const gwVerb = t => /(ть|ти|чь)(ся|сь)?$/.test(gwRu(t).replace(/\s*\(.*?\)/g, '').split(/[,;]/)[0].trim().split(' ')[0]);
+const gwClash = (a, b) => a.w === b.w || GWSYN.some(s => s.includes(a.w) && s.includes(b.w)) || gwStems(a.tr).some(s => gwStems(b.tr).includes(s)) || gwRu(a.tr) === gwRu(b.tr);
+const gwMix = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+function gwOpts(x) {
+  const bk = gwD && gwD[gw.own ? 'alice' : gw.b] || {}, near = [];
+  for (const c of Object.keys(bk).sort((a, b) => Math.abs(a - gw.c) - Math.abs(b - gw.c))) { if (+c !== gw.c || gw.own) near.push(...gwItems(bk[c])); if (near.length > 60) break; }
+  if (near.length < 12 && gwD) for (const b of ['alice', 'secret-garden']) for (const c in gwD[b] || {}) near.push(...gwItems(gwD[b][c]));
+  const v = gwVerb(x.tr), kind = y => gwVerb(y.tr) === v, mine = gwMix(gw.all.filter(y => y.tr)), out = [];
+  for (const y of [...mine.filter(kind), ...gwMix(near.filter(kind).slice(0, 40)), ...mine, ...near]) {
+    if (out.length > 2) break;
+    if (!gwClash(x, y) && !out.some(z => gwClash(z, y))) out.push(y);
+  }
+  return gwMix([x, ...out]);
+}
+function gwStart() {
+  const L = gwMix(gwLive().filter(x => x.tr)); if (L.length < 2) return;
+  gw.q = { L, n: L.length, i: 0, ok: 0, bad: [], op: gwOpts(L[0]), a: null }; gw.add = 0;
+}
+const gwAt = (s, f) => { let i = -1; while ((i = s.indexOf(f, i + 1)) >= 0) if (!/[A-Za-z]/.test(s[i - 1] || '') && !/[A-Za-z]/.test(s[i + f.length] || '')) return i; return -1; };
+// Предложение из главы, где слово встречается первый раз.
+function gwSent(x) {
+  const m = $('rdText').querySelector(`[data-gwm="${CSS.escape(x.w)}"]`); if (!m) return '';
+  const r = document.createRange(); r.selectNodeContents(m);
+  const s = sentAt(r); if (!s) return '';
+  const f = m.textContent, i = gwAt(s, f);
+  return i < 0 ? esc(s) : esc(s.slice(0, i)) + '<b>' + esc(f) + '</b>' + esc(s.slice(i + f.length));
+}
+function gwAsk() {
+  const q = gw.q, x = q.L[q.i];
+  if (!x) {
+    const miss = q.bad, O = window.CORE_OWN, fresh = O ? miss.filter(y => !O.has(y.w)) : [];
+    return `<div class="gwq"><div class="v ${miss.length ? '' : 'ok'}">${miss.length ? `С первого раза: ${q.ok} из ${q.n}` : 'Всё верно!'}</div>` +
+      (miss.length ? `<p>Эти слова дались не сразу:</p><ul class="gwm2">${miss.map(y => `<li><b lang="en">${esc(y.w)}</b> — ${esc(y.tr)}</li>`).join('')}</ul>` : '<p>Теперь эти слова встретятся тебе в тексте — они подчёркнуты точками.</p>') +
+      (gw.add ? `<p class="gwn" role="status">✓ Добавлено в «Мои слова»: ${gw.add}. Завтра придут на повторение.</p>` : '') +
+      `<div class="gwa"><button type="button" class="pri" data-gw="read">Читать</button>${fresh.length ? `<button type="button" data-gw="add">+ В мои слова${fresh.length > 1 ? ` (${fresh.length})` : ''}</button>` : ''}</div></div>`;
+  }
+  const top = `<div class="gwc">${q.i < q.n ? `${q.i + 1} из ${q.n}` : 'Ещё раз'}</div><div class="gww"><button type="button" class="gws" data-gwp="${esc(x.w)}" aria-label="Послушать слово">${GWSPK}</button><b lang="en">${esc(x.w)}</b></div>`;
+  if (!q.a) return `<div class="gwq">${top}<div class="gwo">${q.op.map((y, i) => `<button type="button" data-gwo="${i}">${esc(gwRu(y.tr))}</button>`).join('')}</div></div>`;
+  const ok = q.a === x, s = gwSent(x), f = gwForm(x);
+  return `<div class="gwq">${top}<div class="gwx"><div class="v ${ok ? 'ok' : 'bad'}" role="status">${ok ? 'Верно' : 'Неверно'}</div><p><b lang="en">${esc(x.w)}</b> — ${esc(x.tr)}</p>` +
+    (ok ? '' : `<p class="gwn">«${esc(gwRu(q.a.tr))}» — это <b lang="en">${esc(q.a.w)}</b>. Слово ещё вернётся.</p>`) +
+    (f ? `<p class="gwn">В тексте: <span lang="en">${esc(f)}</span></p>` : '') + (s ? `<p class="gwe" lang="en">${s}</p>` : '') +
+    `</div><div class="gwa"><button type="button" class="pri" data-gw="next">${q.i + 1 < q.L.length ? 'Следующее слово' : 'Итог'}</button></div></div>`;
+}
+function gwAdd() {
+  const O = window.CORE_OWN; if (!O || !gw.q) return;
+  for (const x of gw.q.bad) {
+    if (O.has(x.w)) continue;
+    const m = $('rdText').querySelector(`[data-gwm="${CSS.escape(x.w)}"]`); let en = '';
+    if (m) { const r = document.createRange(); r.selectNodeContents(m); en = sentAt(r); }
+    const id = O.add({ w: x.w, tr: x.tr, en, src: gwSrc() }); gw.add++;
+    if (en && !inClaude()) viaMyMemory(en).then(v => O.set(id, { ru: v }), () => {});
+  }
+}
+const gwSrc = () => R.book ? (R.book.ru && !R.book.own ? R.book.ru : R.book.t).slice(0, 40) : '';
+
+/* ---------- подчёркивание в тексте ---------- */
+const gwPs = () => $('rdText').querySelectorAll(':scope > p:not(.rdmeta)');
+function gwMark() {
+  for (const m of $('rdText').querySelectorAll('[data-gwm],[data-gwf]')) { const p = m.parentNode; m.replaceWith(...m.childNodes); p.normalize(); }
+  if (!gw || GW.off) return;
+  const P = [...gwPs()], esc1 = f => f.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const wrap = (p, o, len, w, main) => {
+    const tw = document.createTreeWalker(p, NodeFilter.SHOW_TEXT); let n, at = 0;
+    while ((n = tw.nextNode()) && at + n.length <= o) at += n.length;
+    if (!n || o - at + len > n.length) return;
+    const r = document.createRange(); r.setStart(n, o - at); r.setEnd(n, o - at + len);
+    const s = document.createElement('span'); s.dataset[main ? 'gwm' : 'gwf'] = w; s.className = gwKnown(w) ? '' : 'gwm'; r.surroundContents(s);
+  };
+  const T0 = P.map(p => p.textContent);
+  for (const x of gw.all) {
+    const t = T0[x.p]; if (t == null) continue;
+    const f = x.f.find(v => t.substr(x.o, v.length) === v && !/[A-Za-z]/.test(t[x.o + v.length] || ''));
+    if (f) wrap(P[x.p], x.o, f.length, x.w, true);
+    // Перевод сверен с одним местом, но впервые слово могло встретиться раньше — подчёркиваем и там.
+    const re = new RegExp(`(^|[^A-Za-z'’-])(${x.f.map(esc1).join('|')})(?![A-Za-z-])`);
+    for (let i = 0; i <= x.p; i++) {
+      const m = re.exec(T0[i]), o = m && m.index + m[1].length; if (!m) continue;
+      if (i < x.p || o < x.o) wrap(P[i], o, m[2].length, x.w, false);
+      break;
+    }
+  }
+}
+// Перевод из этих списков — для окна по нажатию: сначала слова этой главы, потом остальных глав книги.
+function gwFind(text, range) {
+  if (!gw) return null;
+  const t = text.replace(/’/g, "'").replace(/'s$/, ''), l = t.toLowerCase(), hit = L => L.find(x => x.tr && (x.w === l || x.f.some(f => f === t || f.toLowerCase() === l)));
+  const n = range && range.startContainer, m = n && n.parentElement && n.parentElement.closest('[data-gwm]');
+  if (m) { const x = gw.all.find(y => y.w === m.dataset.gwm); if (x && x.tr) return { x, sure: true, here: true }; }
+  let x = hit(gw.all); if (x) return { x, sure: false, here: true };
+  const a = gwAny(l), any = a && !/[A-Z]/.test(t.slice(1)) ? { x: { w: a.w, tr: a.tr, v: a.v, f: [t] }, sure: false, here: false, any: true } : null;
+  if (gw.own || !gwD || !gwD[gw.b]) return any;
+  const bk = gwD[gw.b];
+  for (const c of Object.keys(bk).sort((a, b) => Math.abs(a - gw.c) - Math.abs(b - gw.c))) { x = hit(gwItems(bk[c])); if (x) return { x, sure: false, here: false }; }
+  return any;
+}
+
+/* ---------- место в тексте считаем без блока: свёрнут он или раскрыт, закладка не съезжает ---------- */
+function gwBox() {
+  const el = $('gw'), sc = $('rdScroll'); if (!el || el.hidden) return [0, 0];
+  return [el.getBoundingClientRect().top - sc.getBoundingClientRect().top + sc.scrollTop, el.offsetHeight + (parseFloat(getComputedStyle(el).marginBottom) || 0)];
+}
+function setFrac(f) {
+  const sc = $('rdScroll'), [top, h] = gwBox(), t = (f || 0) * Math.max(0, sc.scrollHeight - sc.clientHeight - h);
+  sc.scrollTop = t <= top ? t : t + h;
+}
+// Раскрыт сам, только если главу открыли с начала и слова ещё не смотрели.
+function gwAuto(f) {
+  if (!gw || !$('gw') || $('gw').hidden) return;
+  const sc = $('rdScroll'), [top, h] = gwBox();
+  if (!gw.own && !gwDone() && gwLive().length && (f || 0) * Math.max(0, sc.scrollHeight - sc.clientHeight - h) <= top + 2) { gw.open = true; gwPaint(); }
+}
+const gwFocus = s => { const b = $('gw') && $('gw').querySelector(s); if (b) b.focus({ preventScroll: true }); };
+// Блок целиком на экране: после ответа кнопка «Следующее слово» не должна прятаться внизу.
+function gwShow() {
+  const el = $('gw'), sc = $('rdScroll'), a = el.getBoundingClientRect(), s = sc.getBoundingClientRect();
+  if (a.top < s.top || a.bottom > s.bottom) sc.scrollTop += a.height > s.height - 16 || a.top < s.top ? a.top - s.top - 8 : a.bottom - s.bottom + 12;
+}
+$('rdText').addEventListener('click', e => {
+  const el = e.target.closest('.gw'), t = e.target.closest('button'); if (!el || !t || !gw) return;
+  // Блок сейчас перерисуется: без этого то же нажатие досталось бы слову, которое окажется под пальцем.
+  e.stopImmediatePropagation(); $('rdSheet').hidden = true; closeTp();
+  const d = t.dataset, find = w => gw.all.find(x => x.w === w);
+  if (d.gwp) { const x = find(d.gwp); if (x) gwSay(x); return; }
+  if (d.gwk) {
+    const i = GW.k.indexOf(d.gwk); if (i < 0) GW.k.push(d.gwk); else GW.k.splice(i, 1);
+    gwSave(); gwPaint(); gwMark(); gwFocus(`[data-gwk="${CSS.escape(d.gwk)}"]`); return;
+  }
+  if (d.gwo) {
+    const q = gw.q, x = q.L[q.i]; q.a = q.op[+d.gwo];
+    if (q.a === x) { if (q.i < q.n) q.ok++; } else { q.L.push(x); if (!q.bad.includes(x)) q.bad.push(x); }
+    gwPaint(); gwShow(); gwFocus('[data-gw=next]'); return;
+  }
+  switch (d.gw) {
+    case 'tog': gw.open = !gw.open; if (gw.open) { if (gw.own) gwFetch(); } else { gw.q = null; gwSeen(); } gwPaint(); gwFocus('.gwh'); break;
+    case 'full': gw.full = true; gwPaint(); gwFocus('.gwk'); break;
+    case 'again': gwFetch(); gwPaint(); break;
+    case 'quiz': gwStart(); gwPaint(); gwShow(); gwFocus('.gwo button'); break;
+    case 'next': { const q = gw.q; q.i++; q.a = null; if (q.L[q.i]) q.op = gwOpts(q.L[q.i]); else gwSeen(); gwPaint(); gwShow(); gwFocus(q.L[q.i] ? '.gwo button' : '.gwa .pri'); break; }
+    case 'add': gwAdd(); gwPaint(); gwFocus('.gwa .pri'); break;
+    case 'read': gw.open = false; gw.q = null; gwSeen(); gwPaint(); $('rdScroll').scrollTop = Math.max(0, gwBox()[0] - 8); gwFocus('.gwh'); break;
+  }
+});
+const gwSheet = () => `<h4>Слова перед главой</h4><div class="row"><button data-gws="1" class="${GW.off ? '' : 'on'}" aria-pressed="${!GW.off}">Показывать</button><button data-gws="0" class="${GW.off ? 'on' : ''}" aria-pressed="${GW.off}">Не показывать</button></div><p>Незнакомые слова, которые сейчас встретятся: перевод, голос и короткая проверка. В тексте они подчёркнуты точками.</p>`;
+/* GW-END */
+
 /* ---------- чтение ---------- */
 async function loadBook(id) {
   const b = bookById(id);
@@ -8196,6 +8514,7 @@ async function loadBook(id) {
     if (b.own) d = await bkGet(id);
     else { const r = await fetch(`books/${id}.json`); if (!r.ok) throw new Error(r.status); d = await r.json(); }
     if (!d || !Array.isArray(d.chapters) || !d.chapters.length) throw new Error('bad');
+    await gwLoad();
     if (R.book !== b) return;
     R.data = d;
     const p = POS[id] || { c: 0, f: 0 };
@@ -8212,15 +8531,16 @@ function renderChapter(c, f) {
   R.c = c; closeTp(); $('rdSheet').hidden = true;
   const paras = Array.isArray(ch.p) ? ch.p : [];
   $('rdText').innerHTML = (c === 0 ? `<p class="rdmeta" lang="ru">${b.own ? `своя книга · ${b.pages} стр.` : `${esc(b.a)} · ${esc(b.ru)} · уровень ${b.lv}`}</p>` : '') +
-    `<h2>${esc(ch.t || '')}</h2>` + paras.map(p => `<p>${esc(p).replace(/\n/g, ' <br>')}</p>`).join('');
+    `<h2>${esc(ch.t || '')}</h2><section class="gw" id="gw" lang="ru" hidden></section>` + paras.map(p => `<p>${esc(p).replace(/\n/g, ' <br>')}</p>`).join('');
   $('rdNav').innerHTML = (c > 0 ? `<button data-go="${c - 1}">← Назад</button>` : '') +
     (c < n - 1 ? `<button class="next" data-go="${c + 1}">Дальше →</button>` : `<button class="next" data-go="end">Книга закончилась · к полкам</button>`);
   $('rdSub').textContent = n > 1 ? `${b.u} ${c + 1} из ${n}` : '';
   const sc = $('rdScroll');
   sc.scrollTop = 0;
-  requestAnimationFrame(() => { sc.scrollTop = (f || 0) * Math.max(0, sc.scrollHeight - sc.clientHeight); updProg(); savePos(); });
+  gwInit(c); gwPaint(); gwMark(); gwAuto(f);
+  requestAnimationFrame(() => { setFrac(f); updProg(); savePos(); });
 }
-function frac() { const sc = $('rdScroll'), m = sc.scrollHeight - sc.clientHeight; return m > 0 ? Math.min(1, Math.max(0, sc.scrollTop / m)) : 0; }
+function frac() { const sc = $('rdScroll'), [top, h] = gwBox(), m = sc.scrollHeight - sc.clientHeight - h, t = sc.scrollTop <= top ? sc.scrollTop : Math.max(top, sc.scrollTop - h); return m > 0 ? Math.min(1, Math.max(0, t / m)) : 0; }
 function updProg() { const n = R.data ? R.data.chapters.length : 1; $('rdBar').style.width = ((R.c + frac()) / n * 100).toFixed(1) + '%'; }
 function savePos() {
   if (!R.book || !R.data || $('rd').hidden) return;
@@ -8248,6 +8568,7 @@ function sheet(kind) {
     const cur = el.querySelector('.on'); if (cur) cur.scrollIntoView({ block: 'center' });
   } else {
     el.innerHTML = `<h4>Размер текста</h4><div class="row"><button data-fs="-1" aria-label="Мельче">A−</button><button data-fs="1" aria-label="Крупнее">A+</button><span id="fsVal">${R.fs}px</span></div><hr>
+${gwSheet()}<hr>
 <h4>Перевод</h4><p>Нажми на слово — увидишь перевод. Выдели фразу или целое предложение — переведётся всё выделенное. Кнопка «В мои слова» сохранит слово карточкой вместе с предложением из книги.</p>`;
     el.hidden = false;
   }
@@ -8257,11 +8578,17 @@ $('rdOpt').onclick = () => sheet('opt');
 $('rdSheet').addEventListener('click', e => {
   const t = e.target.closest('button'); if (!t) return;
   if (t.dataset.c) { renderChapter(+t.dataset.c, 0); return; }
+  if (t.dataset.gws) {
+    const f = frac(); GW.off = t.dataset.gws === '0'; gwSave();
+    if (gw && R.data) { gwPaint(); gwMark(); setFrac(f); }
+    for (const b of $('rdSheet').querySelectorAll('[data-gws]')) { const on = b === t; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }
+    return;
+  }
   if (t.dataset.fs) {
-    const sc = $('rdScroll'), f = frac();
+    const f = frac();
     R.fs = Math.min(28, Math.max(15, R.fs + +t.dataset.fs)); store.set('rd-fs', R.fs);
     $('rdText').style.setProperty('--rdfs', R.fs + 'px'); $('fsVal').textContent = R.fs + 'px';
-    sc.scrollTop = f * Math.max(0, sc.scrollHeight - sc.clientHeight);
+    setFrac(f);
   }
 });
 
@@ -8340,8 +8667,11 @@ function showTp(text, ctx, kind, range) {
   T = { id: ++seq, text, ctx, kind, dict: null, mm: null, sent, w: cardWord(text, kind, sent) };
   const ph = text.toLowerCase().replace(/’/g, "'").replace(/[.!?,;:]+$/, '');
   T.dict = kind === 'word' ? dictLook(text) : (DICT.has(ph) ? { key: ph, items: DICT.get(ph), exact: true, sure: true } : null);
+  T.gw = kind === 'word' ? gwFind(text, range) : null;
+  if (T.gw) { T.w = T.gw.x.w; if (T.dict && !T.dict.sure) T.dict = null; }
   // Внутри Claude страница не может обращаться к переводчику — там только словарь тренажёра.
-  if (kind === 'phrase' || !T.dict || !T.dict.sure) T.mm = inClaude() ? { st: 'off' } : { st: 'load' };
+  if (T.gw && T.gw.sure) T.mm = null;
+  else if (kind === 'phrase' || !T.dict || !T.dict.sure) T.mm = inClaude() ? { st: 'off' } : { st: 'load' };
   $('tpSrc').textContent = text.length > 240 ? text.slice(0, 240) + '…' : text;
   drawTp(); $('tp').hidden = false; $('rd').classList.add('tp-open');
   if (range && kind === 'word' && getSelection().isCollapsed) { const rc = range.getBoundingClientRect(), top = $('tp').querySelector('.tpin').getBoundingClientRect().top; if (rc.bottom > top - 8) $('rdScroll').scrollBy({ top: rc.bottom - top + 40 }); }
@@ -8352,12 +8682,16 @@ function drawTp() {
   if (!T) return;
   const row = (l, v) => `<div class="tpr"><div class="tpl">${l}</div>${v}</div>`;
   let h = '';
+  if (T.gw) {
+    const x = T.gw.x, ph = / /.test(x.w), f = !ph && T.text.toLowerCase().replace(/’/g, "'").replace(/'s$/, '') !== x.w.toLowerCase();
+    h += row((T.gw.here ? 'Из слов перед главой' : T.gw.any ? 'Из слов к другим книгам' : 'Из слов к этой книге') + (f ? ` · форма слова ${esc(x.w)}` : ''), `<div class="tpv">${ph ? `<b>${esc(x.w)}</b> — ` : ''}${esc(x.tr)}</div>`);
+  }
   if (T.dict) {
     const d = T.dict;
     h += row(d.exact ? 'Словарь тренажёра' : d.sure ? `Словарь тренажёра · форма слова ${esc(d.key)}` : `Словарь тренажёра · возможно, форма слова ${esc(d.key)}`,
       `<div class="tpv">${d.items.map(x => `<b>${esc(x.w)}</b> — ${esc(x.tr)}`).join('<br>')}</div>`);
   }
-  if (T.mm && !(T.dict && (T.mm.st === 'err' || T.mm.st === 'off'))) {
+  if (T.mm && !((T.dict || T.gw) && (T.mm.st === 'err' || T.mm.st === 'off'))) {
     const m = T.mm;
     h += row('Перевод', m.st === 'ok' ? `<div class="tpv">${esc(m.v)}</div>` : m.st === 'load' ? '<div class="tpv ld">Перевожу…</div>' :
       m.st === 'off' ? '<div class="tpv ld">На этой странице переводятся только слова из словаря тренажёра. Полный перевод — в приложении на телефоне.</div>' : `<div class="tpv er">${esc(m.v)}</div>`);
@@ -8368,6 +8702,7 @@ function drawTp() {
 // Перевод для карточки: от переводчика, а если слово есть в тренажёре — оттуда.
 function tpTr() {
   if (!T) return '';
+  if (T.gw) return T.gw.x.tr;
   if (T.mm && T.mm.st === 'ok') return T.mm.v;
   return T.dict && T.dict.sure ? T.dict.items[0].tr : '';
 }
@@ -8452,7 +8787,7 @@ function closeTp() {
   try { if (window.CSS && CSS.highlights) CSS.highlights.delete('rdw'); } catch (e) {}
 }
 $('tpX').onclick = () => { closeTp(); try { getSelection().removeAllRanges(); } catch (e) {} };
-$('tpSay').onclick = () => { if (T && window.CORE_SAY) window.CORE_SAY(T.text); };
+$('tpSay').onclick = () => { if (!T || !window.CORE_SAY) return; if (T.gw && T.gw.x.w === T.text.toLowerCase() && (T.gw.sure || !T.gw.x.v)) gwSay(T.gw.x); else window.CORE_SAY(T.text); };
 
 /* ---------- нажатие на слово и выделение ---------- */
 const isW = ch => /[A-Za-z'’-]/.test(ch);
@@ -8481,6 +8816,7 @@ function ctxOf(node, text) {
 }
 $('rdText').addEventListener('click', e => {
   $('rdSheet').hidden = true;
+  if (e.target.closest('.gw')) { closeTp(); return; }
   const s = getSelection(); if (s && !s.isCollapsed) return;
   const w = wordAt(e.clientX, e.clientY);
   if (!w) { closeTp(); return; }
@@ -8493,6 +8829,7 @@ function onSel() {
   if (!R.rd) return;
   const s = getSelection(); if (!s || s.isCollapsed || !s.rangeCount) { lastSel = ''; return; }
   const r = s.getRangeAt(0); if (!$('rdText').contains(r.commonAncestorContainer)) return;
+  if ($('gw') && r.intersectsNode($('gw')) && !$('gw').hidden) return;
   let t = s.toString().replace(/\s+/g, ' ').trim();
   if (!/[A-Za-z]/.test(t) || t === lastSel) return;
   lastSel = t;
@@ -8551,7 +8888,7 @@ $('libView').addEventListener('click', e => {
   if (delAsk !== id) { delAsk = id; renderLib(); const nb = $('libView').querySelector(`[data-del="${CSS.escape(id)}"]`); if (nb) nb.focus(); return; }
   delAsk = '';
   OWNB = OWNB.filter(b => b.id !== id); saveOwnB();
-  delete POS[id]; store.set('rd-pos', POS);
+  delete POS[id]; store.set('rd-pos', POS); delete GW.d[id]; gwSave();
   bkDel(id).catch(() => {});
   renderLib(); renderStrip();
   const a = $('bkAdd'); if (a) a.focus();
